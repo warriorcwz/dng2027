@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ДНГ Таймер — Дембель до Нового года 2027</title>
+    
+    <!-- Официальный скрипт Telegram WebApp -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <!-- Tailwind CSS для адаптивной вёрстки -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Шрифты Manrope, Inter и JetBrains Mono для чётких цифр -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Базовые настройки и зимне-новогодняя палитра */
+        :root {
+            --bg-deep: #070d19;
+            --bg-card: rgba(16, 28, 52, 0.78);
+            --border-glass: rgba(125, 211, 252, 0.16);
+            --accent-cyan: #38bdf8;
+            --accent-gold: #fbbf24;
+            --accent-red: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #040811;
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Контейнер приложения: на мобильных 100%, на десктопе до 480px по центру */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 0%, #13254c 0%, #091224 48%, #060b16 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        /* Канвас падающего снега на фоне */
+        #snowCanvas {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Стеклянные карточки */
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .mono-digits {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Анимация переключения режимов таймера */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(4px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Пульсация кнопки "Я устал" */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.45); }
+            50% { box-shadow: 0 0 22px 4px rgba(244, 63, 94, 0.25); }
+        }
+        .btn-tired-glow {
+            animation: pulseGlow 2.8s infinite;
+        }
+
+        /* Блик на прогресс-баре */
+        .progress-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            animation: shimmer 2.5s infinite;
+        }
+        @keyframes shimmer {
+            100% { left: 160%; }
+        }
+
+        /* Скрытие скроллбара для аккуратного вида */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* Нижняя навигация */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: rgba(8, 15, 30, 0.9);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
+            z-index: 30;
+            padding-bottom: env(safe-area-inset-bottom, 8px);
+        }
+
+        /* Всплывающее уведомление (Toast вместо alert) */
+        #toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translate(-50%, -120%);
+            z-index: 100;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 90%;
+            width: max-content;
+        }
+        #toast.show {
+            transform: translate(-50%, 0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         КОНФИГУРАЦИЯ ПРОЕКТА (Замените офферы и промокоды на свои за минуту)
+         ===================================================================== -->
+    <script>
+        const CONFIG = {
+            // Основные данные бота и канала
+            BOT_USERNAME: "DNG2027_bot",
+            BOT_URL: "https://t.me/DNG2027_bot",
+            APP_URL: "https://t.me/DNG2027_bot/timer",
+            CHANNEL_USERNAME: "DNG2027",
+            CHANNEL_URL: "https://t.me/DNG2027",
+
+            // Целевая дата Нового года: 1 января 2027, 00:00:00
+            TARGET_DATE: "2027-01-01T00:00:00",
+            YEAR_START: "2026-01-01T00:00:00",
+
+            // Актуальный день декабря для адвент-календаря (9 декабря 2026)
+            DEFAULT_DEC_DAY: (function () {
+                const now = new Date();
+                if (now.getFullYear() === 2026 && now.getMonth() === 11) {
+                    return Math.min(31, Math.max(1, now.getDate()));
+                }
+                return 9;
+            })(),
+
+            // Показывать тестовую кнопку «+1 друг (тест)» для проверки разблокировки скинов
+            DEMO_MODE: true,
+
+            // Нативные партнёрские офферы внизу вкладки «Аптечка» (легко заменить на свои CPA-ссылки)
+            OFFERS: [
+                {
+                    title: "Подработка в доставке: до 6 500 ₽ за смену",
+                    subtitle: "Свободный график в декабре, выплаты каждый день на карту. Добей бюджет на подарки за пару вечеров.",
+                    badge: "🔥 Срочно к праздникам",
+                    promoCode: "DNGWORK",
+                    url: "https://t.me/DNG2027",
+                    buttonText: "Узнать условия →"
+                },
+                {
+                    title: "Карта «Новогодний запас» + 1 500 ₽ бонусом",
+                    subtitle: "Бесплатное обслуживание навсегда и повышенный кэшбэк на супермаркеты, такси и маркетплейсы.",
+                    badge: "💳 Кэшбэк 100%",
+                    promoCode: "CASH2027",
+                    url: "https://t.me/DNG2027",
+                    buttonText: "Оформить за 2 мин →"
+                },
+                {
+                    title: "60 дней кино и новогодних фильмов за 1 ₽",
+                    subtitle: "Марафон «Гарри Поттера», «Один дома» и сериалов без рекламы на всех устройствах.",
+                    badge: "🎬 Для уютных вечеров",
+                    promoCode: "KINO2027",
+                    url: "https://t.me/DNG2027",
+                    buttonText: "Активировать за 1 ₽ →"
+                }
+            ],
+
+            // Ежедневные бонусы и предсказания для Адвент-календаря (1–31 декабря)
+            ADVENT_ITEMS: [
+                { day: 1, title: "Старт финишной прямой", prediction: "В 2027 году твои дедлайны будут переноситься сами собой, а зарплата приходить раньше срока.", partner: "Яндекс Еда", bonusDesc: "Скидка 500 ₽ на первый заказ продуктов к столу", promo: "DNG2027", url: "https://t.me/DNG2027" },
+                { day: 2, title: "Иммунитет от созвонов", prediction: "Все скучные рабочие созвоны в новом году превратятся в короткие голосовые на 10 секунд.", partner: "Кинопоиск", bonusDesc: "60 дней кино и новогодних фильмов за 1 ₽", promo: "ZIMA2027", url: "https://t.me/DNG2027" },
+                { day: 3, title: "Мандариновый баланс", prediction: "В 2027-м тебе ни разу не попадётся кислый мандарин или мандарин с косточками.", partner: "Самокат", bonusDesc: "Скидка 35% на горячую пиццу и напитки", promo: "MANDARIN35", url: "https://t.me/DNG2027" },
+                { day: 4, title: "Антистресс-броня", prediction: "Твоя нервная система в 2027 году выйдет на уровень тибетского монаха на пляже.", partner: "Литрес", bonusDesc: "2 книги в подарок + скидка 25% на всё", promo: "CHILL27", url: "https://t.me/DNG2027" },
+                { day: 5, title: "Денежный магнит", prediction: "Неожиданный перевод в январе закроет все декабрьские траты на подарки.", partner: "Ozon Банк", bonusDesc: "Кэшбэк до 25% на новогодние подарки", promo: "GIFT2027", url: "https://t.me/DNG2027" },
+                { day: 6, title: "Режим тюленя", prediction: "Январские праздники пройдут так уютно, что ты забудешь, какой сегодня день недели.", partner: "Додо Пицца", bonusDesc: "Пепперони 25 см в подарок к заказу от 1299 ₽", promo: "DODO27", url: "https://t.me/DNG2027" },
+                { day: 7, title: "Удачный билет", prediction: "В 2027 году тебя ждёт спонтанное путешествие, о котором ты давно мечтал.", partner: "Яндекс Путешествия", bonusDesc: "Скидка 12% на бронирование отелей на каникулы", promo: "TRIP2027", url: "https://t.me/DNG2027" },
+                { day: 8, title: "Экватор декабря!", prediction: "Самое тяжёлое уже позади: в 2027-м удача будет липнуть к тебе как мишура к свитеру!", partner: "Иви", bonusDesc: "Подписка на 45 дней за 0 ₽ для марафона «Гарри Поттера»", promo: "MAGIC2027", url: "https://t.me/DNG2027" },
+                { day: 9, title: "День железной выдержки", prediction: "Сегодня 9 декабря! В 2027 году ты будешь просыпаться выспавшимся даже без будильника.", partner: "Яндекс Еда", bonusDesc: "Скидка 500 ₽ на доставку пиццы и мандаринов", promo: "DNG9DEC", url: "https://t.me/DNG2027" }
+            ]
+        };
+
+        // Автоматически дополняем предсказания с 10 по 31 декабря, чтобы все 31 ячейка работали безупречно
+        (function fillRemainingAdventDays() {
+            const extraPredictions = [
+                { title: "Секретная премия", prediction: "Начальство внезапно вспомнит, какой ты незаменимый, и выпишет приятный бонус.", partner: "СберМаркет", bonusDesc: "Скидка 600 ₽ на продукты для оливье", promo: "OLIVIE600", url: "https://t.me/DNG2027" },
+                { title: "Зелёный свет", prediction: "В 2027 году все светофоры, такси и курьеры будут приезжать ровно в ту секунду, когда ты выходишь.", partner: "Яндекс Go", bonusDesc: "Скидка 20% на 3 поездки в предновогодней суете", promo: "TAXI2027", url: "https://t.me/DNG2027" },
+                { title: "Здоровый сон", prediction: "Ты наконец-то выспишься на год вперёд, а будильник перестанет вызывать приступ паники.", partner: "Okko", bonusDesc: "60 дней подписки за 1 ₽ на все новогодние хиты", promo: "SLEEP27", url: "https://t.me/DNG2027" },
+                { title: "Ноль пробок", prediction: "Даже 30 декабря твой путь домой окажется свободным и быстрым.", partner: "Burger King", bonusDesc: "Два Воппера по цене одного по секретному коду", promo: "KING2027", url: "https://t.me/DNG2027" },
+                { title: "Магия икры", prediction: "На твоём столе в 2027 году бутерброды с красной икрой будут появляться не только по праздникам.", partner: "ВкусВилл", bonusDesc: "Скидка 300 ₽ на деликатесы к столу", promo: "IKRA2027", url: "https://t.me/DNG2027" }
+            ];
+            for (let d = 10; d <= 31; d++) {
+                const tpl = extraPredictions[(d - 10) % extraPredictions.length];
+                CONFIG.ADVENT_ITEMS.push({
+                    day: d,
+                    title: d === 31 ? "ФИНАЛ! ДЕМБЕЛЬ СЕГОДНЯ!" : tpl.title,
+                    prediction: d === 31
+                        ? "Ты выжил в 2026-м! 2027 год станет лучшим в твоей жизни — загадывай самое смелое желание под бой курантов!"
+                        : tpl.prediction,
+                    partner: tpl.partner,
+                    bonusDesc: tpl.bonusDesc,
+                    promo: tpl.promo,
+                    url: tpl.url
+                });
+            }
+        })();
+    </script>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div id="toast" class="px-4 py-2.5 rounded-2xl bg-slate-900/95 border border-sky-400/40 text-sm font-medium text-white shadow-2xl flex items-center gap-2 backdrop-blur-md">
+        <span id="toastIcon">✨</span>
+        <span id="toastText">Готово!</span>
+    </div>
+
+    <!-- Основной контейнер приложения -->
+    <div class="app-shell">
+        <!-- Падающий снег -->
+        <canvas id="snowCanvas"></canvas>
+
+        <!-- Шапка приложения (единая для всех вкладок) -->
+        <header class="relative z-10 px-4 pt-4 pb-2 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-xl shadow-lg shadow-sky-500/25 border border-white/20">
+                    🎄
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 id="userNameDisplay" class="font-extrabold text-base text-white tracking-tight leading-none">
+                            Боец
+                        </h1>
+                        <span id="streakBadge" class="text-[11px] px-1.5 py-0.5 rounded-md bg-amber-400/20 text-amber-300 font-bold border border-amber-400/30">
+                            🔥 1 дн.
+                        </span>
+                    </div>
+                    <p id="userRankDisplay" class="text-xs text-sky-300 font-medium mt-1 flex items-center gap-1">
+                        <span>🎖</span> <span>Рядовой дедлайнов</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Мини-бейдж активного скина -->
+            <button onclick="switchTab('tuning')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition active:scale-95">
+                <span>🎨</span>
+                <span id="activeSkinBadge">Скин</span>
+            </button>
+        </header>
+
+        <!-- Контентная область с прокруткой -->
+        <main class="relative z-10 flex-1 px-4 pt-2 pb-28 overflow-y-auto">
+
+            <!-- =========================================================
+                 ВКЛАДКА 1: ТАЙМЕР (Главный дембельский экран)
+                 ========================================================= -->
+            <section id="tab-timer" class="space-y-4">
+                
+                <!-- Главный блок обратного отсчёта (кликабельный для смены единиц) -->
+                <div onclick="cycleTimerMode()" class="glass-card p-5 cursor-pointer transition-transform active:scale-[0.99] relative overflow-hidden group">
+                    <!-- Декоративное сияние -->
+                    <div class="absolute -top-16 -right-16 w-40 h-40 bg-sky-500/15 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-16 -left-16 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between mb-3">
+                        <span id="timerModeLabel" class="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+                            <span>⏳</span> До дембеля 2027
+                        </span>
+                        <span class="text-[11px] text-slate-400 bg-white/5 px-2.5 py-1 rounded-full border border-white/10 group-hover:border-sky-400/40 transition">
+                            Нажми, чтобы сменить ↻
+                        </span>
+                    </div>
+
+                    <!-- Контейнер динамического отображения таймера -->
+                    <div id="timerDisplayContainer" class="min-h-[96px] flex items-center justify-center">
+                        <!-- Заполняется через JS -->
+                    </div>
+
+                    <!-- Индикатор-точки режимов -->
+                    <div class="flex items-center justify-center gap-2 mt-4">
+                        <span id="dot-0" class="w-5 h-1.5 rounded-full bg-sky-400 transition-all"></span>
+                        <span id="dot-1" class="w-1.5 h-1.5 rounded-full bg-slate-600 transition-all"></span>
+                        <span id="dot-2" class="w-1.5 h-1.5 rounded-full bg-slate-600 transition-all"></span>
+                    </div>
+                </div>
+
+                <!-- Шкала прогресса 2026 года -->
+                <div class="glass-card p-4">
+                    <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                        <span class="text-slate-300">Прогресс выживания в 2026</span>
+                        <span id="yearPercentBadge" class="mono-digits text-amber-300 font-bold">93.7%</span>
+                    </div>
+                    
+                    <div class="w-full h-3.5 bg-slate-900/90 rounded-full p-0.5 border border-white/10 overflow-hidden">
+                        <div id="yearProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-amber-400 progress-shimmer transition-all duration-700" style="width: 93.7%;"></div>
+                    </div>
+
+                    <p id="yearProgressCaption" class="text-xs text-slate-300 mt-2.5 text-center font-medium">
+                        2026 год пройден на <span class="text-white font-bold">93.7%</span> — до свободы осталось <span class="text-amber-300 font-bold">6.3%</span>
+                    </p>
+                </div>
+
+                <!-- Блок "Я устал" + Живой счётчик по стране -->
+                <div class="glass-card p-4 space-y-3.5">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+                            </span>
+                            <span class="text-xs text-slate-300 font-medium">Сегодня выдохлись:</span>
+                        </div>
+                        <span id="tiredCounterDisplay" class="mono-digits text-sm font-extrabold text-rose-300 bg-rose-500/15 px-2.5 py-0.5 rounded-lg border border-rose-500/25">
+                            14 820 чел.
+                        </span>
+                    </div>
+
+                    <!-- Текущий статус усталости пользователя -->
+                    <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-3.5 text-center">
+                        <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Твой статус сегодня</div>
+                        <div id="tiredStatusText" class="text-sm sm:text-base font-bold text-amber-200 leading-snug">
+                            «Держусь на кофе, мандаринах и честном слове»
+                        </div>
+                    </div>
+
+                    <!-- Кнопка "Я устал" -->
+                    <button id="btnTired" onclick="pressTiredButton()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-extrabold text-base shadow-lg btn-tired-glow flex items-center justify-center gap-2 transition active:scale-95">
+                        <span>Я устал 😩</span>
+                    </button>
+                </div>
+
+                <!-- Кнопка генерации карточки для сторис / чата -->
+                <button onclick="openShareCardModal()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-sky-900/40 border border-white/20 flex items-center justify-center gap-2.5 transition active:scale-95">
+                    <span class="text-xl">📸</span>
+                    <span>Поделиться карточкой</span>
+                </button>
+            </section>
+
+            <!-- =========================================================
+                 ВКЛАДКА 2: АПТЕЧКА ВЫЖИВШЕГО (Адвент и монетизация)
+                 ========================================================= -->
+            <section id="tab-advent" class="hidden space-y-4">
+                <div class="glass-card p-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                            <span>🧰</span> Аптечка выжившего
+                        </h2>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30">
+                            Декабрь 2026
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-4">
+                        Открывай ячейки каждый день: внутри предсказание на 2027-й и новогодние бонусы от партнёров.
+                    </p>
+
+                    <!-- Сетка адвент-календаря 1–31 декабря -->
+                    <div id="adventGrid" class="grid grid-cols-5 gap-2">
+                        <!-- Заполняется через JS -->
+                    </div>
+                </div>
+
+                <!-- Закреплённый нативный блок монетизации "Добить бюджет на подарки" -->
+                <div class="glass-card p-4 border-amber-400/30 bg-gradient-to-b from-amber-500/10 to-slate-900/90">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-extrabold text-amber-300 flex items-center gap-1.5">
+                            <span>💸</span> Добить бюджет на подарки
+                        </h3>
+                        <span class="text-[10px] uppercase tracking-wider text-slate-400">Партнёры</span>
+                    </div>
+
+                    <div id="moneyOffersContainer" class="space-y-3">
+                        <!-- Заполняется из CONFIG.MONEY_OFFERS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 ВКЛАДКА 3: ТЮНИНГ (Скины для карточек и Рефералка)
+                 ========================================================= -->
+            <section id="tab-tuning" class="hidden space-y-4">
+                
+                <!-- Скины для карточек -->
+                <div class="glass-card p-4">
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                            <span>🎨</span> Скины для скриншотов
+                        </h2>
+                        <button onclick="openShareCardModal()" class="text-xs font-bold text-sky-400 hover:text-sky-300 underline">
+                            Превью карточки →
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-3.5">
+                        Выбери стиль карточки, которой будешь хвастаться в рабочем чате.
+                    </p>
+
+                    <div id="skinsContainer" class="grid grid-cols-1 gap-3">
+                        <!-- Заполняется через JS -->
+                    </div>
+                </div>
+
+                <!-- Реферальный блок "Позвать страдальцев" -->
+                <div class="glass-card p-4 border-sky-400/30">
+                    <div class="flex items-center justify-between mb-1">
+                        <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+                            <span>🤝</span> Позвать страдальцев
+                        </h2>
+                        <span id="refCountBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                            0 / 5 друзей
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-3">
+                        Пригласи 3 друзей для <span class="text-amber-300 font-semibold">«Советского ковра»</span> и 5 друзей для скина <span class="text-rose-300 font-semibold">«Горящий дедлайн»</span>!
+                    </p>
+
+                    <!-- Шкала прогресса рефералов -->
+                    <div class="w-full h-3 bg-slate-900 rounded-full p-0.5 border border-white/10 mb-3">
+                        <div id="refProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+
+                    <!-- Поле с реферальной ссылкой -->
+                    <div class="flex items-center gap-2 bg-slate-950/80 border border-white/10 rounded-xl p-2 mb-3">
+                        <input id="refLinkInput" type="text" readonly value="https://t.me/DNG2027_bot?start=ref_2027" class="bg-transparent text-xs text-sky-300 font-mono w-full outline-none px-1">
+                        <button onclick="copyRefLink()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold shrink-0 transition active:scale-95">
+                            Копировать
+                        </button>
+                    </div>
+
+                    <!-- Кнопки: Поделиться и Тестовый +1 друг -->
+                    <div id="refActionButtons" class="grid grid-cols-2 gap-2">
+                        <button onclick="shareRefLink()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition">
+                            <span>📤</span> Позвать в Telegram
+                        </button>
+                        <button id="btnDemoAddFriend" onclick="demoAddFriend()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                            <span>🧪</span> +1 друг (тест)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Нижняя панель навигации (3 вкладки) -->
+        <nav class="bottom-nav px-3 pt-2 pb-2">
+            <div class="grid grid-cols-3 gap-1">
+                <button onclick="switchTab('timer')" id="nav-timer" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-sky-400 bg-sky-400/10 transition">
+                    <span class="text-xl leading-none mb-1">⏳</span>
+                    <span class="text-[11px] font-bold">Таймер</span>
+                </button>
+                <button onclick="switchTab('advent')" id="nav-advent" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition relative">
+                    <span class="text-xl leading-none mb-1">🧰</span>
+                    <span class="text-[11px] font-bold">Аптечка</span>
+                    <span class="absolute top-1.5 right-6 w-2 h-2 rounded-full bg-rose-500"></span>
+                </button>
+                <button onclick="switchTab('tuning')" id="nav-tuning" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition">
+                    <span class="text-xl leading-none mb-1">🎨</span>
+                    <span class="text-[11px] font-bold">Тюнинг</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- =====================================================================
+         МОДАЛЬНОЕ ОКНО 1: ПРЕДПРОСМОТР И СКАЧИВАНИЕ КАРТОЧКИ (CANVAS)
+         ===================================================================== -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-slate-900 border border-white/15 rounded-3xl w-full max-w-[400px] p-4 space-y-3 shadow-2xl animate-pop">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white">Карточка для чата и сторис</h3>
+                <button onclick="closeModal('shareModal')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center hover:bg-white/20">✕</button>
+            </div>
+
+            <!-- Контейнер сгенерированного изображения -->
+            <div class="w-full rounded-2xl overflow-hidden border border-white/15 bg-slate-950 flex items-center justify-center">
+                <img id="generatedCardPreview" alt="ДНГ Карточка" class="w-full h-auto block">
+            </div>
+            <!-- Скрытый canvas для отрисовки в высоком разрешении (1080x1350, 4:5) -->
+            <canvas id="cardCanvas" width="1080" height="1350" class="hidden"></canvas>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button onclick="downloadCardPNG()" class="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 active:scale-95 transition">
+                    <span>💾</span> Скачать PNG
+                </button>
+                <button onclick="shareGeneratedCard()" class="py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition">
+                    <span>🚀</span> Отправить в чат
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         МОДАЛЬНОЕ ОКНО 2: КАРТОЧКА ДНЯ ИЗ АДВЕНТ-КАЛЕНДАРЯ
+         ===================================================================== -->
+    <div id="adventModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="bg-slate-900 border border-sky-400/30 rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl animate-pop">
+            <div class="flex items-center justify-between">
+                <span id="adventModalDateBadge" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold border border-amber-400/30">
+                    8 декабря
+                </span>
+                <button onclick="closeModal('adventModal')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center hover:bg-white/20">✕</button>
+            </div>
+
+            <!-- Открытый контент дня -->
+            <div id="adventUnlockedContent" class="space-y-4">
+                <div>
+                    <h3 id="adventModalTitle" class="text-lg font-extrabold text-white mb-1.5">Экватор декабря!</h3>
+                    <div class="p-3.5 rounded-2xl bg-indigo-950/70 border border-indigo-400/25 text-sm text-indigo-100 leading-relaxed">
+                        🔮 <span class="font-semibold text-amber-300">Предсказание на 2027:</span>
+                        <p id="adventModalPrediction" class="mt-1"></p>
+                    </div>
+                </div>
+
+                <!-- Нативная карточка бонуса -->
+                <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-amber-400/30 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">🎁 Бонус дня</span>
+                        <span id="adventModalPartner" class="text-xs font-extrabold text-white bg-white/10 px-2.5 py-0.5 rounded-md">Партнёр</span>
+                    </div>
+                    <p id="adventModalBonusDesc" class="text-sm font-semibold text-white"></p>
+                    
+                    <div class="flex items-center gap-2 bg-slate-950/90 border border-dashed border-amber-400/50 rounded-xl p-2">
+                        <span id="adventModalPromo" class="mono-digits text-sm font-extrabold text-amber-300 px-2 flex-1">DNG2027</span>
+                        <button onclick="copyAdventPromo()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold hover:bg-amber-300 active:scale-95 transition">
+                            Скопировать
+                        </button>
+                    </div>
+
+                    <a id="adventModalPartnerLink" href="#" target="_blank" rel="noopener" class="block w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-center text-xs font-extrabold shadow-md hover:opacity-95 transition">
+                        Забрать подарок у партнёра →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Закрытый будущий день (разблокировка за подписку) -->
+            <div id="adventLockedContent" class="hidden space-y-4 text-center py-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-3xl">
+                    🔒
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-white">Ячейка ещё не наступила</h3>
+                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+                        Хочешь заглянуть в будущее и забрать промокод досрочно? Подпишись на наш канал <span class="text-sky-300 font-bold">@DNG2027</span>!
+                    </p>
+                </div>
+                <div class="space-y-2 pt-1">
+                    <button onclick="openChannelLink()" class="block w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold transition active:scale-95">
+                        1. Подписаться на @DNG2027 ↗
+                    </button>
+                    <button onclick="unlockAdventDayDemo()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition active:scale-95">
+                        2. Я подписался — проверить ✓
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ОСНОВНАЯ ЛОГИКА ПРИЛОЖЕНИЯ
+         ===================================================================== -->
+    <script>
+        // Инициализация Telegram WebApp API
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+        // Состояние приложения (сохраняется в localStorage)
+        const STATE = {
+            userName: "Боец",
+            refId: "",
+            streakDays: 1,
+            lastVisitDate: "",
+            activityPoints: 1, // Влияет на звание
+            timerMode: 0, // 0: Классика, 1: Рабочий режим, 2: Новогодний вайб
+            tiredTotalCount: 14820,
+            currentTiredQuoteIndex: 0,
+            selectedSkin: "night",
+            unlockedSkins: ["night", "frost"],
+            unlockedAdventDays: [], // Досрочно открытые дни
+            invitedFriends: 0,
+            activeAdventModalDay: null
+        };
+
+        // Загрузка сохранённого прогресса из localStorage (если есть)
+        try {
+            const saved = JSON.parse(localStorage.getItem("dng_timer_state_2027_v2"));
+            if (saved) {
+                Object.assign(STATE, saved);
+            }
+        } catch (e) {
+            console.warn("LocalStorage недоступен:", e);
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem("dng_timer_state_2027_v2", JSON.stringify(STATE));
+            } catch (e) {}
+        }
+
+        // Набор статусов для кнопки "Я устал"
+        const TIRED_QUOTES = [
+            "«Заряд батареи: 4%, держусь на мандаринах»",
+            "«Глаз дёргается в такт новогодней гирлянде»",
+            "«Режим энергосбережения до 1 января включён»",
+            "«Кровь на 80% состоит из кофе и дедлайнов»",
+            "«Моё тотемное животное — усталый тюлень»",
+            "«Ещё один созвон — и я уеду в лес к белкам»",
+            "«Держусь из последних сил, как последний шарик на ёлке»",
+            "«Не трогайте меня, я уже мысленно ем оливье»",
+            "«Официально перевожу мозг в авиарежим»",
+            "«Годовой отчёт сам себя не закроет, но я попробую»",
+            "«Срочно требуется доза глинтвейна и плед»",
+            "«Считаю минуты до боя курантов как дембель»"
+        ];
+
+        // Скины для карточек
+        const SKINS = [
+            {
+                id: "night",
+                name: "Ночной дедлайн",
+                desc: "Глубокий тёмный графит, неоновый свет и строгий стиль",
+                priceLabel: "Бесплатно",
+                reqFriends: 0,
+                previewClass: "from-slate-900 via-indigo-950 to-slate-950 border-sky-400/40",
+                emoji: "🌃"
+            },
+            {
+                id: "frost",
+                name: "Снежный фронт",
+                desc: "Ледяной зимний синий, серебро и сияющие снежинки",
+                priceLabel: "Бесплатно",
+                reqFriends: 0,
+                previewClass: "from-sky-900 via-blue-950 to-indigo-950 border-cyan-300/40",
+                emoji: "❄️"
+            },
+            {
+                id: "carpet",
+                name: "Советский ковёр и оливье",
+                desc: "Уютный ретро-узор настенного ковра и золотой шрифт",
+                priceLabel: "За 3 друзей",
+                reqFriends: 3,
+                previewClass: "from-red-950 via-amber-900 to-red-950 border-amber-400/50",
+                emoji: "🧶"
+            },
+            {
+                id: "fire",
+                name: "Горящий дедлайн",
+                desc: "Огненно-красный тревожный стиль и режим паники",
+                priceLabel: "За 5 друзей",
+                reqFriends: 5,
+                previewClass: "from-rose-950 via-orange-900 to-slate-950 border-rose-500/50",
+                emoji: "🔥"
+            }
+        ];
+
+        // Открытие Telegram-канала через нативный API или браузер
+        function openChannelLink() {
+            triggerHaptic("light");
+            if (tg && tg.openTelegramLink) {
+                tg.openTelegramLink(CONFIG.CHANNEL_URL);
+            } else {
+                window.open(CONFIG.CHANNEL_URL, "_blank", "noopener");
+            }
+        }
+        // Инициализация Telegram WebApp, имени пользователя, реферального ID и серии дней
+        function initTelegramUser() {
+            let tgUserId = null;
+
+            if (tg) {
+                tg.ready();
+                tg.expand();
+                try {
+                    tg.setHeaderColor("#091224");
+                    tg.setBackgroundColor("#060b16");
+                } catch (e) {}
+
+                const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+                if (user) {
+                    if (user.first_name) STATE.userName = user.first_name;
+                    if (user.id) tgUserId = String(user.id);
+                }
+            }
+
+            // Генерация стабильного реферального ID
+            if (tgUserId) {
+                STATE.refId = tgUserId;
+            } else if (!STATE.refId) {
+                STATE.refId = String(Math.floor(100000 + Math.random() * 900000));
+            }
+
+            // Подсчёт ежедневной серии визитов (streak)
+            const todayKey = new Date().toISOString().slice(0, 10);
+            if (!STATE.lastVisitDate) {
+                STATE.streakDays = 1;
+                STATE.lastVisitDate = todayKey;
+            } else if (STATE.lastVisitDate !== todayKey) {
+                const prev = new Date(STATE.lastVisitDate);
+                const curr = new Date(todayKey);
+                const diffDays = Math.round((curr - prev) / 86400000);
+                STATE.streakDays = diffDays === 1 ? STATE.streakDays + 1 : 1;
+                STATE.lastVisitDate = todayKey;
+                STATE.activityPoints += 2;
+            }
+
+            saveState();
+            document.getElementById("userNameDisplay").textContent = STATE.userName;
+            document.getElementById("streakBadge").textContent = `🔥 ${STATE.streakDays} дн.`;
+            updateRankUI();
+        }
+
+        // Обновление динамического звания пользователя
+        function updateRankUI() {
+            let rank = "Рядовой дедлайнов";
+            if (STATE.activityPoints >= 14 || STATE.streakDays >= 7) rank = "Дембель 2027";
+            else if (STATE.activityPoints >= 8 || STATE.streakDays >= 4) rank = "Старшина авралов";
+            else if (STATE.activityPoints >= 3 || STATE.streakDays >= 2) rank = "Сержант годового отчёта";
+
+            document.getElementById("userRankDisplay").innerHTML = `<span>🎖</span> <span>${rank}</span>`;
+        }
+
+        // Переключение вкладок
+        function switchTab(tabName) {
+            triggerHaptic("light");
+            ["timer", "advent", "tuning"].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add("hidden");
+                const navBtn = document.getElementById(`nav-${t}`);
+                navBtn.classList.remove("text-sky-400", "bg-sky-400/10");
+                navBtn.classList.add("text-slate-400");
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            activeBtn.classList.remove("text-slate-400");
+            activeBtn.classList.add("text-sky-400", "bg-sky-400/10");
+
+            if (tabName === "advent") renderAdventGrid();
+            if (tabName === "tuning") renderTuningTab();
+        }
+
+        // =================================================================
+        // ЛОГИКА ТАЙМЕРА И ЕДИНИЦ ИЗМЕРЕНИЯ
+        // =================================================================
+        function getTimeMetrics() {
+            const now = new Date();
+            const target = new Date(CONFIG.TARGET_DATE);
+            const yearStart = new Date(CONFIG.YEAR_START);
+
+            let diffMs = target - now;
+            if (diffMs < 0) diffMs = 0;
+
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            // Процент пройденного 2026 года
+            const totalYearMs = target - yearStart;
+            const elapsedMs = Math.max(0, Math.min(totalYearMs, now - yearStart));
+            const percentPassed = ((elapsedMs / totalYearMs) * 100).toFixed(1);
+            const percentLeft = (100 - parseFloat(percentPassed)).toFixed(1);
+
+            // Подсчёт рабочих смен и понедельников до 1 января 2027
+            let workDays = 0;
+            let mondays = 0;
+            const tempDate = new Date(now);
+            tempDate.setHours(12, 0, 0, 0);
+            while (tempDate < target) {
+                const dayOfWeek = tempDate.getDay(); // 0 = Вс, 1 = Пн, ..., 6 = Сб
+                if (dayOfWeek >= 1 && dayOfWeek <= 5) workDays++;
+                if (dayOfWeek === 1) mondays++;
+                tempDate.setDate(tempDate.getDate() + 1);
+            }
+
+            // Новогодние единицы измерения
+            const totalHours = Math.max(1, Math.ceil(diffMs / (1000 * 60 * 60)));
+            const bowlsOlivier = Math.max(1, Math.ceil(days * 0.45));
+            const kgMandarins = Math.max(1, Math.ceil(days * 0.7));
+            const afterHolidaysPhrases = Math.max(2, workDays * 3 + 4);
+
+            return {
+                days, hours, minutes, seconds,
+                percentPassed, percentLeft,
+                workDays, mondays, totalHours,
+                bowlsOlivier, kgMandarins, afterHolidaysPhrases
+            };
+        }
+
+        function cycleTimerMode() {
+            triggerHaptic("medium");
+            STATE.timerMode = (STATE.timerMode + 1) % 3;
+            STATE.activityPoints++;
+            updateRankUI();
+            saveState();
+
+            // Обновляем точки-индикаторы
+            for (let i = 0; i < 3; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (i === STATE.timerMode) {
+                    dot.className = "w-5 h-1.5 rounded-full bg-sky-400 transition-all";
+                } else {
+                    dot.className = "w-1.5 h-1.5 rounded-full bg-slate-600 transition-all";
+                }
+            }
+
+            renderTimerDisplay(true);
+        }
+
+        function pad2(n) {
+            return String(n).padStart(2, "0");
+        }
+
+        function renderTimerDisplay(animate = false) {
+            const m = getTimeMetrics();
+            const container = document.getElementById("timerDisplayContainer");
+            const modeLabel = document.getElementById("timerModeLabel");
+
+            if (animate) {
+                container.classList.remove("animate-pop");
+                void container.offsetWidth; // перезапуск анимации
+                container.classList.add("animate-pop");
+            }
+
+            if (STATE.timerMode === 0) {
+                // Режим 1: Классика
+                modeLabel.innerHTML = `<span>⏳</span> До дембеля 2027 (Классика)`;
+                container.innerHTML = `
+                    <div class="grid grid-cols-4 gap-2 w-full text-center">
+                        <div class="bg-slate-950/65 border border-white/10 rounded-2xl py-3 px-1">
+                            <div class="mono-digits text-2xl sm:text-3xl font-extrabold text-white">${pad2(m.days)}</div>
+                            <div class="text-[11px] text-sky-300 font-medium mt-1">дней</div>
+                        </div>
+                        <div class="bg-slate-950/65 border border-white/10 rounded-2xl py-3 px-1">
+                            <div class="mono-digits text-2xl sm:text-3xl font-extrabold text-white">${pad2(m.hours)}</div>
+                            <div class="text-[11px] text-sky-300 font-medium mt-1">часов</div>
+                        </div>
+                        <div class="bg-slate-950/65 border border-white/10 rounded-2xl py-3 px-1">
+                            <div class="mono-digits text-2xl sm:text-3xl font-extrabold text-white">${pad2(m.minutes)}</div>
+                            <div class="text-[11px] text-sky-300 font-medium mt-1">минут</div>
+                        </div>
+                        <div class="bg-slate-950/65 border border-amber-400/30 rounded-2xl py-3 px-1">
+                            <div class="mono-digits text-2xl sm:text-3xl font-extrabold text-amber-300">${pad2(m.seconds)}</div>
+                            <div class="text-[11px] text-amber-200/80 font-medium mt-1">секунд</div>
+                        </div>
+                    </div>
+                `;
+            } else if (STATE.timerMode === 1) {
+                // Режим 2: Рабочий режим
+                modeLabel.innerHTML = `<span>💼</span> Рабочий режим выживания`;
+                container.innerHTML = `
+                    <div class="grid grid-cols-3 gap-2 w-full text-center">
+                        <div class="bg-slate-950/65 border border-sky-400/25 rounded-2xl py-3 px-1">
+                            <div class="mono-digits text-2xl font-extrabold text-sky-300">~${m.workDays}</div>
+                            <div class="text-[10px] text-slate-300 font-semibold mt-1">рабочих смен</div>
+                        </div>
+                        <div class="bg-slate-950/65 border border-rose-400/25 rounded-2xl py-3 px-1">
+                            <div class="mono-digits text-2xl font-extrabold text-rose-400">${m.mondays}</div>
+                            <div class="text-[10px] text-slate-300 font-semibold mt-1">понедельников</div>
+                        </div>
+                        <div class="bg-slate-950/65 border border-amber-400/25 rounded-2xl py-3 px-1">
+                            <div class="mono-digits text-2xl font-extrabold text-amber-300">${m.totalHours}</div>
+                            <div class="text-[10px] text-slate-300 font-semibold mt-1">часов терпения</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Режим 3: Новогодний вайб
+                modeLabel.innerHTML = `<span>🥗</span> В новогодних единицах`;
+                container.innerHTML = `
+                    <div class="grid grid-cols-3 gap-2 w-full text-center">
+                        <div class="bg-slate-950/65 border border-emerald-400/25 rounded-2xl py-3 px-1">
+                            <div class="text-lg mb-0.5">🥗</div>
+                            <div class="mono-digits text-xl font-extrabold text-emerald-300">${m.bowlsOlivier}</div>
+                            <div class="text-[10px] text-slate-300 font-medium mt-0.5">тазика оливье</div>
+                        </div>
+                        <div class="bg-slate-950/65 border border-amber-400/25 rounded-2xl py-3 px-1">
+                            <div class="text-lg mb-0.5">🍊</div>
+                            <div class="mono-digits text-xl font-extrabold text-amber-300">${m.kgMandarins} кг</div>
+                            <div class="text-[10px] text-slate-300 font-medium mt-0.5">мандаринов</div>
+                        </div>
+                        <div class="bg-slate-950/65 border border-purple-400/25 rounded-2xl py-3 px-1">
+                            <div class="text-lg mb-0.5">🗓</div>
+                            <div class="mono-digits text-xl font-extrabold text-purple-300">${m.afterHolidaysPhrases}</div>
+                            <div class="text-[10px] text-slate-300 font-medium mt-0.5 leading-tight">«после праздников»</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Обновление шкалы прогресса года
+            document.getElementById("yearPercentBadge").textContent = `${m.percentPassed}%`;
+            document.getElementById("yearProgressBar").style.width = `${m.percentPassed}%`;
+            document.getElementById("yearProgressCaption").innerHTML =
+                `2026 год пройден на <span class="text-white font-bold">${m.percentPassed}%</span> — до свободы осталось <span class="text-amber-300 font-bold">${m.percentLeft}%</span>`;
+        }
+
+        // =================================================================
+        // КНОПКА "Я УСТАЛ" И ЖИВОЙ СЧЁТЧИК ПО СТРАНЕ
+        // =================================================================
+        function formatNumberSpace(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        }
+
+        function pressTiredButton() {
+            triggerHaptic("heavy");
+            STATE.tiredTotalCount += 1;
+            STATE.activityPoints += 1;
+
+            // Выбираем новый случайный статус (не совпадающий с предыдущим)
+            let nextIdx;
+            do {
+                nextIdx = Math.floor(Math.random() * TIRED_QUOTES.length);
+            } while (nextIdx === STATE.currentTiredQuoteIndex && TIRED_QUOTES.length > 1);
+            STATE.currentTiredQuoteIndex = nextIdx;
+
+            saveState();
+            updateRankUI();
+
+            document.getElementById("tiredCounterDisplay").textContent = `${formatNumberSpace(STATE.tiredTotalCount)} чел.`;
+            const statusEl = document.getElementById("tiredStatusText");
+            statusEl.textContent = TIRED_QUOTES[STATE.currentTiredQuoteIndex];
+            statusEl.classList.remove("animate-pop");
+            void statusEl.offsetWidth;
+            statusEl.classList.add("animate-pop");
+
+            showToast("Понимаем, брат. Держимся до 1 января!", "😩");
+        }
+
+        // Имитация живого прироста уставших по всей стране раз в 4 секунды
+        setInterval(() => {
+            STATE.tiredTotalCount += Math.floor(Math.random() * 3) + 1;
+            document.getElementById("tiredCounterDisplay").textContent = `${formatNumberSpace(STATE.tiredTotalCount)} чел.`;
+        }, 4200);
+
+        // =================================================================
+        // ВКЛАДКА 2: АДВЕНТ-КАЛЕНДАРЬ И МОНЕТИЗАЦИЯ
+        // =================================================================
+        function renderAdventGrid() {
+            const grid = document.getElementById("adventGrid");
+            grid.innerHTML = "";
+
+            CONFIG.ADVENT_ITEMS.forEach(item => {
+                const isToday = item.day === CONFIG.DEFAULT_DEC_DAY;
+                const isUnlocked = item.day <= CONFIG.DEFAULT_DEC_DAY || STATE.unlockedAdventDays.includes(item.day);
+
+                const btn = document.createElement("button");
+                btn.onclick = () => openAdventDayModal(item);
+
+                if (isToday) {
+                    btn.className = "aspect-square rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-black text-sm flex flex-col items-center justify-center shadow-lg shadow-amber-500/30 border-2 border-white relative transition active:scale-90";
+                    btn.innerHTML = `<span>${item.day}</span><span class="text-[9px] uppercase font-extrabold">Сегодня</span>`;
+                } else if (isUnlocked) {
+                    btn.className = "aspect-square rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-white font-extrabold text-sm flex flex-col items-center justify-center transition active:scale-90";
+                    btn.innerHTML = `<span>${item.day}</span><span class="text-[10px]">🎁</span>`;
+                } else {
+                    btn.className = "aspect-square rounded-2xl bg-slate-900/80 border border-white/10 text-slate-400 font-bold text-sm flex flex-col items-center justify-center opacity-80 hover:opacity-100 transition active:scale-90";
+                    btn.innerHTML = `<span>${item.day}</span><span class="text-[10px]">🔒</span>`;
+                }
+
+                grid.appendChild(btn);
+            });
+
+            // Рендер нативных денежных офферов внизу из CONFIG.OFFERS
+            const offersContainer = document.getElementById("moneyOffersContainer");
+            offersContainer.innerHTML = CONFIG.OFFERS.map((offer, idx) => `
+                <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-white/10 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold text-amber-300 bg-amber-400/15 px-2 py-0.5 rounded-md">${offer.badge}</span>
+                        ${offer.promoCode ? `<button onclick="copyOfferPromo('${offer.promoCode}')" class="text-[11px] font-mono font-bold text-sky-300 bg-sky-400/10 hover:bg-sky-400/20 px-2 py-0.5 rounded border border-sky-400/30 transition">Код: ${offer.promoCode} 📋</button>` : ""}
+                    </div>
+                    <h4 class="text-sm font-extrabold text-white leading-snug">${offer.title}</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">${offer.subtitle}</p>
+                    <a href="${offer.url}" target="_blank" rel="noopener" onclick="triggerHaptic('light')" class="block w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-center text-xs font-extrabold transition">
+                        ${offer.buttonText}
+                    </a>
+                </div>
+            `).join("");
+        }
+
+        function copyOfferPromo(code) {
+            copyTextToClipboard(code);
+            triggerHaptic("success");
+            showToast(`Промокод ${code} скопирован!`, "🎁");
+        }
+
+        function openAdventDayModal(item) {
+            triggerHaptic("light");
+            STATE.activeAdventModalDay = item;
+            const isUnlocked = item.day <= CONFIG.DEFAULT_DEC_DAY || STATE.unlockedAdventDays.includes(item.day);
+
+            document.getElementById("adventModalDateBadge").textContent = `${item.day} декабря 2026`;
+
+            if (isUnlocked) {
+                document.getElementById("adventUnlockedContent").classList.remove("hidden");
+                document.getElementById("adventLockedContent").classList.add("hidden");
+
+                document.getElementById("adventModalTitle").textContent = item.title;
+                document.getElementById("adventModalPrediction").textContent = item.prediction;
+                document.getElementById("adventModalPartner").textContent = item.partner;
+                document.getElementById("adventModalBonusDesc").textContent = item.bonusDesc;
+                document.getElementById("adventModalPromo").textContent = item.promo;
+                document.getElementById("adventModalPartnerLink").href = item.url;
+            } else {
+                document.getElementById("adventUnlockedContent").classList.add("hidden");
+                document.getElementById("adventLockedContent").classList.remove("hidden");
+            }
+
+            openModal("adventModal");
+        }
+
+        function unlockAdventDayDemo() {
+            if (!STATE.activeAdventModalDay) return;
+            triggerHaptic("success");
+            const day = STATE.activeAdventModalDay.day;
+            if (!STATE.unlockedAdventDays.includes(day)) {
+                STATE.unlockedAdventDays.push(day);
+                STATE.activityPoints += 2;
+                saveState();
+                updateRankUI();
+            }
+            renderAdventGrid();
+            openAdventDayModal(STATE.activeAdventModalDay);
+            showToast(`Подписка подтверждена! Ячейка ${day} дек. открыта`, "🎉");
+        }
+
+        function copyAdventPromo() {
+            const promo = document.getElementById("adventModalPromo").textContent;
+            copyTextToClipboard(promo);
+            triggerHaptic("success");
+            showToast(`Промокод ${promo} скопирован!`, "🎁");
+        }
+
+        // =================================================================
+        // ВКЛАДКА 3: ТЮНИНГ (СКИНЫ И РЕФЕРАЛКА)
+        // =================================================================
+        function renderTuningTab() {
+            const container = document.getElementById("skinsContainer");
+            container.innerHTML = SKINS.map(skin => {
+                const isUnlocked = STATE.unlockedSkins.includes(skin.id);
+                const isSelected = STATE.selectedSkin === skin.id;
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-r ${skin.previewClass} border flex items-center justify-between gap-3 transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-black/30 flex items-center justify-center text-2xl shrink-0 border border-white/10">
+                                ${skin.emoji}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="text-sm font-extrabold text-white">${skin.name}</h4>
+                                </div>
+                                <p class="text-[11px] text-slate-200/80 leading-snug mt-0.5">${skin.desc}</p>
+                                <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-black/40 text-amber-300">
+                                    ${isUnlocked ? "✓ Доступен" : skin.priceLabel}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="shrink-0">
+                            ${isUnlocked
+                                ? `<button onclick="selectSkin('${skin.id}')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition ${isSelected ? 'bg-emerald-400 text-slate-950' : 'bg-white/15 text-white hover:bg-white/25'}">
+                                    ${isSelected ? "Выбран ✓" : "Выбрать"}
+                                   </button>`
+                                : `<button onclick="shareRefLink()" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition active:scale-95">
+                                    Позвать<br>друзей
+                                   </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            // Обновление реферального прогресса (шкала до 5 друзей)
+            const count = Math.min(5, STATE.invitedFriends);
+            document.getElementById("refCountBadge").textContent = `${STATE.invitedFriends} / 5 друзей`;
+            document.getElementById("refProgressBar").style.width = `${(count / 5) * 100}%`;
+            document.getElementById("refLinkInput").value = `${CONFIG.BOT_URL}?start=ref_${STATE.refId}`;
+
+            // Управление видимостью тестовой кнопки через CONFIG.DEMO_MODE
+            const demoBtn = document.getElementById("btnDemoAddFriend");
+            const actionGrid = document.getElementById("refActionButtons");
+            if (CONFIG.DEMO_MODE) {
+                demoBtn.classList.remove("hidden");
+                actionGrid.className = "grid grid-cols-2 gap-2";
+            } else {
+                demoBtn.classList.add("hidden");
+                actionGrid.className = "grid grid-cols-1 gap-2";
+            }
+        }
+        function copyRefLink() {
+            const link = document.getElementById("refLinkInput").value;
+            copyTextToClipboard(link);
+            triggerHaptic("success");
+            showToast("Реферальная ссылка скопирована!", "🔗");
+        }
+
+        function shareRefLink() {
+            triggerHaptic("medium");
+            const link = document.getElementById("refLinkInput").value;
+            const text = "Брат, я тут веду дембельский отсчёт до Нового года 2027 🎄 Заходи отмечать уровень усталости и забирать бонусы:";
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
+            if (tg && tg.openTelegramLink) {
+                tg.openTelegramLink(shareUrl);
+            } else {
+                window.open(shareUrl, "_blank", "noopener");
+            }
+        }
+
+        function demoAddFriend() {
+            triggerHaptic("medium");
+            STATE.invitedFriends += 1;
+            STATE.activityPoints += 2;
+            updateRankUI();
+
+            if (STATE.invitedFriends >= 3 && !STATE.unlockedSkins.includes("carpet")) {
+                STATE.unlockedSkins.push("carpet");
+                STATE.selectedSkin = "carpet";
+                updateActiveSkinBadge();
+                triggerHaptic("success");
+                launchConfettiBurst();
+                showToast("3 друга есть! Открыт «Советский ковёр и оливье»!", "🧶");
+            } else if (STATE.invitedFriends >= 5 && !STATE.unlockedSkins.includes("fire")) {
+                STATE.unlockedSkins.push("fire");
+                STATE.selectedSkin = "fire";
+                updateActiveSkinBadge();
+                triggerHaptic("success");
+                launchConfettiBurst();
+                showToast("5 друзей есть! Открыт скин «Горящий дедлайн»!", "🔥");
+            } else {
+                showToast(`Друг засчитан! Приглашено: ${STATE.invitedFriends} из 5`, "🤝");
+            }
+            saveState();
+            renderTuningTab();
+        }
+
+        // =================================================================
+        // ГЕНЕРАТОР КАРТОЧКИ НА HTML5 CANVAS (1080x1350, соотношение 4:5)
+        // =================================================================
+        function openShareCardModal() {
+            triggerHaptic("medium");
+            renderShareCardCanvas();
+            openModal("shareModal");
+        }
+
+        function renderShareCardCanvas() {
+            const canvas = document.getElementById("cardCanvas");
+            const ctx = canvas.getContext("2d");
+            const W = canvas.width;
+            const H = canvas.height;
+            const m = getTimeMetrics();
+
+            ctx.clearRect(0, 0, W, H);
+
+            // 1. Фон в зависимости от выбранного скина
+            if (STATE.selectedSkin === "carpet") {
+                // Скин: Советский ковёр и оливье
+                const grad = ctx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, "#4a0e17");
+                grad.addColorStop(0.5, "#7c1d26");
+                grad.addColorStop(1, "#3b0910");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Геометрический орнамент ковра по краям и сетке
+                ctx.strokeStyle = "rgba(251, 191, 36, 0.22)";
+                ctx.lineWidth = 4;
+                for (let y = 80; y < H - 80; y += 90) {
+                    for (let x = 80; x < W - 80; x += 90) {
+                        ctx.beginPath();
+                        ctx.moveTo(x, y - 22);
+                        ctx.lineTo(x + 22, y);
+                        ctx.lineTo(x, y + 22);
+                        ctx.lineTo(x - 22, y);
+                        ctx.closePath();
+                        ctx.stroke();
+                    }
+                }
+                // Двойная золотая рамка ковра
+                ctx.strokeStyle = "#fbbf24";
+                ctx.lineWidth = 10;
+                ctx.strokeRect(42, 42, W - 84, H - 84);
+                ctx.lineWidth = 3;
+                ctx.strokeRect(62, 62, W - 124, H - 124);
+
+            } else if (STATE.selectedSkin === "fire") {
+                // Скин: Горящий дедлайн
+                const grad = ctx.createLinearGradient(0, 0, 0, H);
+                grad.addColorStop(0, "#2b0912");
+                grad.addColorStop(0.55, "#7f1d1d");
+                grad.addColorStop(1, "#c2410c");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Искры
+                for (let i = 0; i < 65; i++) {
+                    const rx = (i * 173) % W;
+                    const ry = (i * 293) % H;
+                    const r = (i % 6) + 2;
+                    ctx.fillStyle = i % 2 === 0 ? "rgba(253, 224, 71, 0.45)" : "rgba(251, 146, 60, 0.35)";
+                    ctx.beginPath();
+                    ctx.arc(rx, ry, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+            } else if (STATE.selectedSkin === "frost") {
+                // Скин: Снежный фронт
+                const grad = ctx.createLinearGradient(0, 0, W, H);
+                grad.addColorStop(0, "#082f49");
+                grad.addColorStop(0.5, "#0c4a6e");
+                grad.addColorStop(1, "#1e1b4b");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Снежинки-кружочки
+                for (let i = 0; i < 75; i++) {
+                    const sx = (i * 197) % W;
+                    const sy = (i * 311) % H;
+                    const sr = (i % 7) + 2;
+                    ctx.fillStyle = "rgba(186, 230, 253, 0.35)";
+                    ctx.beginPath();
+                    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+            } else {
+                // Скин по умолчанию: Ночной дедлайн
+                const grad = ctx.createLinearGradient(0, 0, 0, H);
+                grad.addColorStop(0, "#091224");
+                grad.addColorStop(0.5, "#111f3d");
+                grad.addColorStop(1, "#060b16");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, W, H);
+
+                // Неоновые круги на фоне
+                ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+                ctx.beginPath();
+                ctx.arc(W * 0.85, H * 0.15, 260, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = "rgba(251, 191, 36, 0.08)";
+                ctx.beginPath();
+                ctx.arc(W * 0.15, H * 0.85, 280, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 2. Шапка карточки: заголовок и имя бойца
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = "800 34px Inter, sans-serif";
+            ctx.fillText("🎄 ДНГ ТАЙМЕР • ДЕМБЕЛЬ 2027", W / 2, 145);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "900 54px Inter, sans-serif";
+            ctx.fillText(STATE.userName, W / 2, 225);
+
+            const rankText = document.getElementById("userRankDisplay").innerText.replace("🎖", "").trim();
+            ctx.fillStyle = "#fbbf24";
+            ctx.font = "700 32px Inter, sans-serif";
+            ctx.fillText(`🎖 ${rankText}`, W / 2, 280);
+
+            // 3. Центральный блок с цифрами отсчёта
+            roundRect(ctx, 90, 340, W - 180, 310, 40, "rgba(7, 13, 25, 0.72)", "rgba(255, 255, 255, 0.18)");
+
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "700 28px Inter, sans-serif";
+            ctx.fillText("ДО СВОБОДЫ И НОВОГО ГОДА ОСТАЛОСЬ:", W / 2, 405);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "800 104px 'JetBrains Mono', monospace";
+            ctx.fillText(`${m.days} дн. ${pad2(m.hours)} ч.`, W / 2, 525);
+
+            ctx.fillStyle = "#38bdf8";
+            ctx.font = "700 32px Inter, sans-serif";
+            ctx.fillText(`или ~${m.workDays} рабочих смен и ${m.bowlsOlivier} тазика оливье`, W / 2, 595);
+
+            // 4. Прогресс-бар 2026 года
+            ctx.fillStyle = "#e2e8f0";
+            ctx.font = "700 30px Inter, sans-serif";
+            ctx.fillText(`2026 год пройден на ${m.percentPassed}%`, W / 2, 730);
+
+            roundRect(ctx, 110, 760, W - 220, 44, 22, "rgba(15, 23, 42, 0.9)", "rgba(255, 255, 255, 0.15)");
+            const fillW = Math.max(44, ((W - 228) * parseFloat(m.percentPassed)) / 100);
+            const barGrad = ctx.createLinearGradient(114, 0, 114 + fillW, 0);
+            barGrad.addColorStop(0, "#38bdf8");
+            barGrad.addColorStop(1, "#fbbf24");
+            roundRect(ctx, 114, 764, fillW, 36, 18, barGrad, null);
+
+            // 5. Карточка статуса усталости
+            roundRect(ctx, 90, 865, W - 180, 250, 36, "rgba(244, 63, 94, 0.16)", "rgba(251, 113, 133, 0.4)");
+
+            ctx.fillStyle = "#fda4af";
+            ctx.font = "800 26px Inter, sans-serif";
+            ctx.fillText("ТЕКУЩЕЕ СОСТОЯНИЕ:", W / 2, 925);
+
+            ctx.fillStyle = "#fef08a";
+            ctx.font = "800 38px Inter, sans-serif";
+            const statusQuote = TIRED_QUOTES[STATE.currentTiredQuoteIndex];
+            wrapCanvasText(ctx, statusQuote, W / 2, 990, W - 250, 48);
+
+            // 6. Водяной знак бота и канала внизу
+            ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+            ctx.font = "700 28px Inter, sans-serif";
+            ctx.fillText(`@${CONFIG.BOT_USERNAME} • @${CONFIG.CHANNEL_USERNAME}`, W / 2, 1245);
+
+            // Переносим результат в <img> для удобного превью и долгого нажатия на мобильных
+            document.getElementById("generatedCardPreview").src = canvas.toDataURL("image/png");
+        }
+
+        // Вспомогательная функция скруглённого прямоугольника для Canvas
+        function roundRect(ctx, x, y, width, height, radius, fillStyle, strokeStyle) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+            if (fillStyle) {
+                ctx.fillStyle = fillStyle;
+                ctx.fill();
+            }
+            if (strokeStyle) {
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+        }
+
+        // Перенос длинного текста на Canvas
+        function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(" ");
+            let line = "";
+            let currentY = y;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + " ";
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, currentY);
+                    line = words[n] + " ";
+                    currentY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, currentY);
+        }
+
+        function downloadCardPNG() {
+            triggerHaptic("success");
+            const canvas = document.getElementById("cardCanvas");
+            const link = document.createElement("a");
+            link.download = `dng-timer-2027-${STATE.selectedSkin}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+            showToast("Карточка сохранена в PNG!", "💾");
+        }
+
+        async function shareGeneratedCard() {
+            triggerHaptic("medium");
+            const canvas = document.getElementById("cardCanvas");
+            const shareText = `Мой дембельский отсчёт до Нового года 2027 🎄 Проверь свой: ${CONFIG.BOT_URL}`;
+
+            if (navigator.share && navigator.canShare) {
+                try {
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+                    const file = new File([blob], "dng-2027.png", { type: "image/png" });
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            title: "ДНГ Таймер 2027",
+                            text: shareText,
+                            files: [file]
+                        });
+                        return;
+                    }
+                } catch (err) {
+                    console.log("Share cancelled or fallback:", err);
+                }
+            }
+
+            // Fallback: переход в Telegram Share со ссылкой на бота
+            const tgShareUrl = `https://t.me/share/url?url=${encodeURIComponent(CONFIG.BOT_URL)}&text=${encodeURIComponent(shareText)}`;
+            if (tg && tg.openTelegramLink) {
+                tg.openTelegramLink(tgShareUrl);
+            } else {
+                copyTextToClipboard(shareText);
+                showToast("Текст со ссылкой скопирован! Сохрани картинку и отправь в чат", "🚀");
+            }
+        }
+
+        // =================================================================
+        // УТИЛИТЫ: МОДАЛЬНЫЕ ОКНА, УВЕДОМЛЕНИЯ, БУФЕР ОБМЕНА И СКИНЫ
+        // =================================================================
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        let toastTimer = null;
+        function showToast(message, icon = "✨") {
+            const toast = document.getElementById("toast");
+            const toastIcon = document.getElementById("toastIcon");
+            const toastText = document.getElementById("toastText");
+            if (!toast) return;
+
+            toastIcon.textContent = icon;
+            toastText.textContent = message;
+            toast.classList.add("show");
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2800);
+        }
+
+        function triggerHaptic(type = "light") {
+            try {
+                if (tg && tg.HapticFeedback) {
+                    if (type === "success" || type === "error" || type === "warning") {
+                        tg.HapticFeedback.notificationOccurred(type);
+                    } else {
+                        tg.HapticFeedback.impactOccurred(type);
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function copyTextToClipboard(text) {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+            } catch (e) {
+                console.warn("Не удалось скопировать текст:", e);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function selectSkin(skinId) {
+            if (!STATE.unlockedSkins.includes(skinId)) return;
+            STATE.selectedSkin = skinId;
+            STATE.activityPoints += 1;
+            saveState();
+            updateRankUI();
+            updateActiveSkinBadge();
+            renderTuningTab();
+            triggerHaptic("success");
+
+            const skinObj = SKINS.find(s => s.id === skinId);
+            showToast(`Выбран скин «${skinObj ? skinObj.name : skinId}»`, "🎨");
+        }
+
+        function updateActiveSkinBadge() {
+            const badge = document.getElementById("activeSkinBadge");
+            if (!badge) return;
+            const skinObj = SKINS.find(s => s.id === STATE.selectedSkin);
+            badge.textContent = skinObj ? skinObj.name.split(" ")[0] : "Скин";
+        }
+
+        // =================================================================
+        // ФОНОВЫЙ CANVAS: СНЕГОПАД И КОНФЕТТИ
+        // =================================================================
+        const snowCanvas = document.getElementById("snowCanvas");
+        const snowCtx = snowCanvas.getContext("2d");
+        let snowflakes = [];
+        let confettiParticles = [];
+
+        function resizeSnowCanvas() {
+            if (!snowCanvas) return;
+            snowCanvas.width = snowCanvas.offsetWidth || Math.min(window.innerWidth, 480);
+            snowCanvas.height = snowCanvas.offsetHeight || window.innerHeight;
+        }
+
+        function initSnowflakes() {
+            resizeSnowCanvas();
+            snowflakes = [];
+            const count = 55;
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: Math.random() * 2.6 + 1,
+                    speedY: Math.random() * 1.1 + 0.4,
+                    drift: (Math.random() - 0.5) * 0.5,
+                    opacity: Math.random() * 0.55 + 0.2
+                });
+            }
+        }
+
+        function launchConfettiBurst() {
+            const colors = ["#38bdf8", "#fbbf24", "#f43f5e", "#34d399", "#a78bfa", "#ffffff"];
+            const centerX = (snowCanvas.width || 360) / 2;
+            const centerY = (snowCanvas.height || 640) * 0.35;
+            for (let i = 0; i < 65; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                confettiParticles.push({
+                    x: centerX,
+                    y: centerY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3,
+                    size: Math.random() * 7 + 4,
+                    color: colors[i % colors.length],
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.2,
+                    alpha: 1
+                });
+            }
+        }
+
+        function animateSnow() {
+            if (!snowCanvas || !snowCtx) return;
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+            // Отрисовка падающего снега
+            for (let i = 0; i < snowflakes.length; i++) {
+                const f = snowflakes[i];
+                f.y += f.speedY;
+                f.x += f.drift;
+
+                if (f.y > snowCanvas.height + 5) {
+                    f.y = -5;
+                    f.x = Math.random() * snowCanvas.width;
+                }
+                if (f.x > snowCanvas.width + 5) f.x = -5;
+                if (f.x < -5) f.x = snowCanvas.width + 5;
+
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(224, 242, 254, ${f.opacity})`;
+                snowCtx.fill();
+            }
+
+            // Отрисовка конфетти при разблокировке скина
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.16;
+                p.rotation += p.vRot;
+                p.alpha -= 0.015;
+
+                if (p.alpha <= 0) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+
+                snowCtx.save();
+                snowCtx.translate(p.x, p.y);
+                snowCtx.rotate(p.rotation);
+                snowCtx.globalAlpha = Math.max(0, p.alpha);
+                snowCtx.fillStyle = p.color;
+                snowCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                snowCtx.restore();
+            }
+
+            requestAnimationFrame(animateSnow);
+        }
+
+        window.addEventListener("resize", resizeSnowCanvas);
+
+        // Инициализация приложения при загрузке страницы
+        function startApp() {
+            initTelegramUser();
+            updateActiveSkinBadge();
+
+            document.getElementById("tiredCounterDisplay").textContent = `${formatNumberSpace(STATE.tiredTotalCount)} чел.`;
+            document.getElementById("tiredStatusText").textContent = TIRED_QUOTES[STATE.currentTiredQuoteIndex] || TIRED_QUOTES[0];
+
+            for (let i = 0; i < 3; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (dot) {
+                    dot.className = i === STATE.timerMode
+                        ? "w-5 h-1.5 rounded-full bg-sky-400 transition-all"
+                        : "w-1.5 h-1.5 rounded-full bg-slate-600 transition-all";
+                }
+            }
+
+            renderTimerDisplay(false);
+            setInterval(() => renderTimerDisplay(false), 1000);
+
+            initSnowflakes();
+            animateSnow();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", startApp);
+        } else {
+            startApp();
+        }
+    </script>
+</body>
+</html>
