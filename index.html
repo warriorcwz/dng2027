@@ -41,7 +41,6 @@
             box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
         }
 
-        /* Пульсация рубиновой звезды и салютов на фоне */
         @keyframes starPulse {
             0%, 100% { transform: scale(1); opacity: 0.9; }
             50% { transform: scale(1.08); opacity: 1; }
@@ -51,7 +50,6 @@
             animation: starPulse 2.4s infinite ease-in-out;
         }
 
-        /* Блик на шкале прогресса */
         .progress-shimmer {
             position: relative;
             overflow: hidden;
@@ -70,7 +68,6 @@
             100% { left: 160%; }
         }
 
-        /* Физика кликера мандаринки и всплывающих +1 🍊 */
         .mandarin-tap-btn {
             transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
             touch-action: manipulation;
@@ -119,7 +116,6 @@
             scrollbar-width: none;
         }
 
-        /* Анимация тряски дембельского лутбокса перед открытием */
         @keyframes crateShake {
             0%, 100% { transform: rotate(0deg) scale(1); }
             20% { transform: rotate(-10deg) scale(1.06); }
@@ -131,7 +127,6 @@
             animation: crateShake 0.65s ease-in-out;
         }
 
-        /* Мерцание огня для предмета «Горящая голова» */
         @keyframes flameFlicker {
             0%, 100% { transform: scaleY(1) skewX(0deg); }
             35% { transform: scaleY(1.08) skewX(-3deg); }
@@ -142,7 +137,6 @@
             animation: flameFlicker 0.7s infinite ease-in-out;
         }
 
-        /* Пульсация ауры для мифических артефактов бойца */
         @keyframes mythicItemPulse {
             0%, 100% { opacity: 0.78; transform: scale(0.97); }
             50% { opacity: 1; transform: scale(1.05); }
@@ -153,7 +147,6 @@
             animation: mythicItemPulse 2s infinite ease-in-out;
         }
 
-        /* Подсветка карточек по редкости (Редкий / Эпический / Легендарный / Мифический) */
         @keyframes mythicGlow {
             0%, 100% { box-shadow: 0 0 14px rgba(244, 63, 94, 0.38), inset 0 0 10px rgba(250, 204, 21, 0.16); border-color: rgba(251, 113, 133, 0.85); }
             50% { box-shadow: 0 0 22px rgba(250, 204, 21, 0.55), inset 0 0 14px rgba(244, 63, 94, 0.25); border-color: rgba(253, 224, 71, 0.95); }
@@ -172,76 +165,7 @@
         .rarity-rare {
             border-color: rgba(56, 189, 248, 0.45) !important;
         }
-        /* Резервные стили на случай, если Tailwind CDN не успел загрузиться в предпросмотре */
         .hidden { display: none !important; }
-        .flex { display: flex; }
-        .grid { display: grid; }
-        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        .gap-1\.5 { gap: 0.375rem; }
-        .gap-2 { gap: 0.5rem; }
-        .gap-2\.5 { gap: 0.625rem; }
-        .gap-3 { gap: 0.75rem; }
-        .items-center { align-items: center; }
-        .items-start { align-items: flex-start; }
-        .justify-between { justify-content: space-between; }
-        .justify-center { justify-content: center; }
-        .flex-col { flex-direction: column; }
-        .flex-1 { flex: 1 1 0%; }
-        .shrink-0 { flex-shrink: 0; }
-        .w-full { width: 100%; }
-        .max-w-\[440px\] { max-width: 440px; }
-        .mx-auto { margin-left: auto; margin-right: auto; }
-        .p-2 { padding: 0.5rem; }
-        .p-2\.5 { padding: 0.625rem; }
-        .p-3 { padding: 0.75rem; }
-        .p-3\.5 { padding: 0.875rem; }
-        .p-4 { padding: 1rem; }
-        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
-        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-        .px-4 { padding-left: 1rem; padding-right: 1rem; }
-        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
-        .rounded-xl { border-radius: 0.75rem; }
-        .rounded-2xl { border-radius: 1rem; }
-        .rounded-3xl { border-radius: 1.5rem; }
-        .rounded-full { border-radius: 9999px; }
-        .text-white { color: #ffffff; }
-        .text-slate-200 { color: #e2e8f0; }
-        .text-slate-300 { color: #cbd5e1; }
-        .text-slate-400 { color: #94a3b8; }
-        .text-amber-200 { color: #fde68a; }
-        .text-amber-300 { color: #fcd34d; }
-        .text-sky-200 { color: #bae6fd; }
-        .text-sky-300 { color: #7dd3fc; }
-        .text-emerald-300 { color: #6ee7b7; }
-        .text-purple-200 { color: #e9d5ff; }
-        .text-rose-300 { color: #fda4af; }
-        .text-slate-950 { color: #020617; }
-        .text-xs { font-size: 0.75rem; line-height: 1rem; }
-        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-        .text-base { font-size: 1rem; line-height: 1.5rem; }
-        .font-bold { font-weight: 700; }
-        .font-extrabold { font-weight: 800; }
-        .font-black { font-weight: 900; }
-        .text-center { text-align: center; }
-        .text-left { text-align: left; }
-        .fixed { position: fixed; }
-        .relative { position: relative; }
-        .inset-0 { inset: 0; }
-        .bottom-0 { bottom: 0; }
-        .left-0 { left: 0; }
-        .right-0 { right: 0; }
-        .z-0 { z-index: 0; }
-        .z-10 { z-index: 10; }
-        .z-40 { z-index: 40; }
-        .z-50 { z-index: 50; }
-        button { color: inherit; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.14); cursor: pointer; }
     </style>
 </head>
 <body class="relative antialiased">
@@ -265,7 +189,6 @@
         <header class="px-4 pt-4 pb-2 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
                 <div id="headerRankAvatar" onclick="openRanksModal()" title="Открыть табель званий" class="shrink-0 cursor-pointer active:scale-95 transition flex items-center justify-center">
-                    <!-- Мини-погон с лычками/звёздами подставляется через JS -->
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
@@ -306,7 +229,7 @@
         <!-- КОНТЕНТ ВКЛАДОК -->
         <main class="px-4 pt-2 space-y-3.5 flex-1">
 
-            <!-- ПАНЕЛЬ ТЕСТИРОВЩИКА (показывается только при CONFIG.DEMO_MODE = true) -->
+            <!-- ПАНЕЛЬ ТЕСТИРОВЩИКА -->
             <div id="demoControlPanel" class="hidden glass-card p-3 border-emerald-400/45 bg-emerald-950/40 space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-extrabold text-emerald-300 uppercase tracking-wider">🧪 Демо-пульт тестировщика</span>
@@ -412,7 +335,7 @@
                     </p>
                     <button id="tiredActionBtn" onclick="pressTiredButton()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-slate-950 font-black text-sm shadow-lg shadow-rose-500/25 transition active:scale-95 flex items-center justify-center gap-2">
                         <span id="tiredBtnLabel">Я устал 😩</span>
-                        <span id="tiredBtnBadge" class="text-xs px-2 py-0.5 rounded-lg bg-black/20 text-white font-extrabold">+5 🍊</span>
+                        <span id="tiredBtnBadge" class="text-xs px-2 py-0.5 rounded-lg bg-black/20 text-white font-extrabold">+15 🍊</span>
                     </button>
                 </div>
 
@@ -421,7 +344,6 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <div id="clickerPogonBox" onclick="openRanksModal()" class="shrink-0 cursor-pointer active:scale-95 transition">
-                                <!-- Погон текущего звания -->
                             </div>
                             <div class="min-w-0">
                                 <div class="text-[10px] uppercase tracking-wider text-amber-300/90 font-extrabold">
@@ -454,10 +376,10 @@
                             </p>
                             <div class="flex items-center gap-2 pt-0.5">
                                 <span id="tapPowerBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                                    +1 🍊 за тап
+                                    +2 🍊 за тап
                                 </span>
                                 <span id="energyBadge" class="mono-digits text-[10px] font-bold text-sky-300">
-                                    ⚡ 250/250
+                                    ⚡ 350/350
                                 </span>
                             </div>
                         </div>
@@ -474,7 +396,7 @@
                     <div>
                         <div class="flex items-start justify-between gap-2 text-[11px] font-semibold mb-1.5">
                             <span id="nextRankLabel" class="text-slate-300 leading-snug">До звания «Ефрейтор „Давайте после праздников“»</span>
-                            <span id="nextRankNumbers" class="mono-digits text-amber-300 font-bold shrink-0">0 / 500 🍊</span>
+                            <span id="nextRankNumbers" class="mono-digits text-amber-300 font-bold shrink-0">0 / 400 🍊</span>
                         </div>
                         <div class="w-full h-2.5 bg-slate-950 rounded-full p-0.5 border border-white/10 overflow-hidden">
                             <div id="rankProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-300" style="width: 0%;"></div>
@@ -527,43 +449,37 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <h2 class="text-base font-extrabold text-white">🧰 Аптечка выжившего</h2>
-                            <p class="text-xs text-slate-300 mt-0.5">Открывай ячейку дня — забирай предсказание, бонус и +30 🍊</p>
+                            <p class="text-xs text-slate-300 mt-0.5">Открывай ячейку дня — забирай предсказание, бонус и +75 🍊</p>
                         </div>
                         <span id="adventTodayBadge" class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
-                            9 дек.
+                            10 дек.
                         </span>
                     </div>
 
-                    <!-- Сетка 31 дня декабря -->
                     <div id="adventGrid" class="grid grid-cols-5 gap-2 mt-4">
-                        <!-- Заполняется через JS -->
                     </div>
                 </div>
 
-                <!-- Нижний монетизационный блок с 3 лучшими офферами -->
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between px-1">
                         <h3 class="text-sm font-extrabold text-white">🎁 Добить бюджет на подарки</h3>
                         <span class="text-[10px] font-bold text-slate-400 uppercase">Бонусы партнёров</span>
                     </div>
                     <div id="offersContainer" class="space-y-2.5">
-                        <!-- Заполняется через JS -->
                     </div>
                 </div>
             </section>
 
             <!-- ===============================================================
-                 ВКЛАДКА 3: ТЮНИНГ (ПЕРСОНАЖ, СКИНЫ И РЕФЕРАЛЫ)
+                 ВКЛАДКА 3: ТЮНИНГ (ПЕРСОНАЖ, СКИНЫ, ЗАДАНИЯ И РЕФЕРАЛЫ)
                  =============================================================== -->
             <section id="tab-tuning" class="hidden space-y-4">
-                <!-- Кастомизация офисного выжившего (М/Ж + предметы) -->
                 <div class="glass-card p-4 space-y-3.5 border-amber-400/30">
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base font-extrabold text-white">🧑‍💼 Кастомизация бойца</h2>
                             <p class="text-[11px] text-slate-300 mt-0.5">Выбери пол и снаряжение для декабрьского аврала</p>
                         </div>
-                        <!-- Переключатель пола М / Ж -->
                         <div class="flex p-1 rounded-xl bg-slate-950/80 border border-white/15 shrink-0">
                             <button onclick="setCharacterGender('male')" id="genderBtnMale" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-500 text-slate-950 transition">
                                 👨 М
@@ -574,11 +490,9 @@
                         </div>
                     </div>
 
-                    <!-- Сцена с персонажем -->
                     <div id="characterStageBox" class="rounded-2xl border border-white/15 p-3 flex flex-col items-center justify-center relative overflow-hidden transition-all" style="background: var(--bg-gradient);">
                         <div id="stageThemeDecor" class="absolute inset-0 pointer-events-none opacity-85"></div>
                         <div id="tuningCharacterPreview" class="relative z-10 w-36 h-40 flex items-center justify-center">
-                            <!-- Крупный SVG персонажа -->
                         </div>
                         <div id="tuningEquippedLabels" class="relative z-10 mt-1 px-3 py-1.5 rounded-2xl bg-slate-950/80 border border-white/15 text-[11px] font-bold text-amber-200 text-center leading-snug max-w-full">
                             ☕ Кружка кофе • 💊 Таблетка от стресса
@@ -588,9 +502,7 @@
                         </div>
                     </div>
 
-                    <!-- Сетка предметов персонажа -->
                     <div id="charItemsContainer" class="grid grid-cols-2 gap-2">
-                        <!-- Заполняется через JS -->
                     </div>
                 </div>
 
@@ -600,7 +512,7 @@
                         <div>
                             <h2 class="text-base font-extrabold text-white">🤝 Позвать коллег по несчастью</h2>
                             <p class="text-xs text-slate-300 mt-1">
-                                За каждого друга даём <span class="text-amber-300 font-bold">+150 🍊</span> к званию и открываем редкие скины!
+                                За каждого друга даём <span class="text-amber-300 font-bold">+400 🍊</span> к званию и открываем редкие скины!
                             </p>
                         </div>
                         <button onclick="refreshReferralsNow()" title="Проверить новых друзей" class="px-2.5 py-1 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-extrabold shrink-0 flex items-center gap-1 transition active:scale-95">
@@ -640,7 +552,6 @@
                         </span>
                     </div>
                     <div id="tasksListContainer" class="space-y-2">
-                        <!-- Заполняется через JS -->
                     </div>
                 </div>
 
@@ -653,7 +564,6 @@
                         </button>
                     </div>
                     <div id="skinsContainer" class="space-y-2.5">
-                        <!-- Заполняется через JS -->
                     </div>
                 </div>
             </section>
@@ -715,15 +625,14 @@
         <div class="bg-slate-900 border border-amber-400/30 rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl animate-pop">
             <div class="flex items-center justify-between">
                 <span id="adventModalDateBadge" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
-                    9 декабря 2026
+                    10 декабря 2026
                 </span>
                 <button onclick="closeModal('adventModal')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center hover:bg-white/20">✕</button>
             </div>
 
-            <!-- Открытый день -->
             <div id="adventUnlockedContent" class="space-y-4">
                 <div>
-                    <h3 id="adventModalTitle" class="text-lg font-extrabold text-white">День железной выдержки</h3>
+                    <h3 id="adventModalTitle" class="text-lg font-extrabold text-white">Удача в рабочих чатах</h3>
                     <div class="mt-2.5 p-3.5 rounded-2xl bg-slate-950/75 border border-sky-400/25">
                         <div class="text-[10px] uppercase tracking-wider text-sky-300 font-extrabold mb-1">🔮 Предсказание дня</div>
                         <p id="adventModalPrediction" class="text-xs text-slate-200 leading-relaxed">
@@ -735,13 +644,13 @@
                 <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-400/30 space-y-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[10px] uppercase tracking-wider text-amber-300 font-extrabold">🎁 Бонус от партнёра</span>
-                        <span id="adventModalPartner" class="text-xs font-extrabold text-white">Купер</span>
+                        <span id="adventModalPartner" class="text-xs font-extrabold text-white">Литрес</span>
                     </div>
                     <p id="adventModalBonusDesc" class="text-xs text-slate-300 leading-snug">
                         Описание бонуса
                     </p>
                     <div class="flex items-center justify-between gap-2 bg-slate-950/80 border border-dashed border-amber-400/50 rounded-xl px-3 py-2">
-                        <span id="adventModalPromo" class="mono-digits text-sm font-extrabold text-amber-300">снег500</span>
+                        <span id="adventModalPromo" class="mono-digits text-sm font-extrabold text-amber-300">pampadu9hxxm</span>
                         <button onclick="copyOfferPromo(document.getElementById('adventModalPromo').textContent)" class="text-[11px] font-extrabold text-sky-300 hover:text-white">
                             Копировать 📋
                         </button>
@@ -752,7 +661,6 @@
                 </div>
             </div>
 
-            <!-- Закрытый будущий день -->
             <div id="adventLockedContent" class="hidden space-y-4 text-center py-2">
                 <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-3xl">
                     🔒
@@ -760,7 +668,7 @@
                 <div>
                     <h3 class="text-lg font-extrabold text-white">Ячейка ещё не наступила</h3>
                     <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                        Чтобы открыть предсказание, промокод и забрать <span class="text-amber-300 font-bold">+30 🍊</span> досрочно, подпишись на наш канал <span class="text-sky-300 font-bold">@DNG2027</span>!
+                        Чтобы открыть предсказание, промокод и забрать <span class="text-amber-300 font-bold">+75 🍊</span> досрочно, подпишись на наш канал <span class="text-sky-300 font-bold">@DNG2027</span>!
                     </p>
                 </div>
                 <div class="space-y-2.5 pt-1">
@@ -791,7 +699,6 @@
             </div>
 
             <div id="ranksListContainer" class="flex-1 overflow-y-auto space-y-2 py-3 pr-0.5">
-                <!-- Заполняется через JS -->
             </div>
 
             <button onclick="closeModal('ranksModal')" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs shrink-0 transition active:scale-95">
@@ -801,7 +708,7 @@
     </div>
 
     <!-- =====================================================================
-         МОДАЛЬНОЕ ОКНО 4: ДЕМБЕЛЬСКИЕ ЛУТБОКСЫ (МАНДАРИНЫ + ФОНЫ ПРОФИЛЯ)
+         МОДАЛЬНОЕ ОКНО 4: ДЕМБЕЛЬСКИЕ ЛУТБОКСЫ
          ===================================================================== -->
     <div id="lootboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3">
         <div class="bg-slate-900 border border-purple-400/35 rounded-3xl w-full max-w-[390px] max-h-[92vh] overflow-y-auto p-4 space-y-3 shadow-2xl animate-pop text-center">
@@ -826,13 +733,12 @@
                     </p>
                 </div>
 
-                <!-- Плашка выпавшей награды -->
                 <div id="lootboxRewardBanner" class="hidden p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 to-purple-500/20 border border-amber-400/45 space-y-0.5 animate-pop">
                     <div id="lootboxRewardBadge" class="text-[10px] uppercase tracking-wider font-black text-amber-300">
                         🎉 ВЫПАЛА НАГРАДА!
                     </div>
                     <div id="lootboxRewardTitle" class="text-sm font-extrabold text-white">
-                        +60 🍊 в копилку!
+                        +100 🍊 в копилку!
                     </div>
                     <div id="lootboxRewardSub" class="text-[11px] text-slate-200">
                         Отличная прибавка к следующему погону
@@ -840,12 +746,11 @@
                 </div>
             </div>
 
-            <!-- Шансы дропа (прогрессивный диапазон под текущее звание) -->
             <div class="space-y-2 text-left bg-slate-950/75 border border-white/10 rounded-2xl p-2.5">
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 88% • По рангу</div>
-                        <div id="lootboxMandarinRangeText" class="mono-digits text-xs font-extrabold text-amber-300 mt-0.5">🍊 40 – 70 🍊</div>
+                        <div id="lootboxMandarinRangeText" class="mono-digits text-xs font-extrabold text-amber-300 mt-0.5">🍊 70 – 120 🍊</div>
                     </div>
                     <div>
                         <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 12% • Коллекция</div>
@@ -888,14 +793,10 @@
                 <button onclick="closeModal('leaderboardModal')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center hover:bg-white/20 shrink-0">✕</button>
             </div>
 
-            <!-- Подиум Топ-3 -->
             <div id="leaderboardPodium" class="grid grid-cols-3 gap-1.5 pt-3 pb-2 shrink-0">
-                <!-- Заполняется через JS -->
             </div>
 
-            <!-- Общий список участников -->
             <div id="leaderboardListContainer" class="flex-1 overflow-y-auto space-y-1.5 py-2 pr-0.5">
-                <!-- Заполняется через JS -->
             </div>
 
             <div class="pt-2.5 border-t border-white/10 shrink-0">
@@ -907,7 +808,7 @@
     </div>
 
     <!-- =====================================================================
-         ОСНОВНАЯ ЛОГИКА ПРИЛОЖЕНИЯ
+         ОСНОВНАЯ ЛОГИКА ПРИЛОЖЕНИЯ (БАЛАНС ×2–2.5)
          ===================================================================== -->
     <script>
         const CONFIG = {
@@ -918,19 +819,16 @@
             CHANNEL_USERNAME: "DNG2027",
             CHANNEL_URL: "https://t.me/DNG2027",
 
-            // Текущий день декабря (9 декабря 2026)
             DEFAULT_DEC_DAY: (function () {
                 const now = new Date();
                 if (now.getFullYear() === 2026 && now.getMonth() === 11) {
                     return Math.min(31, Math.max(1, now.getDate()));
                 }
-                return 9;
+                return 10;
             })(),
 
-            // Боевой режим: демо-пульт скрыт от игроков
             DEMO_MODE: false,
 
-            // Реальные партнёрские офферы Пампаду для блока «Добить бюджет на подарки»
             OFFERS: [
                 {
                     title: "Т-Банк Драйв: кэшбэк 2 000 ₽ к праздникам",
@@ -958,7 +856,6 @@
                 }
             ],
 
-            // 31 уникальное предсказание про рабочую боль и Новый год (1–31 декабря)
             ADVENT_ITEMS: [
                 { day: 1, title: "Старт финишной прямой", prediction: "В 2027 году твои дедлайны будут переноситься сами собой, а зарплата приходить на два дня раньше срока.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
                 { day: 2, title: "Иммунитет от созвонов", prediction: "Все скучные «быстрые синки на полтора часа» в новом году превратятся в короткое сообщение «ок, принято».", partner: "Литрес", bonusDesc: "Новогодний бонус и скидка на книги и аудиокниги для новых клиентов", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
@@ -1005,8 +902,8 @@
             lastVisitDate: "",
             timerMode: 0,
             mandarins: 0,
-            energy: 250,
-            maxEnergy: 250,
+            energy: 350,
+            maxEnergy: 350,
             lootboxes: 1,
             selectedSkin: "night",
             unlockedSkins: ["night", "frost"],
@@ -1055,31 +952,30 @@
             }
         };
 
-        // 20 званий от Рядового до Маршала Дембеля 2027 (финальный рубеж — 20 272 027 🍊)
+        // 20 званий (баланс ×2–2.5 к скорости прогрессии, финал — 20 272 027 🍊)
         const RANKS = [
-            { id: 1, min: 0, tapPower: 1, name: "Рядовой горящих дедлайнов", tagline: "Ещё верит, что в пятницу после 16:00 задач не прилетит", pogonType: "soldier", stripes: 0 },
-            { id: 2, min: 600, tapPower: 2, name: "Ефрейтор «Давайте после праздников»", tagline: "Освоил базовое искусство переноса задач на январь", pogonType: "soldier", stripes: 1 },
-            { id: 3, min: 2500, tapPower: 4, name: "Младший сержант кофемашины", tagline: "Выпивает 4-й двойной эспрессо вместо обеда", pogonType: "soldier", stripes: 2 },
-            { id: 4, min: 7500, tapPower: 6, name: "Сержант рилсов на созвоне", tagline: "Кивает в камеру, пока в соседнем окне крутится лента", pogonType: "soldier", stripes: 3 },
-            { id: 5, min: 18000, tapPower: 9, name: "Старший сержант таза оливье", tagline: "Уже мысленно режет колбасу под «Иронию судьбы»", pogonType: "soldier", stripes: 4 },
-            { id: 6, min: 40000, tapPower: 13, name: "Старшина синей печати", tagline: "Знает, в каком кабинете бухгалтерии прячут штамп", pogonType: "soldier", stripes: 5 },
-            { id: 7, min: 85000, tapPower: 18, name: "Прапорщик корпоративного фуршета", tagline: "Первым находит мандарины и бутерброды с икрой", pogonType: "praporshchik", stars: 2 },
-            { id: 8, min: 175000, tapPower: 24, name: "Старший прапорщик зависшей 1С", tagline: "Перезагружает базу взглядом и молитвой", pogonType: "praporshchik", stars: 3 },
-            { id: 9, min: 340000, tapPower: 32, name: "Младший лейтенант «Упал Битрикс и 1С»", tagline: "Закрывает 99 просроченных задач одним выделением", pogonType: "junior_officer", stars: 1 },
-            { id: 10, min: 620000, tapPower: 42, name: "Лейтенант правок в 17:55", tagline: "Держит удар после фразы «тут мелочь на 5 минут»", pogonType: "junior_officer", stars: 2 },
-            { id: 11, min: 1100000, tapPower: 55, name: "Старший лейтенант Тайного Санты", tagline: "Снова подарил гель для душа и получил кружку", pogonType: "junior_officer", stars: 3 },
-            { id: 12, min: 1850000, tapPower: 70, name: "Капитан закрывающих актов", tagline: "Сводит дебет с кредитом даже без интернета", pogonType: "junior_officer", stars: 4 },
-            { id: 13, min: 2950000, tapPower: 88, name: "Майор режима «Не беспокоить»", tagline: "Перевёл все рабочие чаты в беззвучный режим до 12 января", pogonType: "senior_officer", stars: 1 },
-            { id: 14, min: 4450000, tapPower: 108, name: "Подполковник годового отчёта", tagline: "Видит ошибки в чужих таблицах сквозь монитор", pogonType: "senior_officer", stars: 2 },
-            { id: 15, min: 6400000, tapPower: 130, name: "Полковник Годовой Премии", tagline: "Выбил тринадцатую зарплату в суровом бою с бюджетом", pogonType: "senior_officer", stars: 3 },
-            { id: 16, min: 8800000, tapPower: 152, name: "Генерал-майор игнора созвонов", tagline: "Отвечает на часовое голосовое смайликом 👍", pogonType: "general", stars: 1 },
-            { id: 17, min: 11500000, tapPower: 175, name: "Генерал-лейтенант Игнора Чатов", tagline: "Выходит из офиса ровно в 18:00 с гордой осанкой", pogonType: "general", stars: 2 },
-            { id: 18, min: 14400000, tapPower: 200, name: "Генерал-полковник Боя Курантов", tagline: "Командует парадом бенгальских огней и шампанского", pogonType: "general", stars: 3 },
-            { id: 19, min: 17300000, tapPower: 225, name: "Генерал Армии Январских Каникул", tagline: "Официальный повелитель дивана, пледа и доедания салатов", pogonType: "general", stars: 4 },
-            { id: 20, min: 20272027, tapPower: 250, name: "Маршал Дембеля 2027", tagline: "Легенда офиса: пережил 2026-й и открыл Кремлёвские куранты!", pogonType: "marshal", stars: 1 }
+            { id: 1, min: 0, tapPower: 2, name: "Рядовой горящих дедлайнов", tagline: "Ещё верит, что в пятницу после 16:00 задач не прилетит", pogonType: "soldier", stripes: 0 },
+            { id: 2, min: 400, tapPower: 5, name: "Ефрейтор «Давайте после праздников»", tagline: "Освоил базовое искусство переноса задач на январь", pogonType: "soldier", stripes: 1 },
+            { id: 3, min: 1600, tapPower: 9, name: "Младший сержант кофемашины", tagline: "Выпивает 4-й двойной эспрессо вместо обеда", pogonType: "soldier", stripes: 2 },
+            { id: 4, min: 5000, tapPower: 14, name: "Сержант рилсов на созвоне", tagline: "Кивает в камеру, пока в соседнем окне крутится лента", pogonType: "soldier", stripes: 3 },
+            { id: 5, min: 12000, tapPower: 22, name: "Старший сержант таза оливье", tagline: "Уже мысленно режет колбасу под «Иронию судьбы»", pogonType: "soldier", stripes: 4 },
+            { id: 6, min: 28000, tapPower: 32, name: "Старшина синей печати", tagline: "Знает, в каком кабинете бухгалтерии прячут штамп", pogonType: "soldier", stripes: 5 },
+            { id: 7, min: 60000, tapPower: 45, name: "Прапорщик корпоративного фуршета", tagline: "Первым находит мандарины и бутерброды с икрой", pogonType: "praporshchik", stars: 2 },
+            { id: 8, min: 125000, tapPower: 60, name: "Старший прапорщик зависшей 1С", tagline: "Перезагружает базу взглядом и молитвой", pogonType: "praporshchik", stars: 3 },
+            { id: 9, min: 250000, tapPower: 80, name: "Младший лейтенант «Упал Битрикс и 1С»", tagline: "Закрывает 99 просроченных задач одним выделением", pogonType: "junior_officer", stars: 1 },
+            { id: 10, min: 460000, tapPower: 105, name: "Лейтенант правок в 17:55", tagline: "Держит удар после фразы «тут мелочь на 5 минут»", pogonType: "junior_officer", stars: 2 },
+            { id: 11, min: 820000, tapPower: 135, name: "Старший лейтенант Тайного Санты", tagline: "Снова подарил гель для душа и получил кружку", pogonType: "junior_officer", stars: 3 },
+            { id: 12, min: 1400000, tapPower: 170, name: "Капитан закрывающих актов", tagline: "Сводит дебет с кредитом даже без интернета", pogonType: "junior_officer", stars: 4 },
+            { id: 13, min: 2250000, tapPower: 215, name: "Майор режима «Не беспокоить»", tagline: "Перевёл все рабочие чаты в беззвучный режим до 12 января", pogonType: "senior_officer", stars: 1 },
+            { id: 14, min: 3450000, tapPower: 265, name: "Подполковник годового отчёта", tagline: "Видит ошибки в чужих таблицах сквозь монитор", pogonType: "senior_officer", stars: 2 },
+            { id: 15, min: 5000000, tapPower: 320, name: "Полковник Годовой Премии", tagline: "Выбил тринадцатую зарплату в суровом бою с бюджетом", pogonType: "senior_officer", stars: 3 },
+            { id: 16, min: 7000000, tapPower: 375, name: "Генерал-майор игнора созвонов", tagline: "Отвечает на часовое голосовое смайликом 👍", pogonType: "general", stars: 1 },
+            { id: 17, min: 9500000, tapPower: 430, name: "Генерал-лейтенант Игнора Чатов", tagline: "Выходит из офиса ровно в 18:00 с гордой осанкой", pogonType: "general", stars: 2 },
+            { id: 18, min: 12500000, tapPower: 485, name: "Генерал-полковник Боя Курантов", tagline: "Командует парадом бенгальских огней и шампанского", pogonType: "general", stars: 3 },
+            { id: 19, min: 16000000, tapPower: 540, name: "Генерал Армии Январских Каникул", tagline: "Официальный повелитель дивана, пледа и доедания салатов", pogonType: "general", stars: 4 },
+            { id: 20, min: 20272027, tapPower: 600, name: "Маршал Дембеля 2027", tagline: "Легенда офиса: пережил 2026-й и открыл Кремлёвские куранты!", pogonType: "marshal", stars: 1 }
         ];
 
-        // 36 жизненных фраз офисного планктона для кнопки «Я устал 😩»
         const WORK_PAIN_QUOTES = [
             "«Держусь на кофе, мандаринах и фразе „давайте после праздников“»",
             "«Бухгалтерия опять попросила принести оригинал акта с синей печатью»",
@@ -1119,9 +1015,8 @@
             "«Дембель неизбежен: ни один годовой отчёт ещё не отменил 1 января!»"
         ];
 
-        // 19 предметов кастомизации офисного персонажа по редкости (с заметным бонусом к тапу)
+        // 19 предметов кастомизации офисного персонажа (усиленные бонусы ×2.5)
         const CHARACTER_ITEMS = [
-            // Базовые
             { id: "normal", slot: "head", name: "Обычная голова", emoji: "🙂", rarity: "basic", tapBonus: 0, desc: "Пока ещё держится", source: "default" },
             { id: "fire", slot: "head", name: "Горящая голова", emoji: "🔥", rarity: "basic", tapBonus: 0, desc: "Когда дедлайн был вчера", source: "default" },
             { id: "coffee", slot: "rightHand", name: "Кружка кофе", emoji: "☕", rarity: "basic", tapBonus: 0, desc: "Топливо декабрьского аврала", source: "default" },
@@ -1130,61 +1025,48 @@
             { id: "normal", slot: "eyes", name: "Обычный взгляд", emoji: "👀", rarity: "basic", tapBonus: 0, desc: "Смотрит в монитор", source: "default" },
             { id: "red", slot: "eyes", name: "Глаза после отчёта", emoji: "😵‍💫", rarity: "basic", tapBonus: 0, desc: "Сводил баланс до ночи", source: "default" },
 
-            // Редкие (+2 🍊 за тап)
-            { id: "foil_hat", slot: "head", name: "Шапочка из фольги", emoji: "📡", rarity: "rare", tapBonus: 2, desc: "Защита от внезапных созвонов", source: "lootbox" },
-            { id: "headphones", slot: "head", name: "Наушники «Я занят»", emoji: "🎧", rarity: "rare", tapBonus: 2, desc: "Глушат рилсы соседей по офису", source: "lootbox" },
-            { id: "act_paper", slot: "leftHand", name: "Акт с синей печатью", emoji: "📄", rarity: "rare", tapBonus: 2, desc: "Пропуск в мир бухгалтерии", source: "lootbox" },
-            { id: "energy_drink", slot: "rightHand", name: "Энергетик «Аврал»", emoji: "⚡", rarity: "rare", tapBonus: 2, desc: "Пульс 140, отчёт сдан", source: "lootbox" },
-            { id: "sunglasses", slot: "eyes", name: "Очки «Я в домике»", emoji: "😎", rarity: "rare", tapBonus: 2, desc: "Не вижу новых задач в чате", source: "lootbox" },
+            // Редкие (+5 🍊 за тап)
+            { id: "foil_hat", slot: "head", name: "Шапочка из фольги", emoji: "📡", rarity: "rare", tapBonus: 5, desc: "Защита от внезапных созвонов", source: "lootbox" },
+            { id: "headphones", slot: "head", name: "Наушники «Я занят»", emoji: "🎧", rarity: "rare", tapBonus: 5, desc: "Глушат рилсы соседей по офису", source: "lootbox" },
+            { id: "act_paper", slot: "leftHand", name: "Акт с синей печатью", emoji: "📄", rarity: "rare", tapBonus: 5, desc: "Пропуск в мир бухгалтерии", source: "lootbox" },
+            { id: "energy_drink", slot: "rightHand", name: "Энергетик «Аврал»", emoji: "⚡", rarity: "rare", tapBonus: 5, desc: "Пульс 140, отчёт сдан", source: "lootbox" },
+            { id: "sunglasses", slot: "eyes", name: "Очки «Я в домике»", emoji: "😎", rarity: "rare", tapBonus: 5, desc: "Не вижу новых задач в чате", source: "lootbox" },
 
-            // Эпические (+4 🍊 за тап)
-            { id: "santa_hat", slot: "head", name: "Колпак Тайного Санты", emoji: "🎅", rarity: "epic", tapBonus: 4, desc: "Официальный дух корпоратива", source: "lootbox" },
-            { id: "champagne", slot: "rightHand", name: "Бокал под куранты", emoji: "🥂", rarity: "epic", tapBonus: 4, desc: "Готов к бою курантов 2027", source: "lootbox" },
-            { id: "urgent_stickers", slot: "leftHand", name: "Стикеры «СРОЧНО»", emoji: "📌", rarity: "epic", tapBonus: 4, desc: "Клеятся на любую ерунду", source: "lootbox" },
-            { id: "laser_eyes", slot: "eyes", name: "Лазеры в бухгалтерию", emoji: "👁️", rarity: "epic", tapBonus: 4, desc: "Прожигают зависший Битрикс", source: "lootbox" },
+            // Эпические (+12 🍊 за тап)
+            { id: "santa_hat", slot: "head", name: "Колпак Тайного Санты", emoji: "🎅", rarity: "epic", tapBonus: 12, desc: "Официальный дух корпоратива", source: "lootbox" },
+            { id: "champagne", slot: "rightHand", name: "Бокал под куранты", emoji: "🥂", rarity: "epic", tapBonus: 12, desc: "Готов к бою курантов 2027", source: "lootbox" },
+            { id: "urgent_stickers", slot: "leftHand", name: "Стикеры «СРОЧНО»", emoji: "📌", rarity: "epic", tapBonus: 12, desc: "Клеятся на любую ерунду", source: "lootbox" },
+            { id: "laser_eyes", slot: "eyes", name: "Лазеры в бухгалтерию", emoji: "👁️", rarity: "epic", tapBonus: 12, desc: "Прожигают зависший Битрикс", source: "lootbox" },
 
-            // Легендарные (+8 🍊 за тап)
-            { id: "crown", slot: "head", name: "Корона Дембеля", emoji: "👑", rarity: "legendary", tapBonus: 8, desc: "Король новогоднего отпуска", source: "lootbox" },
-            { id: "olivie_bowl", slot: "leftHand", name: "Тазик оливье", emoji: "🥗", rarity: "legendary", tapBonus: 8, desc: "Главный стратегический запас", source: "lootbox" },
-            { id: "airplane_phone", slot: "rightHand", name: "Чат в авиарежиме", emoji: "📵", rarity: "legendary", tapBonus: 8, desc: "Никаких звонков до 12 января", source: "lootbox" },
+            // Легендарные (+25 🍊 за тап)
+            { id: "crown", slot: "head", name: "Корона Дембеля", emoji: "👑", rarity: "legendary", tapBonus: 25, desc: "Король новогоднего отпуска", source: "lootbox" },
+            { id: "olivie_bowl", slot: "leftHand", name: "Тазик оливье", emoji: "🥗", rarity: "legendary", tapBonus: 25, desc: "Главный стратегический запас", source: "lootbox" },
+            { id: "airplane_phone", slot: "rightHand", name: "Чат в авиарежиме", emoji: "📵", rarity: "legendary", tapBonus: 25, desc: "Никаких звонков до 12 января", source: "lootbox" },
 
-            // Мифические (+15 🍊 за тап)
-            { id: "god_halo", slot: "head", name: "Нимб «Я в отпуске»", emoji: "😇", rarity: "mythic", tapBonus: 15, desc: "Сияние абсолютного дзена в декабре", source: "lootbox" },
-            { id: "golden_stamp", slot: "leftHand", name: "Печать «БЕЗ ПРАВОК»", emoji: "🏆", rarity: "mythic", tapBonus: 15, desc: "Легендарный артефакт согласования", source: "lootbox" }
+            // Мифические (+50 🍊 за тап)
+            { id: "god_halo", slot: "head", name: "Нимб «Я в отпуске»", emoji: "😇", rarity: "mythic", tapBonus: 50, desc: "Сияние абсолютного дзена в декабре", source: "lootbox" },
+            { id: "golden_stamp", slot: "leftHand", name: "Печать «БЕЗ ПРАВОК»", emoji: "🏆", rarity: "mythic", tapBonus: 50, desc: "Легендарный артефакт согласования", source: "lootbox" }
         ];
 
-        // 16 фонов профиля по редкости (Базовый / Редкий / Эпический / Легендарный / Мифический)
         const SKINS = [
-            // Базовые
             { id: "night", name: "Зимний неон", emoji: "🌌", rarity: "basic", desc: "Классический ночной космос со снегопадом", bgPrimary: "#070d19", bgGradient: "radial-gradient(circle at 50% 0%, #162b56 0%, #070d19 72%)", source: "default" },
             { id: "frost", name: "Морозный хрусталь", emoji: "❄️", rarity: "basic", desc: "Ледяная свежесть январского утра", bgPrimary: "#061822", bgGradient: "radial-gradient(circle at 50% 0%, #0e7490 0%, #061822 72%)", source: "default" },
-
-            // За друзей и 20-й ранг
             { id: "carpet", name: "Советский ковёр и оливье", emoji: "🧶", rarity: "epic", desc: "Тёплый ламповый узор из детства (за 3 друзей)", bgPrimary: "#23090d", bgGradient: "radial-gradient(circle at 50% 0%, #7f1d1d 0%, #23090d 75%)", source: "friends", reqFriends: 3 },
             { id: "deadline", name: "Горящий дедлайн", emoji: "🔥", rarity: "epic", desc: "Для тех, кто закрывает год в огне (за 5 друзей)", bgPrimary: "#1f0905", bgGradient: "radial-gradient(circle at 50% 0%, #9a3412 0%, #1f0905 75%)", source: "friends", reqFriends: 5 },
             { id: "kremlin", name: "Спасская башня и Куранты", emoji: "🏰", rarity: "legendary", desc: "Элитный фон за достижение 20-го ранга «Маршал Дембеля»!", bgPrimary: "#1d060b", bgGradient: "radial-gradient(circle at 50% 0%, #7f1d1d 0%, #3b0712 52%, #0c0a1d 85%)", source: "rank20" },
-
-            // Редкие из лутбоксов
             { id: "office_late", name: "Опенспейс в 21:30", emoji: "🏢", rarity: "rare", desc: "Ночные огни офиса, когда все уже ушли домой", bgPrimary: "#090d1c", bgGradient: "radial-gradient(circle at 50% 0%, #1e3a8a 0%, #090d1c 75%)", source: "lootbox" },
             { id: "excel_matrix", name: "Матрица 1С и Excel", emoji: "📊", rarity: "rare", desc: "Бесконечные формулы, #ЗНАЧ! и квартальные отчёты", bgPrimary: "#04160e", bgGradient: "radial-gradient(circle at 50% 0%, #065f46 0%, #04160e 75%)", source: "lootbox" },
             { id: "mandarin_king", name: "Мандариновый барон", emoji: "🍊", rarity: "rare", desc: "Сочный цитрусовый взрыв витамина C", bgPrimary: "#210e03", bgGradient: "radial-gradient(circle at 50% 0%, #c2410c 0%, #210e03 75%)", source: "lootbox" },
             { id: "bitrix_chaos", name: "Красный Битрикс24", emoji: "🚨", rarity: "rare", desc: "99+ просроченных задач и горящие счётчики", bgPrimary: "#24060c", bgGradient: "radial-gradient(circle at 50% 0%, #9f1239 0%, #24060c 75%)", source: "lootbox" },
-
-            // Эпические из лутбоксов
             { id: "coffee_overdose", name: "Четвёртый двойной эспрессо", emoji: "☕", rarity: "epic", desc: "Бодрость на грани телепортации по офису", bgPrimary: "#1a0f07", bgGradient: "radial-gradient(circle at 50% 0%, #78350f 0%, #1a0f07 75%)", source: "lootbox" },
             { id: "blue_stamp", name: "Синяя печать бухгалтерии", emoji: "📑", rarity: "epic", desc: "Священный штамп «ОПЛАЧЕНО И ПРОВЕРЕНО»", bgPrimary: "#081229", bgGradient: "radial-gradient(circle at 50% 0%, #1d4ed8 0%, #081229 75%)", source: "lootbox" },
             { id: "corporate_party", name: "Корпоратив под Меладзе", emoji: "🪩", rarity: "epic", desc: "Диско-шар, бенгальские огни и танцы до утра", bgPrimary: "#1c0929", bgGradient: "radial-gradient(circle at 50% 0%, #7e22ce 0%, #1c0929 75%)", source: "lootbox" },
-
-            // Легендарные из лутбоксов
             { id: "gold_dembel", name: "Парадный китель Маршала", emoji: "🎖️", rarity: "legendary", desc: "Золотое шитьё и салют в честь победителей", bgPrimary: "#1c1304", bgGradient: "radial-gradient(circle at 50% 0%, #a16207 0%, #1c1304 75%)", source: "lootbox" },
             { id: "salary_13", name: "13-я зарплата", emoji: "💸", rarity: "legendary", desc: "Золотой дождь купюр перед Новым годом", bgPrimary: "#061a11", bgGradient: "radial-gradient(circle at 50% 0%, #15803d 0%, #061a11 75%)", source: "lootbox" },
-
-            // Мифические (самые редкие в игре!)
             { id: "winter_palace_aurora", name: "Упряжка Деда Мороза", emoji: "🛷", rarity: "mythic", desc: "Самый редкий зимний фон с северным сиянием", bgPrimary: "#050b1f", bgGradient: "radial-gradient(circle at 50% 0%, #1e3a8a 0%, #311042 52%, #050b1f 88%)", source: "lootbox" },
             { id: "admin_godmode", name: "Режим Бога: Отпуск", emoji: "🏝️", rarity: "mythic", desc: "Ультра-редкий фон: начальник подписал отпуск!", bgPrimary: "#1f0814", bgGradient: "radial-gradient(circle at 50% 0%, #be123c 0%, #9a3412 48%, #0f172a 90%)", source: "lootbox" }
         ];
 
-        // Виброотклик Telegram WebApp (совместим с SDK 6.0+)
         function triggerHaptic(type = "light") {
             try {
                 if (!tg || !tg.HapticFeedback) return;
@@ -1197,7 +1079,6 @@
             } catch (e) {}
         }
 
-        // Всплывающее уведомление (Toast)
         let toastTimer = null;
         function showToast(text, icon = "🎄") {
             const banner = document.getElementById("toastBanner");
@@ -1215,14 +1096,10 @@
             }, 2600);
         }
 
-        // Форматирование чисел с пробелами (14 820)
         function formatNumber(num) {
             return Math.floor(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
         }
 
-        // =====================================================================
-        // КНОПКА «Я УСТАЛ 😩» С КД 1 СЕКУНДА И 36 ФРАЗАМИ БОЛИ
-        // =====================================================================
         function updateTiredCooldownUI() {
             const btn = document.getElementById("tiredActionBtn");
             const lbl = document.getElementById("tiredBtnLabel");
@@ -1239,7 +1116,7 @@
                 btn.disabled = false;
                 btn.classList.remove("opacity-70", "cursor-not-allowed");
                 lbl.textContent = "Я устал 😩";
-                badge.textContent = "+5 🍊";
+                badge.textContent = "+15 🍊";
             }
         }
 
@@ -1257,21 +1134,18 @@
 
             updateTiredCooldownUI();
             triggerHaptic("medium");
-            addMandarins(5, false);
+            addMandarins(15, false);
         }
 
-        // =====================================================================
-        // ДЕМБЕЛЬСКИЕ ЛУТБОКСЫ (ПРОГРЕССИВНЫЕ МАНДАРИНЫ + ШМОТ И ФОНЫ ПО РЕДКОСТИ)
-        // =====================================================================
         function getProgressiveLootboxRange() {
             const rank = getCurrentRank();
             const nextRank = getNextRank();
             if (!nextRank) {
-                return { min: 250000, max: 450000 };
+                return { min: 450000, max: 850000 };
             }
-            const step = Math.max(600, nextRank.min - rank.min);
-            const min = Math.max(60, Math.round((step * 0.12) / 5) * 5);
-            const max = Math.max(min + 30, Math.round((step * 0.22) / 5) * 5);
+            const step = Math.max(400, nextRank.min - rank.min);
+            const min = Math.max(70, Math.round((step * 0.18) / 5) * 5);
+            const max = Math.max(min + 50, Math.round((step * 0.30) / 5) * 5);
             return { min, max };
         }
 
@@ -1344,7 +1218,6 @@
 
             let droppedCosmetic = false;
 
-            // 12% шанс на коллекционный предмет (4% фон профиля, 8% предмет бойца)
             if (roll < 12) {
                 const targetRarity = pickWeightedRarity();
                 const isSkinDrop = roll < 4;
@@ -1388,7 +1261,6 @@
                 }
             }
 
-            // 88% (или компенсация, если весь шмот уже собран) — прогрессивный запас мандаринов
             if (!droppedCosmetic) {
                 const range = getProgressiveLootboxRange();
                 const bonusCoins = Math.round((range.min + Math.random() * (range.max - range.min)) / 5) * 5;
@@ -1405,9 +1277,6 @@
             updateLootboxBadges();
         }
 
-        // =====================================================================
-        // КАСТОМИЗАЦИЯ ОФИСНОГО ПЕРСОНАЖА (М / Ж + 19 ПРЕДМЕТОВ)
-        // =====================================================================
         function setCharacterGender(gender) {
             STATE.gender = gender === "female" ? "female" : "male";
             triggerHaptic("light");
@@ -1452,12 +1321,10 @@
                    <circle cx="80" cy="84" r="54" fill="rgba(250, 204, 21, 0.12)" class="mythic-item-pulse"/>`
                 : "";
 
-            // Волосы (М / Ж)
             const hairSvg = isFemale
                 ? `<path d="M50,62 C46,35 114,35 110,62 L114,98 C108,102 103,95 103,82 L57,82 C57,95 52,102 46,98 Z" fill="#7c2d12"/>`
                 : `<path d="M54,54 C54,34 106,34 106,54 C101,45 59,45 54,54 Z" fill="#1e293b"/>`;
 
-            // Глаза
             let eyesSvg = `
                 <circle cx="71" cy="64" r="3.2" fill="#0f172a"/>
                 <circle cx="89" cy="64" r="3.2" fill="#0f172a"/>
@@ -1484,7 +1351,6 @@
                 `;
             }
 
-            // Головной убор / эффект головы
             let headTopSvg = "";
             if (headId === "fire") {
                 headTopSvg = `
@@ -1523,7 +1389,6 @@
                     </g>`;
             }
 
-            // Правая рука (слева на картинке)
             let rightHandItem = "";
             if (rightId === "coffee") {
                 rightHandItem = `
@@ -1549,7 +1414,6 @@
                     <text x="34" y="114" text-anchor="middle" font-size="11">✈️</text>`;
             }
 
-            // Левая рука (справа на картинке)
             let leftHandItem = "";
             if (leftId === "pill") {
                 leftHandItem = `
@@ -1583,18 +1447,13 @@
                 <svg width="${width}" height="${height}" viewBox="0 0 160 176" class="overflow-visible">
                     ${auraSvg}
                     ${hairSvg}
-                    <!-- Пиджак / офисный костюм -->
                     <path d="M46,154 C46,118 60,104 80,104 C100,104 114,118 114,154 Z" fill="${isFemale ? "#be185d" : "#1e293b"}" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-                    <!-- Рубашка и галстук -->
                     <polygon points="72,104 88,104 80,130" fill="#f8fafc"/>
                     <polygon points="78,108 82,108 83,134 80,139 77,134" fill="#ef4444"/>
-                    <!-- Голова -->
                     <circle cx="80" cy="66" r="24" fill="#fed7aa" stroke="#fdba74" stroke-width="1.5"/>
                     ${eyesSvg}
-                    <!-- Усталая улыбка -->
                     <path d="M73,77 Q80,81 87,77" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
                     ${headTopSvg}
-                    <!-- Руки -->
                     <circle cx="42" cy="116" r="7" fill="#fed7aa"/>
                     <circle cx="118" cy="116" r="7" fill="#fed7aa"/>
                     ${rightHandItem}
@@ -1630,9 +1489,6 @@
             }
         }
 
-        // =====================================================================
-        // ВЕКТОРНЫЕ АТРИБУТЫ ФОНОВ ПРОФИЛЯ (16 ТЕМ)
-        // =====================================================================
         function getThemeDecorSVG(skinId) {
             if (skinId === "kremlin") {
                 return `
@@ -1699,9 +1555,6 @@
             if (pill) pill.textContent = `Скин: ${skin.name}`;
         }
 
-        // =====================================================================
-        // 20 ЗВАНИЙ, ПОГОНЫ И КЛИКЕР МАНДАРИНОК
-        // =====================================================================
         function getCurrentRank() {
             const coins = STATE.mandarins || 0;
             let current = RANKS[0];
@@ -1732,7 +1585,7 @@
 
         function getTapPower() {
             const rank = getCurrentRank();
-            return (rank.tapPower || 1) + getEquipmentTapBonus();
+            return (rank.tapPower || 2) + getEquipmentTapBonus();
         }
 
         function renderPogonSVG(rank, width = 54, height = 24) {
@@ -1962,6 +1815,7 @@
         function applyLoadedData(raw) {
             if (!raw || typeof raw !== "object") return;
             Object.assign(STATE, raw);
+            STATE.maxEnergy = 350;
             if (!Array.isArray(STATE.unlockedSkins)) STATE.unlockedSkins = ["night", "frost"];
             if (!Array.isArray(STATE.unlockedCharItems)) STATE.unlockedCharItems = ["normal", "fire", "coffee", "mandarin", "pill", "red"];
             if (!Array.isArray(STATE.unlockedAdventDays)) STATE.unlockedAdventDays = [];
@@ -1973,7 +1827,6 @@
                 STATE.charItems = { head: "normal", rightHand: "coffee", leftHand: "pill", eyes: "normal" };
             }
 
-            // Одноразовый пересчёт «инфляционных» очков со старой экономики под новую сетку 20 272 027
             if ((STATE.balanceVersion || 1) < 2) {
                 if ((STATE.mandarins || 0) > 5000) {
                     STATE.mandarins = Math.max(5000, Math.round(STATE.mandarins / 5));
@@ -1981,11 +1834,10 @@
                 STATE.balanceVersion = 2;
             }
 
-            // Восстанавливаем энергию, накопившуюся пока приложение было закрыто (+2 ⚡/сек)
             if (STATE.lastSavedAt) {
                 const elapsedSec = Math.max(0, Math.floor((Date.now() - STATE.lastSavedAt) / 1000));
                 if (elapsedSec > 0) {
-                    STATE.energy = Math.min(STATE.maxEnergy || 250, (STATE.energy || 0) + elapsedSec * 2);
+                    STATE.energy = Math.min(350, (STATE.energy || 0) + elapsedSec * 3);
                 }
             }
         }
@@ -1998,7 +1850,6 @@
                 }
             } catch (e) {}
 
-            // Подтягиваем имя пользователя из Telegram WebApp
             try {
                 if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
                     const u = tg.initDataUnsafe.user;
@@ -2012,10 +1863,8 @@
                 STATE.refId = "guest_" + Math.random().toString(36).slice(2, 10);
             }
 
-            // Проверяем, зашёл ли игрок по реферальной ссылке друга (?startapp=ref_...)
             detectReferralStartParam();
 
-            // Проверяем ежедневную серию заходов
             const todayKey = new Date().toISOString().slice(0, 10);
             if (STATE.lastVisitDate !== todayKey) {
                 if (STATE.lastVisitDate) {
@@ -2024,7 +1873,6 @@
                 STATE.lastVisitDate = todayKey;
             }
 
-            // Если доступна синхронизация с облаком Telegram — сверяем прогресс
             if (canUseCloudStorage()) {
                 try {
                     tg.CloudStorage.getItem(STORAGE_KEY, (err, cloudVal) => {
@@ -2042,9 +1890,6 @@
             }
         }
 
-        // =====================================================================
-        // БОЕВЫЕ ЗАДАНИЯ ШТАБА ЗА ДЕМБЕЛЬСКИЕ ЛУТБОКСЫ
-        // =====================================================================
         const STAFF_TASKS = [
             {
                 id: "sub_channel_dng2027",
@@ -2186,9 +2031,6 @@
             }).join("");
         }
 
-        // =====================================================================
-        // РЕФЕРАЛЬНАЯ СИСТЕМА
-        // =====================================================================
         const FIREBASE_DB_URL = "https://dng2027-default-rtdb.firebaseio.com";
         let cachedLeaderboard = [];
         let leaderboardSyncTimer = null;
@@ -2254,10 +2096,10 @@
                 const inviterId = rawParam.slice(4).trim();
                 if (inviterId && inviterId !== STATE.refId) {
                     STATE.invitedBy = inviterId;
-                    STATE.mandarins = (STATE.mandarins || 0) + 100;
+                    STATE.mandarins = (STATE.mandarins || 0) + 250;
                     saveState(true);
                     setTimeout(() => {
-                        showToast("Бонус по приглашению друга: +100 🍊!", "🤝");
+                        showToast("Бонус по приглашению друга: +250 🍊!", "🤝");
                     }, 900);
                 }
             }
@@ -2293,7 +2135,7 @@
 
         function registerNewFriend() {
             STATE.invitedFriends = (STATE.invitedFriends || 0) + 1;
-            addMandarins(150, true);
+            addMandarins(400, true);
 
             if (STATE.invitedFriends >= 3 && !STATE.unlockedSkins.includes("carpet")) {
                 STATE.unlockedSkins.push("carpet");
@@ -2302,16 +2144,13 @@
                 STATE.unlockedSkins.push("deadline");
                 showToast("🔥 Открыт скин «Горящий дедлайн»!", "🎉");
             } else {
-                showToast(`Друг в строю (${STATE.invitedFriends})! +150 🍊`, "🤝");
+                showToast(`Друг в строю (${STATE.invitedFriends})! +400 🍊`, "🤝");
             }
 
             saveState(true);
             renderTuning();
         }
 
-        // =====================================================================
-        // ТАЙМЕР И РЕЖИМЫ ОТСЧЁТА (КЛАССИКА / СМЕНЫ / ОЛИВЬЕ)
-        // =====================================================================
         function setTimerMode(mode) {
             STATE.timerMode = mode;
             for (let i = 0; i < 3; i++) {
@@ -2395,7 +2234,6 @@
                 if (cap) cap.textContent = "Стратегический расчёт праздничных припасов до 1 января";
             }
 
-            // Шкала прогресса 2026 года
             const yearSpan = CONFIG.TARGET_DATE.getTime() - CONFIG.YEAR_START.getTime();
             const passed = Math.min(yearSpan, Math.max(0, now.getTime() - CONFIG.YEAR_START.getTime()));
             const pct = (passed / yearSpan) * 100;
@@ -2412,9 +2250,6 @@
             }
         }
 
-        // =====================================================================
-        // АПТЕЧКА ВЫЖИВШЕГО (АДВЕНТ 1–31 ДЕКАБРЯ И ОФФЕРЫ)
-        // =====================================================================
         function renderAdventGrid() {
             const grid = document.getElementById("adventGrid");
             const badge = document.getElementById("adventTodayBadge");
@@ -2466,8 +2301,8 @@
             if (isAlreadyUnlocked || isAvailableByDate) {
                 if (!isAlreadyUnlocked) {
                     STATE.unlockedAdventDays.push(day);
-                    addMandarins(30, true);
-                    showToast(`Ячейка ${day} дек. открыта! +30 🍊`, "🧰");
+                    addMandarins(75, true);
+                    showToast(`Ячейка ${day} дек. открыта! +75 🍊`, "🧰");
                     renderAdventGrid();
                 }
 
@@ -2499,8 +2334,8 @@
             const day = STATE.activeAdventModalDay || 1;
             if (!STATE.unlockedAdventDays.includes(day)) {
                 STATE.unlockedAdventDays.push(day);
-                addMandarins(30, true);
-                showToast(`Ячейка ${day} дек. разблокирована! +30 🍊`, "🎉");
+                addMandarins(75, true);
+                showToast(`Ячейка ${day} дек. разблокирована! +75 🍊`, "🎉");
                 renderAdventGrid();
             }
             openAdventDay(day);
@@ -2545,9 +2380,6 @@
             `).join("");
         }
 
-        // =====================================================================
-        // ТЮНИНГ БОЙЦА И ВЫБОР ФОНОВ ПРОФИЛЯ
-        // =====================================================================
         function selectSkin(skinId) {
             const skin = SKINS.find((s) => s.id === skinId);
             if (!skin) return;
@@ -2605,7 +2437,6 @@
             if (eqLabels) eqLabels.textContent = equippedNames.length ? equippedNames.join(" • ") : "Базовый офисный боец";
             if (eqBonus) eqBonus.textContent = `⚡ Бонус экипировки: +${getEquipmentTapBonus()} 🍊 за тап`;
 
-            // Сетка предметов бойца
             const gearBox = document.getElementById("charItemsContainer");
             if (gearBox) {
                 gearBox.innerHTML = CHARACTER_ITEMS.map((item) => {
@@ -2629,14 +2460,11 @@
                 }).join("");
             }
 
-            // Счётчик друзей
             const fCount = document.getElementById("invitedFriendsCount");
             if (fCount) fCount.textContent = `${STATE.invitedFriends || 0} / 5`;
 
-            // Боевые задания
             renderTasks();
 
-            // Список фонов профиля
             const skinsBox = document.getElementById("skinsContainer");
             if (skinsBox) {
                 skinsBox.innerHTML = SKINS.map((skin) => {
@@ -2675,9 +2503,6 @@
             }
         }
 
-        // =====================================================================
-        // ОНЛАЙН ТАБЛИЦА ЛИДЕРОВ И РЕФЕРАЛЫ ЧЕРЕЗ FIREBASE
-        // =====================================================================
         function updateLeaderboardStrip() {
             const place = STATE.lastKnownPlace || 1;
             const total = Math.max(1, cachedLeaderboard.length || 1);
@@ -2737,7 +2562,6 @@
                     });
                 }
 
-                // Проверяем новых рефералов, указавших наш refId
                 const myRefId = String(STATE.refId || "");
                 if (myRefId) {
                     const myRefs = list.filter((p) => p.invitedBy === myRefId && p.id !== safeId);
@@ -2900,14 +2724,12 @@
 
             ctx.clearRect(0, 0, W, H);
 
-            // Фон карточки
             const grad = ctx.createRadialGradient(W / 2, 120, 40, W / 2, H / 2, 920);
             grad.addColorStop(0, skin.id === "kremlin" ? "#7f1d1d" : skin.id === "carpet" ? "#7f1d1d" : "#1e3a8a");
             grad.addColorStop(1, skin.bgPrimary || "#070d19");
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, W, H);
 
-            // Снежинки
             for (let i = 0; i < 65; i++) {
                 const sx = (i * 173 + 41) % W;
                 const sy = (i * 119 + 29) % H;
@@ -2918,7 +2740,6 @@
                 ctx.fill();
             }
 
-            // Шапка
             drawRoundRect(ctx, 70, 70, 460, 56, 28, "rgba(56, 189, 248, 0.18)", "rgba(56, 189, 248, 0.45)", 2);
             ctx.fillStyle = "#7dd3fc";
             ctx.font = "800 24px Inter, sans-serif";
@@ -2930,7 +2751,6 @@
             ctx.textAlign = "right";
             ctx.fillText("@DNG2027_bot", W - 70, 106);
 
-            // Карточка бойца и звания
             drawRoundRect(ctx, 70, 175, W - 140, 310, 36, "rgba(10, 16, 32, 0.78)", "rgba(250, 204, 21, 0.4)", 2.5);
             ctx.textAlign = "left";
             ctx.fillStyle = "#ffffff";
@@ -2949,7 +2769,6 @@
             ctx.font = "800 32px 'JetBrains Mono', monospace";
             ctx.fillText(`🍊 ${formatNumber(STATE.mandarins)} мандаринов  •  🏆 #${STATE.lastKnownPlace || 1}`, 115, 432);
 
-            // Обратный отсчёт
             const now = new Date();
             const diffMs = Math.max(0, CONFIG.TARGET_DATE.getTime() - now.getTime());
             const totalHours = Math.floor(diffMs / 3600000);
@@ -2980,7 +2799,6 @@
                 ctx.fillText(st.lbl, bx + 132.5, 795);
             });
 
-            // Нижний баннер усталости
             drawRoundRect(ctx, 70, 935, W - 140, 240, 36, "rgba(136, 19, 55, 0.35)", "rgba(251, 113, 133, 0.45)", 2.5);
             ctx.fillStyle = "#fda4af";
             ctx.font = "800 26px Inter, sans-serif";
@@ -2994,7 +2812,6 @@
             ctx.font = "700 24px Inter, sans-serif";
             ctx.fillText(`Фон профиля: ${skin.emoji} ${skin.name}`, W / 2, 1130);
 
-            // Подвал
             ctx.fillStyle = "rgba(255,255,255,0.65)";
             ctx.font = "700 24px Inter, sans-serif";
             ctx.fillText("Отмечай усталость и открывай аптечку в @DNG2027_bot", W / 2, 1265);
@@ -3033,7 +2850,6 @@
             try {
                 const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 
-                // 1. Пробуем системное меню «Поделиться / Сохранить изображение» (iOS / Android)
                 if (blob && navigator.share && navigator.canShare) {
                     const file = new File([blob], fileName, { type: "image/png" });
                     if (navigator.canShare({ files: [file] })) {
@@ -3047,7 +2863,6 @@
                     }
                 }
 
-                // 2. Для Telegram Desktop / WebView: загружаем PNG во временное облако (60 мин) и отдаём прямой HTTPS-файл в tg.downloadFile / браузер
                 if (blob) {
                     const formData = new FormData();
                     formData.append("file", blob, fileName);
@@ -3069,7 +2884,6 @@
                     }
                 }
 
-                // 3. Классический fallback для обычного ПК-браузера
                 const dataUrl = canvas.toDataURL("image/png");
                 const link = document.createElement("a");
                 link.download = fileName;
@@ -3102,9 +2916,6 @@
             }
         }
 
-        // =====================================================================
-        // ПАНЕЛЬ ТЕСТИРОВЩИКА (DEMO_MODE)
-        // =====================================================================
         function demoBoostMandarins() {
             addMandarins(25000, false);
         }
@@ -3134,7 +2945,7 @@
         function demoResetAll() {
             localStorage.removeItem(STORAGE_KEY);
             STATE.mandarins = 0;
-            STATE.energy = 250;
+            STATE.energy = 350;
             STATE.lootboxes = 1;
             STATE.selectedSkin = "night";
             STATE.unlockedSkins = ["night", "frost"];
@@ -3151,9 +2962,6 @@
             showToast("Прогресс сброшен на 0!", "🔄");
         }
 
-        // =====================================================================
-        // НАВИГАЦИЯ И МОДАЛЬНЫЕ ОКНА
-        // =====================================================================
         function switchTab(tabName) {
             const tabs = ["timer", "advent", "tuning"];
             tabs.forEach((t) => {
@@ -3196,9 +3004,6 @@
             el.classList.remove("flex");
         }
 
-        // =====================================================================
-        // СНЕГОПАД НА ФОНЕ
-        // =====================================================================
         function initSnowCanvas() {
             const canvas = document.getElementById("snowCanvas");
             if (!canvas) return;
@@ -3241,9 +3046,6 @@
             animateSnow();
         }
 
-        // =====================================================================
-        // ПОЛНАЯ ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
-        // =====================================================================
         function refreshAllUI() {
             const nameEl = document.getElementById("userNameDisplay");
             const streakEl = document.getElementById("streakBadge");
@@ -3274,7 +3076,6 @@
 
             loadState();
 
-            // Демо-панель тестировщика
             const demoPanel = document.getElementById("demoControlPanel");
             const demoFriendBtn = document.getElementById("demoFriendBtn");
             if (CONFIG.DEMO_MODE) {
@@ -3286,17 +3087,16 @@
             initSnowCanvas();
             syncLeaderboardScore(false);
 
-            // Секундный тик таймера и восстановление энергии (+2 ⚡/сек)
+            // Секундный тик таймера и восстановление энергии (+3 ⚡/сек до 350 ⚡)
             setInterval(() => {
                 updateTimer();
                 if (STATE.energy < STATE.maxEnergy) {
-                    STATE.energy = Math.min(STATE.maxEnergy, STATE.energy + 2);
+                    STATE.energy = Math.min(STATE.maxEnergy, STATE.energy + 3);
                     const eBadge = document.getElementById("energyBadge");
                     if (eBadge) eBadge.textContent = `⚡ ${STATE.energy}/${STATE.maxEnergy}`;
                 }
             }, 1000);
 
-            // Плавный таймер кулдауна на кнопке «Я устал»
             setInterval(() => {
                 if (STATE.tiredCooldownUntil > 0) {
                     updateTiredCooldownUI();
@@ -3306,7 +3106,6 @@
                 }
             }, 120);
 
-            // Сохранение при сворачивании вкладки или выходе из приложения
             document.addEventListener("visibilitychange", () => {
                 if (document.visibilityState === "hidden") {
                     saveState(true);
