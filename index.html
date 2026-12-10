@@ -683,14 +683,14 @@
          ===================================================================== -->
     <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
         <div class="bg-slate-900 border border-white/15 rounded-3xl w-full max-w-[390px] p-4 space-y-3.5 shadow-2xl animate-pop">
-            <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-white">📸 Карточка выжившего</h3>
-                <button onclick="closeModal('shareModal')" class="w-8 h-8 rounded-full bg-white/10 text-slate-300 flex items-center justify-center hover:bg-white/20">✕</button>
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-slate-950 flex items-center justify-center relative">
+                <canvas id="shareCanvas" width="1080" height="1350" class="w-full max-h-[54vh] object-contain block"></canvas>
+                <img id="sharePreviewImg" alt="Карточка выжившего" class="hidden w-full max-h-[54vh] object-contain block select-auto" />
             </div>
 
-            <div class="rounded-2xl overflow-hidden border border-white/15 bg-slate-950 flex items-center justify-center">
-                <canvas id="shareCanvas" width="1080" height="1350" class="w-full max-h-[54vh] object-contain block"></canvas>
-            </div>
+            <p id="shareSaveHint" class="text-[11px] text-slate-300 text-center leading-snug">
+                Нажми <b>«💾 Сохранить PNG»</b> или зажми пальцем картинку выше → <b>«Сохранить в фото»</b>
+            </p>
 
             <div class="grid grid-cols-2 gap-2.5">
                 <button onclick="downloadShareCard()" class="py-3 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-extrabold text-xs transition active:scale-95">
@@ -2997,17 +2997,59 @@
 
         function openShareCardModal() {
             renderShareCard();
+            const canvas = document.getElementById("shareCanvas");
+            const previewImg = document.getElementById("sharePreviewImg");
+            if (canvas && previewImg) {
+                try {
+                    previewImg.src = canvas.toDataURL("image/png");
+                    previewImg.classList.remove("hidden");
+                    canvas.classList.add("hidden");
+                } catch (e) {
+                    previewImg.classList.add("hidden");
+                    canvas.classList.remove("hidden");
+                }
+            }
             openModal("shareModal");
         }
 
-        function downloadShareCard() {
+        async function downloadShareCard() {
             const canvas = document.getElementById("shareCanvas");
             if (!canvas) return;
-            const link = document.createElement("a");
-            link.download = "dng2027-card.png";
-            link.href = canvas.toDataURL("image/png");
-            link.click();
-            showToast("Карточка PNG сохранена!", "💾");
+
+            triggerHaptic("medium");
+            const fileName = "dng2027-card.png";
+
+            try {
+                const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+                if (blob && navigator.share && navigator.canShare) {
+                    const file = new File([blob], fileName, { type: "image/png" });
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: "ДНГ Таймер 2027",
+                            text: "🎄 Моя карточка дембеля до Нового года 2027 (@DNG2027_bot)"
+                        });
+                        showToast("Карточка отправлена / сохранена!", "✅");
+                        return;
+                    }
+                }
+            } catch (err) {
+                if (err && err.name === "AbortError") return;
+            }
+
+            try {
+                const dataUrl = canvas.toDataURL("image/png");
+                const link = document.createElement("a");
+                link.download = fileName;
+                link.href = dataUrl;
+                link.target = "_blank";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast("Если скачивание не началось — зажми картинку пальцем и выбери «Сохранить»!", "💾");
+            } catch (e) {
+                showToast("Зажми картинку пальцем выше и нажми «Сохранить в фото»", "📸");
+            }
         }
 
         function shareCardToTelegram() {
