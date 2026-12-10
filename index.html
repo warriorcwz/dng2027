@@ -329,7 +329,7 @@
                     </p>
                 </div>
 
-                <!-- Счётчик коллективной усталости и кнопка «Я устал» (КД 2 сек) -->
+                <!-- Счётчик коллективной усталости и кнопка «Я устал» (КД 1 сек) -->
                 <div class="glass-card p-3.5 space-y-2.5 border-rose-400/25">
                     <div class="flex items-center justify-between text-xs">
                         <span class="font-extrabold text-rose-300">😩 Сегодня уже выдохлись:</span>
@@ -342,7 +342,7 @@
                     </p>
                     <button id="tiredActionBtn" onclick="pressTiredButton()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-slate-950 font-black text-sm shadow-lg shadow-rose-500/25 transition active:scale-95 flex items-center justify-center gap-2">
                         <span id="tiredBtnLabel">Я устал 😩</span>
-                        <span id="tiredBtnBadge" class="text-xs px-2 py-0.5 rounded-lg bg-black/20 text-white font-extrabold">+10 🍊</span>
+                        <span id="tiredBtnBadge" class="text-xs px-2 py-0.5 rounded-lg bg-black/20 text-white font-extrabold">+5 🍊</span>
                     </button>
                 </div>
 
@@ -404,7 +404,7 @@
                     <div>
                         <div class="flex items-start justify-between gap-2 text-[11px] font-semibold mb-1.5">
                             <span id="nextRankLabel" class="text-slate-300 leading-snug">До звания «Ефрейтор „Давайте после праздников“»</span>
-                            <span id="nextRankNumbers" class="mono-digits text-amber-300 font-bold shrink-0">0 / 150 🍊</span>
+                            <span id="nextRankNumbers" class="mono-digits text-amber-300 font-bold shrink-0">0 / 500 🍊</span>
                         </div>
                         <div class="w-full h-2.5 bg-slate-950 rounded-full p-0.5 border border-white/10 overflow-hidden">
                             <div id="rankProgressBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-300" style="width: 0%;"></div>
@@ -457,7 +457,7 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <h2 class="text-base font-extrabold text-white">🧰 Аптечка выжившего</h2>
-                            <p class="text-xs text-slate-300 mt-0.5">Открывай ячейку дня — забирай предсказание, бонус и +50 🍊</p>
+                            <p class="text-xs text-slate-300 mt-0.5">Открывай ячейку дня — забирай предсказание, бонус и +30 🍊</p>
                         </div>
                         <span id="adventTodayBadge" class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
                             9 дек.
@@ -530,12 +530,16 @@
                         <div>
                             <h2 class="text-base font-extrabold text-white">🤝 Позвать коллег по несчастью</h2>
                             <p class="text-xs text-slate-300 mt-1">
-                                За каждого друга даём <span class="text-amber-300 font-bold">+250 🍊</span> к званию и открываем редкие скины!
+                                За каждого друга даём <span class="text-amber-300 font-bold">+150 🍊</span> к званию и открываем редкие скины!
                             </p>
                         </div>
-                        <span id="invitedFriendsCount" class="px-2.5 py-1 rounded-xl bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-extrabold shrink-0">
-                            0 / 5
-                        </span>
+                        <button onclick="refreshReferralsNow()" title="Проверить новых друзей" class="px-2.5 py-1 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-extrabold shrink-0 flex items-center gap-1 transition active:scale-95">
+                            <span id="invitedFriendsCount">0 / 5</span>
+                            <span>🔄</span>
+                        </button>
+                    </div>
+
+                    <div id="invitedFriendsList" class="hidden text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 rounded-xl px-3 py-2 font-semibold leading-snug">
                     </div>
 
                     <div class="flex gap-2">
@@ -663,7 +667,7 @@
                 <div>
                     <h3 class="text-lg font-extrabold text-white">Ячейка ещё не наступила</h3>
                     <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                        Чтобы открыть предсказание, промокод и забрать <span class="text-amber-300 font-bold">+50 🍊</span> досрочно, подпишись на наш канал <span class="text-sky-300 font-bold">@DNG2027</span>!
+                        Чтобы открыть предсказание, промокод и забрать <span class="text-amber-300 font-bold">+30 🍊</span> досрочно, подпишись на наш канал <span class="text-sky-300 font-bold">@DNG2027</span>!
                     </p>
                 </div>
                 <div class="space-y-2.5 pt-1">
@@ -868,32 +872,32 @@
                 { day: 3, title: "Перемирие с бухгалтерией", prediction: "Бухгалтерия примет твои закрывающие акты с первого раза и даже не спросит, где оригинал с синей печатью.", partner: "Золотое Яблоко", bonusDesc: "Бонус по промокоду на первый оплаченный заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
                 { day: 4, title: "Антистресс-броня", prediction: "Твоя нервная система в 2027 году выйдет на уровень тибетского монаха, который не читает рабочие чаты после 18:00.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
                 { day: 5, title: "Кофейная монополия", prediction: "В 2027-м в офисной кофемашине всегда будут зёрна и молоко, а коллега, который пьёт раф весь день, начнёт работать за двоих.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
-                { day: 6, title: "Режим тюленя", prediction: "Январские каникулы пройдут так уютно, что к 10 января ты забудешь пароль от рабочего компьютера и вспомнишь только 12-го.", partner: "Литрес", bonusDesc: "Аудиокниги и бестселлеры для отдыха новым клиентам", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
-                { day: 7, title: "Удачный билет", prediction: "В 2027 году отпуск согласуют в нужные даты без фразы «ну ты же понимаешь, сейчас горячий сезон».", partner: "Золотое Яблоко", bonusDesc: "Собери набор для отдыха: бонус на заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
-                { day: 8, title: "Анти-рилс защита", prediction: "Коллега за соседним столом перестанет ржать над рилсами в тот момент, когда у тебя горит квартальный отчёт.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ к новогодним покупкам", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
-                { day: 9, title: "День железной выдержки", prediction: "Сегодня 9 декабря! В 2027 году Битрикс24 и 1С ни разу не зависнут в пятницу вечером и не завалят тебя сотней красных счётчиков.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
-                { day: 10, title: "Закон «После праздников»", prediction: "Любая задача, прилетевшая после 16:00, автоматически получит статус «не срочно, вернёмся в феврале».", partner: "Литрес", bonusDesc: "Новогодний промокод на книги и подкасты для новых клиентов", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
-                { day: 11, title: "Мандариновый баланс", prediction: "В 2027-м тебе ни разу не попадётся кислый мандарин или мандарин с косточками, а в кулере всегда будет вода.", partner: "Золотое Яблоко", bonusDesc: "Подарки коллегам и себе: бонус на заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
-                { day: 12, title: "Денежный магнит", prediction: "Неожиданная премия в январе с запасом перекроет все декабрьские траты на подарки и такси.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
-                { day: 13, title: "Пятница без правок", prediction: "Клиент и начальник примут макет без единой правки в духе «поиграйте со шрифтами».", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
-                { day: 14, title: "Тихий выходной", prediction: "Никто не напишет тебе в субботу «привет, ты у компа? тут на 2 минутки дело».", partner: "Литрес", bonusDesc: "Книги для уютных выходных со скидкой для новых клиентов", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
-                { day: 15, title: "Экватор декабря", prediction: "Половина декабря пройдена! В 2027-м твоя зарплата вырастет быстрее, чем цены на икру и бензин.", partner: "Золотое Яблоко", bonusDesc: "Новогодний шопинг с бонусом при заказе от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
-                { day: 16, title: "Принтер-союзник", prediction: "Офисный принтер больше никогда не зажуёт последний лист договора за 3 минуты до закрытия офиса.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
-                { day: 17, title: "Удача в пробках", prediction: "В новом году ты будешь пролетать все утренние пробки на зелёный и всегда находить место на парковке.", partner: "Купер", bonusDesc: "Не стой в очередях: скидка до 500 ₽ на доставку от 900 ₽", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
-                { day: 18, title: "Здоровый сон", prediction: "В 2027 году ты будешь просыпаться выспавшимся за 5 минут до будильника и с хорошим настроением.", partner: "Литрес", bonusDesc: "Аудиокниги перед сном: бонус для новых пользователей", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
-                { day: 19, title: "Щедрый Тайный Санта", prediction: "Вместо очередной кружки и носков в этом году тебе подарят то, что реально порадует.", partner: "Золотое Яблоко", bonusDesc: "Подарки без промаха: бонус на заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
-                { day: 20, title: "Победа над таблицами", prediction: "Все формулы в Excel и 1С сойдутся с первого раза, даже если ты просто нажал Enter наугад.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
-                { day: 21, title: "Неделя до дембеля", prediction: "Осталось всего 10 дней! В 2027 году начальство будет хвалить тебя чаще, чем просить задержаться.", partner: "Купер", bonusDesc: "Запасайся продуктами к празднику: скидка до 500 ₽ от 900 ₽", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
-                { day: 22, title: "Корпоратив без стыда", prediction: "На корпоративе ты повеселишься от души, а утром не придётся удалять видео из общего чата.", partner: "Золотое Яблоко", bonusDesc: "Подготовка к корпоративу: бонус на заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
-                { day: 23, title: "Свободный календарь", prediction: "В новом году в твоём рабочем календаре появится больше пустых окошек для себя и отдыха.", partner: "Литрес", bonusDesc: "Книги в дорогу на праздники новым клиентам", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
-                { day: 24, title: "Кэшбэк-магия", prediction: "В 2027 году любая твоя спонтанная покупка окупится вдвойне.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
-                { day: 25, title: "Финишная прямая", prediction: "Силы на исходе, но ты справился! В 2027-м твои идеи принесут реальные деньги и свободу.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
-                { day: 26, title: "Зелёный свет", prediction: "Все двери, которые скрипели в 2026-м, в новом году откроются с лёгкого толчка.", partner: "Золотое Яблоко", bonusDesc: "Последние подарки близким: бонус на заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
-                { day: 27, title: "Отключение будильников", prediction: "Совсем скоро можно выключить все 7 утренних будильников подряд и спать до обеда.", partner: "Литрес", bonusDesc: "Бонус на книги для долгих новогодних выходных", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
-                { day: 28, title: "Преддембельский аккорд", prediction: "Все годовые отчёты закрыты, рабочие чаты затихают — ты официально пережил главный аврал года!", partner: "Купер", bonusDesc: "Ингредиенты для оливье и селёдки под шубой: скидка до 500 ₽", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
-                { day: 29, title: "Режим «Не беспокоить»", prediction: "Включай автоответчик «Вернусь в январе» и переключайся на запах ёлки и мандаринов.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
-                { day: 30, title: "За сутки до свободы", prediction: "Завтра в это время ты уже будешь резать салаты под «Иронию судьбы». В 2027-м сбудется твоя главная цель!", partner: "Купер", bonusDesc: "Если что-то забыл к столу: скидка до 500 ₽ от 900 ₽", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
-                { day: 31, title: "ФИНАЛ! ДЕМБЕЛЬ СЕГОДНЯ!", prediction: "Ты выжил в 2026-м! Загадывай самое смелое желание под бой курантов — 2027 год станет лучшим в твоей жизни!", partner: "Т-Банк Драйв", bonusDesc: "Новогодний кэшбэк 2 000 ₽ при тратах от 7 000 ₽", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" }
+                { day: 6, title: "Магия закрытых вкладок", prediction: "Все 47 открытых вкладок в браузере внезапно решатся сами собой, а компьютер перестанет шуметь как взлетающий самолёт.", partner: "Литрес", bonusDesc: "Новогодний бонус и скидка на книги и аудиокниги", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
+                { day: 7, title: "Щит от «срочных правок»", prediction: "Фраза «поиграйте со шрифтами» официально исчезнет из лексикона заказчиков и руководителей до самой весны.", partner: "Золотое Яблоко", bonusDesc: "Бонус по промокоду на первый оплаченный заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
+                { day: 8, title: "Тайный Санта без геля для душа", prediction: "В этом году Тайный Санта подарит тебе именно то, что лежало в твоём вишлисте, а не очередную кружку с оленем.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
+                { day: 9, title: "День железной выдержки", prediction: "Сегодня ты успешно отобьёшь три внезапные задачи и сохранишь заряд батареи для вечернего отдыха.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
+                { day: 10, title: "Удача в рабочих чатах", prediction: "Никто не тегнет тебя через @all в обеденный перерыв — тишина будет как в зимнем лесу.", partner: "Литрес", bonusDesc: "Новогодний бонус и скидка на книги и аудиокниги", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
+                { day: 11, title: "Формула идеального Excel", prediction: "Любая сводная таблица сойдётся до копейки с первой попытки, а ВПР больше никогда не выдаст #Н/Д.", partner: "Золотое Яблоко", bonusDesc: "Бонус по промокоду на первый оплаченный заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
+                { day: 12, title: "Зелёный свет на парковке", prediction: "Даже в декабрьские пробки перед тобой всегда будет освобождаться лучшее место у самого входа.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
+                { day: 13, title: "Пятница без авралов", prediction: "Все задачи, поставленные после 15:00, автоматически получат статус «перенесено на 12 января».", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
+                { day: 14, title: "Витаминный заряд", prediction: "Каждый съеденный сегодня мандарин прибавит +10 к скорости закрытия годового отчёта и +50 к настроению.", partner: "Литрес", bonusDesc: "Новогодний бонус и скидка на книги и аудиокниги", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
+                { day: 15, title: "Экватор декабря пройден!", prediction: "Половина самого сурового месяца позади — дальше время до курантов полетит на турборежиме.", partner: "Золотое Яблоко", bonusDesc: "Бонус по промокоду на первый оплаченный заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
+                { day: 16, title: "Невидимость для начальства", prediction: "Включается режим стелс: руководство видит только твои закрытые KPI и не задаёт лишних вопросов.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
+                { day: 17, title: "Броня от корпоративных конкурсов", prediction: "На корпоративе тебя не заставят участвовать в конкурсе с карандашом и бутылкой, зато достанется лучший кусок торта.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
+                { day: 18, title: "Магнит для 13-й зарплаты", prediction: "Финансовые потоки декабря разворачиваются в твою сторону — жди приятного пополнения карты.", partner: "Литрес", bonusDesc: "Новогодний бонус и скидка на книги и аудиокниги", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
+                { day: 19, title: "День без единого бага", prediction: "1С, Битрикс, почта и принтер будут работать как швейцарские часы, чтобы ты ушёл домой вовремя.", partner: "Золотое Яблоко", bonusDesc: "Бонус по промокоду на первый оплаченный заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
+                { day: 20, title: "Предновогодний дзен", prediction: "Ты официально получаешь право отвечать на любую рабочую просьбу улыбкой и фразой «уже после каникул».", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
+                { day: 21, title: "Самая длинная ночь года", prediction: "С завтрашнего дня световой день начнёт расти, а количество рабочих задач — стремительно таять.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
+                { day: 22, title: "Подарочный комбо-удар", prediction: "Ты успеешь купить все подарки без очередей и паники, ещё и сэкономив на праздничный стол.", partner: "Литрес", bonusDesc: "Новогодний бонус и скидка на книги и аудиокниги", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
+                { day: 23, title: "Режим «Почти в отпуске»", prediction: "Мозг уже включил «Иронию судьбы» на фоне — осталось всего несколько финальных штрихов до свободы.", partner: "Золотое Яблоко", bonusDesc: "Бонус по промокоду на первый оплаченный заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
+                { day: 24, title: "Священный статус «Не беспокоить»", prediction: "Все уведомления рабочих мессенджеров теряют над тобой силу до середины января.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
+                { day: 25, title: "Запах хвои и свободы", prediction: "Атмосфера праздника официально побеждает офисную суету — пора наряжать ёлку и закупать горошек.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
+                { day: 26, title: "Финальная зачистка хвостов", prediction: "Все мелкие дела закроются за полчаса, освободив выходные для полного релакса.", partner: "Литрес", bonusDesc: "Новогодний бонус и скидка на книги и аудиокниги", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
+                { day: 27, title: "Выходные перед финишем", prediction: "Набирайся сил перед главной ночью года: впереди тазик оливье и море мандаринов.", partner: "Золотое Яблоко", bonusDesc: "Бонус по промокоду на первый оплаченный заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" },
+                { day: 28, title: "Три дня до курантов!", prediction: "Рабочий год фактически завершён — можно смело пить кофе и принимать поздравления коллег.", partner: "Т-Банк Драйв", bonusDesc: "Кэшбэк 2 000 ₽ при тратах от 7 000 ₽ по карте", promo: "DRIVE2026", url: "https://trk.ppdu.ru/click/axgz5had?erid=2SDnjeSfYJx&siteId=31614" },
+                { day: 29, title: "Стратегический запас оливье", prediction: "Все ингредиенты для праздничного стола окажутся в холодильнике без единой забытой мелочи.", partner: "Купер", bonusDesc: "Скидка до 500 ₽ на первый заказ продуктов от 900 ₽ (кроме самовывоза)", promo: "снег500", url: "https://trk.ppdu.ru/click/eNvhw5A2?erid=2SDnjd8jdBo&siteId=31614" },
+                { day: 30, title: "Канун большого дембеля", prediction: "Последний рабочий день года пройдёт на лайте: закрываем ноутбук и включаем праздничный режим!", partner: "Литрес", bonusDesc: "Новогодний бонус и скидка на книги и аудиокниги", promo: "pampadu9hxxm", url: "https://trk.ppdu.ru/click/UhPPsEXZ?erid=2SDnjeiZqf2&siteId=31614" },
+                { day: 31, title: "Дембель 2027 наступил!", prediction: "Ты пережил 2026-й! Пусть в 2027 году каждый день приносит радость, здоровье, крупные бонусы и минимум дедлайнов!", partner: "Золотое Яблоко", bonusDesc: "Новогодний подарок по промокоду на первый заказ от 500 ₽", promo: "СТАРТ", url: "https://trk.ppdu.ru/click/eqN76DdH?erid=2SDnjdg2ZZk&siteId=31614" }
             ]
         };
 
@@ -902,66 +906,81 @@
         const STATE = {
             userName: "Боец",
             refId: "",
+            invitedBy: "",
+            creditedReferralIds: [],
             streakDays: 1,
             lastVisitDate: "",
-            activityPoints: 1,
+            timerMode: 0,
             mandarins: 0,
             energy: 250,
             maxEnergy: 250,
-            timerMode: 0,
-            tiredTotalCount: 14820,
-            currentTiredQuoteIndex: 0,
-            tiredCooldownUntil: 0,
             lootboxes: 1,
             selectedSkin: "night",
             unlockedSkins: ["night", "frost"],
             gender: "male",
-            charItems: {
-                head: "normal",
-                rightHand: "coffee",
-                leftHand: "pill",
-                eyes: "normal"
-            },
+            charItems: { head: "normal", rightHand: "coffee", leftHand: "pill", eyes: "normal" },
             unlockedCharItems: ["normal", "fire", "coffee", "mandarin", "pill", "red"],
             unlockedAdventDays: [],
             invitedFriends: 0,
-            activeAdventModalDay: null,
-            lastKnownPlace: null,
+            tiredTotalCount: 14820,
+            tiredCooldownUntil: 0,
+            currentTiredQuoteIndex: 0,
+            activeAdventModalDay: 1,
+            lastKnownPlace: 1,
             lastSavedAt: Date.now()
         };
         window.STATE = STATE;
 
-        // Метаданные редкости (для бейджей и весов в лутбоксах)
         const RARITY_META = {
-            basic: { label: "⚪ Базовый", textClass: "text-slate-300", badgeClass: "bg-slate-700/60 text-slate-200 border-slate-500/40", cardClass: "", weight: 0 },
-            rare: { label: "🔵 Редкий", textClass: "text-sky-300", badgeClass: "bg-sky-500/20 text-sky-300 border-sky-400/40", cardClass: "rarity-rare", weight: 65 },
-            epic: { label: "🟣 Эпический", textClass: "text-purple-300", badgeClass: "bg-purple-500/25 text-purple-200 border-purple-400/45", cardClass: "rarity-epic", weight: 25 },
-            legendary: { label: "🟡 Легендарный", textClass: "text-amber-300", badgeClass: "bg-amber-500/25 text-amber-200 border-amber-400/50", cardClass: "rarity-legendary", weight: 8 },
-            mythic: { label: "🔴 Мифический", textClass: "text-rose-300", badgeClass: "bg-rose-500/30 text-yellow-200 border-rose-400/70", cardClass: "rarity-mythic", weight: 2 }
+            basic: {
+                label: "Базовый",
+                badgeClass: "bg-slate-500/20 text-slate-300 border-slate-400/30",
+                cardClass: "border-white/15"
+            },
+            rare: {
+                label: "🔵 Редкий",
+                badgeClass: "bg-sky-500/20 text-sky-300 border-sky-400/40",
+                cardClass: "rarity-rare"
+            },
+            epic: {
+                label: "🟣 Эпический",
+                badgeClass: "bg-purple-500/20 text-purple-300 border-purple-400/45",
+                cardClass: "rarity-epic"
+            },
+            legendary: {
+                label: "🟡 Легендарный",
+                badgeClass: "bg-amber-400/20 text-amber-300 border-amber-400/55",
+                cardClass: "rarity-legendary"
+            },
+            mythic: {
+                label: "🔴 Мифический",
+                badgeClass: "bg-rose-500/25 text-rose-200 border-rose-400/65",
+                cardClass: "rarity-mythic"
+            }
         };
 
-        // 20 званий от Рядового до Маршала Дембеля 2027
+        // 20 званий от Рядового до Маршала Дембеля 2027 (финальный рубеж — 20 272 027 🍊)
         const RANKS = [
             { id: 1, min: 0, tapPower: 1, name: "Рядовой горящих дедлайнов", tagline: "Ещё верит, что в пятницу после 16:00 задач не прилетит", pogonType: "soldier", stripes: 0 },
-            { id: 2, min: 150, tapPower: 2, name: "Ефрейтор «Давайте после праздников»", tagline: "Освоил базовое искусство переноса задач на январь", pogonType: "soldier", stripes: 1 },
-            { id: 3, min: 450, tapPower: 2, name: "Младший сержант кофемашины", tagline: "Выпивает 4-й двойной эспрессо вместо обеда", pogonType: "soldier", stripes: 2 },
-            { id: 4, min: 950, tapPower: 3, name: "Сержант рилсов на созвоне", tagline: "Кивает в камеру, пока в соседнем окне крутится лента", pogonType: "soldier", stripes: 3 },
-            { id: 5, min: 1800, tapPower: 4, name: "Старший сержант таза оливье", tagline: "Уже мысленно режет колбасу под «Иронию судьбы»", pogonType: "soldier", stripes: 4 },
-            { id: 6, min: 3200, tapPower: 5, name: "Старшина синей печати", tagline: "Знает, в каком кабинете бухгалтерии прячут штамп", pogonType: "soldier", stripes: 5 },
-            { id: 7, min: 5200, tapPower: 6, name: "Прапорщик корпоративного фуршета", tagline: "Первым находит мандарины и бутерброды с икрой", pogonType: "praporshchik", stars: 2 },
-            { id: 8, min: 8000, tapPower: 7, name: "Старший прапорщик зависшей 1С", tagline: "Перезагружает базу взглядом и молитвой", pogonType: "praporshchik", stars: 3 },
-            { id: 9, min: 12000, tapPower: 9, name: "Младший лейтенант «Упал Битрикс и 1С»", tagline: "Закрывает 99 просроченных задач одним выделением", pogonType: "junior_officer", stars: 1 },
-            { id: 10, min: 17500, tapPower: 11, name: "Лейтенант правок в 17:55", tagline: "Держит удар после фразы «тут мелочь на 5 минут»", pogonType: "junior_officer", stars: 2 },
-            { id: 11, min: 24500, tapPower: 13, name: "Старший лейтенант Тайного Санты", tagline: "Снова подарил гель для душа и получил кружку", pogonType: "junior_officer", stars: 3 },
-            { id: 12, min: 33500, tapPower: 16, name: "Капитан закрывающих актов", tagline: "Сводит дебет с кредитом даже без интернета", pogonType: "junior_officer", stars: 4 },
-            { id: 13, min: 45000, tapPower: 19, name: "Майор режима «Не беспокоить»", tagline: "Перевёл все рабочие чаты в беззвучный режим до 12 января", pogonType: "senior_officer", stars: 1 },
-            { id: 14, min: 59000, tapPower: 23, name: "Подполковник годового отчёта", tagline: "Видит ошибки в чужих таблицах сквозь монитор", pogonType: "senior_officer", stars: 2 },
-            { id: 15, min: 76000, tapPower: 28, name: "Полковник Годовой Премии", tagline: "Выбил тринадцатую зарплату в суровом бою с бюджетом", pogonType: "senior_officer", stars: 3 },
-            { id: 16, min: 96000, tapPower: 34, name: "Генерал-майор игнора созвонов", tagline: "Отвечает на часовое голосовое смайликом 👍", pogonType: "general", stars: 1 },
-            { id: 17, min: 120000, tapPower: 42, name: "Генерал-лейтенант Игнора Чатов", tagline: "Выходит из офиса ровно в 18:00 с гордой осанкой", pogonType: "general", stars: 2 },
-            { id: 18, min: 148000, tapPower: 52, name: "Генерал-полковник Боя Курантов", tagline: "Командует парадом бенгальских огней и шампанского", pogonType: "general", stars: 3 },
-            { id: 19, min: 178000, tapPower: 65, name: "Генерал Армии Январских Каникул", tagline: "Официальный повелитель дивана, пледа и доедания салатов", pogonType: "general", stars: 4 },
-            { id: 20, min: 210000, tapPower: 85, name: "Маршал Дембеля 2027", tagline: "Легенда офиса: пережил 2026-й и открыл Кремлёвские куранты!", pogonType: "marshal", stars: 1 }
+            { id: 2, min: 600, tapPower: 2, name: "Ефрейтор «Давайте после праздников»", tagline: "Освоил базовое искусство переноса задач на январь", pogonType: "soldier", stripes: 1 },
+            { id: 3, min: 2500, tapPower: 4, name: "Младший сержант кофемашины", tagline: "Выпивает 4-й двойной эспрессо вместо обеда", pogonType: "soldier", stripes: 2 },
+            { id: 4, min: 7500, tapPower: 6, name: "Сержант рилсов на созвоне", tagline: "Кивает в камеру, пока в соседнем окне крутится лента", pogonType: "soldier", stripes: 3 },
+            { id: 5, min: 18000, tapPower: 9, name: "Старший сержант таза оливье", tagline: "Уже мысленно режет колбасу под «Иронию судьбы»", pogonType: "soldier", stripes: 4 },
+            { id: 6, min: 40000, tapPower: 13, name: "Старшина синей печати", tagline: "Знает, в каком кабинете бухгалтерии прячут штамп", pogonType: "soldier", stripes: 5 },
+            { id: 7, min: 85000, tapPower: 18, name: "Прапорщик корпоративного фуршета", tagline: "Первым находит мандарины и бутерброды с икрой", pogonType: "praporshchik", stars: 2 },
+            { id: 8, min: 175000, tapPower: 24, name: "Старший прапорщик зависшей 1С", tagline: "Перезагружает базу взглядом и молитвой", pogonType: "praporshchik", stars: 3 },
+            { id: 9, min: 340000, tapPower: 32, name: "Младший лейтенант «Упал Битрикс и 1С»", tagline: "Закрывает 99 просроченных задач одним выделением", pogonType: "junior_officer", stars: 1 },
+            { id: 10, min: 620000, tapPower: 42, name: "Лейтенант правок в 17:55", tagline: "Держит удар после фразы «тут мелочь на 5 минут»", pogonType: "junior_officer", stars: 2 },
+            { id: 11, min: 1100000, tapPower: 55, name: "Старший лейтенант Тайного Санты", tagline: "Снова подарил гель для душа и получил кружку", pogonType: "junior_officer", stars: 3 },
+            { id: 12, min: 1850000, tapPower: 70, name: "Капитан закрывающих актов", tagline: "Сводит дебет с кредитом даже без интернета", pogonType: "junior_officer", stars: 4 },
+            { id: 13, min: 2950000, tapPower: 88, name: "Майор режима «Не беспокоить»", tagline: "Перевёл все рабочие чаты в беззвучный режим до 12 января", pogonType: "senior_officer", stars: 1 },
+            { id: 14, min: 4450000, tapPower: 108, name: "Подполковник годового отчёта", tagline: "Видит ошибки в чужих таблицах сквозь монитор", pogonType: "senior_officer", stars: 2 },
+            { id: 15, min: 6400000, tapPower: 130, name: "Полковник Годовой Премии", tagline: "Выбил тринадцатую зарплату в суровом бою с бюджетом", pogonType: "senior_officer", stars: 3 },
+            { id: 16, min: 8800000, tapPower: 152, name: "Генерал-майор игнора созвонов", tagline: "Отвечает на часовое голосовое смайликом 👍", pogonType: "general", stars: 1 },
+            { id: 17, min: 11500000, tapPower: 175, name: "Генерал-лейтенант Игнора Чатов", tagline: "Выходит из офиса ровно в 18:00 с гордой осанкой", pogonType: "general", stars: 2 },
+            { id: 18, min: 14400000, tapPower: 200, name: "Генерал-полковник Боя Курантов", tagline: "Командует парадом бенгальских огней и шампанского", pogonType: "general", stars: 3 },
+            { id: 19, min: 17300000, tapPower: 225, name: "Генерал Армии Январских Каникул", tagline: "Официальный повелитель дивана, пледа и доедания салатов", pogonType: "general", stars: 4 },
+            { id: 20, min: 20272027, tapPower: 250, name: "Маршал Дембеля 2027", tagline: "Легенда офиса: пережил 2026-й и открыл Кремлёвские куранты!", pogonType: "marshal", stars: 1 }
         ];
 
         // 36 жизненных фраз офисного планктона для кнопки «Я устал 😩»
@@ -970,41 +989,41 @@
             "«Бухгалтерия опять попросила принести оригинал акта с синей печатью»",
             "«В пятницу в 17:45 прилетело: „Привет, тут срочно на 5 минут“»",
             "«Коллега весь день листает рилсы со звуком, а горит почему-то у меня»",
-            "«Битрикс24 прислал 47 уведомлений за лайк задачи из 2024 года»",
-            "«1С решила обновиться ровно в тот момент, когда нужно выставить счёт»",
-            "«Созвон „на 15 минут“ идёт уже второй час без единого вывода»",
-            "«Кто-то опять разогрел рыбу в офисной микроволновке...»",
-            "«Заказчик прислал голосовое на 4 минуты: „Ну вы там поиграйте со шрифтами“»",
-            "«HR зовёт на обязательный тимбилдинг в субботу: „Мы же одна семья!“»",
-            "«Выпил пятый кофе — теперь моргаю быстрее, чем обновляется Excel»",
-            "«В кулере закончилась вода, а менять бутыль, как обычно, некому»",
-            "«Принтер зажевал последний лист договора за 2 минуты до конца дня»",
-            "«В Тайном Санте выпал человек, которого я видел один раз в коридоре»",
-            "«Вся работа в декабре сводится к перекладыванию задач на 12 января»",
-            "«Открыл календарь: между созвонами есть 10 минут, чтобы осознать жизнь»",
-            "«Битрикс выдал ошибку 502 — единственный раз за день, когда он порадовал»",
-            "«Начальник спросил: „А мы успеем закрыть квартал до вечера?“»",
-            "«Глаз дёргается в такт миганию новогодней гирлянды над монитором»",
-            "«Зашёл в 1С посмотреть одну цифру и очнулся через два часа»",
-            "«Коллега спросил: „Ты чего такой грустный, скоро же Новый год!“»",
-            "«Файл называется Финал_окончательный_точно_v18_испр.xlsx»",
-            "«В Битриксе крайний срок стоит „вчера“, а задачу поставили 5 минут назад»",
-            "«Мозг уже в режиме оливье, а руки всё ещё печатают „Добрый день, коллеги!“»",
-            "«Скинули таблицу на 12 000 строк без фильтров: „Посмотри глазками“»",
-            "«В офисной кофемашине кончилось молоко — день официально испорчен»",
-            "«Написал в чат „Доброе утро“ в 11:40 — почувствовал себя продуктивным»",
-            "«Обещали годовую премию, но пока выдали только календарик с логотипом»",
-            "«Пароль от корпоративной почты просит сменить себя в самый разгар аврала»",
-            "«Сижу на созвоне с выключенной камерой и чищу третий мандарин»",
-            "«В ТЗ написано: „Сделайте красиво, как для себя, бюджет нулевой“»",
-            "«Бухгалтерия ушла на обед в 12:55 и вернётся примерно в следующем году»",
-            "«До нового года 22 дня, а сил осталось примерно на 22 минуты»",
-            "«Статус в мессенджере: „Не писать, не звонить, я в домике до января“»",
-            "«Единственное, что сейчас держит мою психику — это обратный отсчёт здесь»",
-            "«Мы все в одной офисной лодке, братишка — держимся до курантов!»"
+            "«Ещё один „быстрый синк на 15 минут“, который длится полтора часа»",
+            "«1С зависла на годовом отчёте — кажется, она тоже ушла на каникулы»",
+            "«Начальник спросил: „А мы же успеем это закрыть до корпоратива?“»",
+            "«Тайный Санта снова подарил гель для душа и кружку с оленем»",
+            "«В рабочем чате 412 непрочитанных сообщений, и все с пометкой СРОЧНО»",
+            "«План на декабрь: дожить до боя курантов и не уволиться в понедельник»",
+            "«Клиент прислал финальные правки к файлу „Финал_окончательный_v14“»",
+            "«Мозг уже режет колбасу в оливье, а руки всё ещё сводят таблицы в Excel»",
+            "«Кофемашина в офисе мигнула красным — уровень паники максимальный»",
+            "«Поставил статус „Не беспокоить“, но коллеги нашли меня по рабочему телефону»",
+            "«Слово „дедлайн“ в декабре звучит как новогодний тост»",
+            "«Зарплата пришла, посмотрела на цены подарков и сразу ушла»",
+            "«На созвоне киваю с умным видом, пока выбираю гирлянду на маркетплейсе»",
+            "«Главный навык декабря — с серьёзным лицом говорить „давайте в январе“»",
+            "«Кто придумал сдавать годовой отчёт именно перед Новым годом?!»",
+            "«Утром встал в темноте, вышел с работы в темноте — видел солнце только на обоях»",
+            "«Запах мандаринов в офисе — единственный признак приближения свободы»",
+            "«Битрикс прислал 48 уведомлений о просроченных задачах за 2024 год»",
+            "«Если я ещё раз услышу „поиграйте со шрифтами“, я уйду в лес к белкам»",
+            "«Состояние: хочу завернуться в плед и смотреть „Иронию судьбы“ до мая»",
+            "«Единственный KPI, который я готов выполнять — количество съеденных мандаринов»",
+            "«На вопрос „Как дела?“ хочется ответить голосовым на 9 минут»",
+            "«Офисный принтер зажевал договор за 3 минуты до конца рабочего дня»",
+            "«Мои нервные клетки официально подали заявление на отпуск без содержания»",
+            "«Посмотрел в календарь: до каникул рукой подать, но эта рука очень длинная»",
+            "«Сделал вид, что у меня пропал интернет на самом скучном моменте планерки»",
+            "«Вся команда работает в режиме „дотянуть до пятницы, а там разберёмся“»",
+            "«Уже купил горошек на оливье, осталось купить силы дожить до 31 декабря»",
+            "«Когда говорят „это займёт пару минут“, готовься ночевать в офисе»",
+            "«Обед в декабре — это три мандарина и стакан воды у кулера»",
+            "«Мой внутренний аккумулятор показывает 2%, но зарядка осталась в январе»",
+            "«Дембель неизбежен: ни один годовой отчёт ещё не отменил 1 января!»"
         ];
 
-        // 19 предметов кастомизации офисного персонажа по редкости (с бонусом к тапу)
+        // 19 предметов кастомизации офисного персонажа по редкости (с заметным бонусом к тапу)
         const CHARACTER_ITEMS = [
             // Базовые
             { id: "normal", slot: "head", name: "Обычная голова", emoji: "🙂", rarity: "basic", tapBonus: 0, desc: "Пока ещё держится", source: "default" },
@@ -1022,20 +1041,20 @@
             { id: "energy_drink", slot: "rightHand", name: "Энергетик «Аврал»", emoji: "⚡", rarity: "rare", tapBonus: 2, desc: "Пульс 140, отчёт сдан", source: "lootbox" },
             { id: "sunglasses", slot: "eyes", name: "Очки «Я в домике»", emoji: "😎", rarity: "rare", tapBonus: 2, desc: "Не вижу новых задач в чате", source: "lootbox" },
 
-            // Эпические (+5 🍊 за тап)
-            { id: "santa_hat", slot: "head", name: "Колпак Тайного Санты", emoji: "🎅", rarity: "epic", tapBonus: 5, desc: "Официальный дух корпоратива", source: "lootbox" },
-            { id: "champagne", slot: "rightHand", name: "Бокал под куранты", emoji: "🥂", rarity: "epic", tapBonus: 5, desc: "Готов к бою курантов 2027", source: "lootbox" },
-            { id: "urgent_stickers", slot: "leftHand", name: "Стикеры «СРОЧНО»", emoji: "📌", rarity: "epic", tapBonus: 5, desc: "Клеятся на любую ерунду", source: "lootbox" },
-            { id: "laser_eyes", slot: "eyes", name: "Лазеры в бухгалтерию", emoji: "👁️", rarity: "epic", tapBonus: 5, desc: "Прожигают зависший Битрикс", source: "lootbox" },
+            // Эпические (+4 🍊 за тап)
+            { id: "santa_hat", slot: "head", name: "Колпак Тайного Санты", emoji: "🎅", rarity: "epic", tapBonus: 4, desc: "Официальный дух корпоратива", source: "lootbox" },
+            { id: "champagne", slot: "rightHand", name: "Бокал под куранты", emoji: "🥂", rarity: "epic", tapBonus: 4, desc: "Готов к бою курантов 2027", source: "lootbox" },
+            { id: "urgent_stickers", slot: "leftHand", name: "Стикеры «СРОЧНО»", emoji: "📌", rarity: "epic", tapBonus: 4, desc: "Клеятся на любую ерунду", source: "lootbox" },
+            { id: "laser_eyes", slot: "eyes", name: "Лазеры в бухгалтерию", emoji: "👁️", rarity: "epic", tapBonus: 4, desc: "Прожигают зависший Битрикс", source: "lootbox" },
 
-            // Легендарные (+12 🍊 за тап)
-            { id: "crown", slot: "head", name: "Корона Дембеля", emoji: "👑", rarity: "legendary", tapBonus: 12, desc: "Король новогоднего отпуска", source: "lootbox" },
-            { id: "olivie_bowl", slot: "leftHand", name: "Тазик оливье", emoji: "🥗", rarity: "legendary", tapBonus: 12, desc: "Главный стратегический запас", source: "lootbox" },
-            { id: "airplane_phone", slot: "rightHand", name: "Чат в авиарежиме", emoji: "📵", rarity: "legendary", tapBonus: 12, desc: "Никаких звонков до 12 января", source: "lootbox" },
+            // Легендарные (+8 🍊 за тап)
+            { id: "crown", slot: "head", name: "Корона Дембеля", emoji: "👑", rarity: "legendary", tapBonus: 8, desc: "Король новогоднего отпуска", source: "lootbox" },
+            { id: "olivie_bowl", slot: "leftHand", name: "Тазик оливье", emoji: "🥗", rarity: "legendary", tapBonus: 8, desc: "Главный стратегический запас", source: "lootbox" },
+            { id: "airplane_phone", slot: "rightHand", name: "Чат в авиарежиме", emoji: "📵", rarity: "legendary", tapBonus: 8, desc: "Никаких звонков до 12 января", source: "lootbox" },
 
-            // Мифические (+25 🍊 за тап)
-            { id: "god_halo", slot: "head", name: "Нимб «Я в отпуске»", emoji: "😇", rarity: "mythic", tapBonus: 25, desc: "Сияние абсолютного дзена в декабре", source: "lootbox" },
-            { id: "golden_stamp", slot: "leftHand", name: "Печать «БЕЗ ПРАВОК»", emoji: "🏆", rarity: "mythic", tapBonus: 25, desc: "Легендарный артефакт согласования", source: "lootbox" }
+            // Мифические (+15 🍊 за тап)
+            { id: "god_halo", slot: "head", name: "Нимб «Я в отпуске»", emoji: "😇", rarity: "mythic", tapBonus: 15, desc: "Сияние абсолютного дзена в декабре", source: "lootbox" },
+            { id: "golden_stamp", slot: "leftHand", name: "Печать «БЕЗ ПРАВОК»", emoji: "🏆", rarity: "mythic", tapBonus: 15, desc: "Легендарный артефакт согласования", source: "lootbox" }
         ];
 
         // 16 фонов профиля по редкости (Базовый / Редкий / Эпический / Легендарный / Мифический)
@@ -1106,401 +1125,7 @@
         }
 
         // =====================================================================
-        // ВЕКТОРНЫЕ АТРИБУТЫ ФОНОВ ПРОФИЛЯ (16 ТЕМ)
-        // =====================================================================
-        function getThemeDecorSVG(skinId) {
-            switch (skinId) {
-                case "kremlin":
-                    return `
-                        <svg viewBox="0 0 400 720" preserveAspectRatio="xMidYMin slice" class="w-full h-full opacity-95">
-                            <defs>
-                                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#ff2a55" stop-opacity="0.95"/>
-                                    <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.35"/>
-                                    <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
-                                </radialGradient>
-                                <linearGradient id="towerBrick" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#991b1b"/>
-                                    <stop offset="100%" stop-color="#450a0a"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- Праздничный салют -->
-                            <g stroke="#fde047" stroke-width="2" stroke-linecap="round" opacity="0.75">
-                                <line x1="78" y1="115" x2="78" y2="85"/><line x1="78" y1="115" x2="104" y2="95"/>
-                                <line x1="78" y1="115" x2="106" y2="125"/><line x1="78" y1="115" x2="54" y2="95"/>
-                                <line x1="78" y1="115" x2="50" y2="128"/>
-                                <line x1="322" y1="130" x2="322" y2="96"/><line x1="322" y1="130" x2="350" y2="112"/>
-                                <line x1="322" y1="130" x2="346" y2="148"/><line x1="322" y1="130" x2="294" y2="112"/>
-                            </g>
-                            <!-- Сияние рубиновой звезды -->
-                            <circle cx="200" cy="64" r="46" fill="url(#starGlow)" class="kremlin-star-pulse"/>
-                            <!-- Шпиль и Рубиновая звезда Спасской башни -->
-                            <line x1="200" y1="74" x2="200" y2="98" stroke="#facc15" stroke-width="3"/>
-                            <polygon points="200,44 205,58 220,58 208,67 212,81 200,72 188,81 192,67 180,58 195,58" fill="#ff1e42" stroke="#fde047" stroke-width="1.5" class="kremlin-star-pulse"/>
-                            <!-- Изумрудный шатёр -->
-                            <polygon points="200,96 164,195 236,195" fill="#065f46" stroke="#fbbf24" stroke-width="1.5"/>
-                            <line x1="200" y1="96" x2="182" y2="195" stroke="#10b981" stroke-width="1" opacity="0.6"/>
-                            <line x1="200" y1="96" x2="218" y2="195" stroke="#10b981" stroke-width="1" opacity="0.6"/>
-                            <!-- Ярус курантов -->
-                            <rect x="156" y="195" width="88" height="84" rx="4" fill="url(#towerBrick)" stroke="#fbbf24" stroke-width="1.5"/>
-                            <!-- Циферблат Курантов (без пяти двенадцать) -->
-                            <circle cx="200" cy="237" r="30" fill="#0f172a" stroke="#facc15" stroke-width="3.5"/>
-                            <circle cx="200" cy="237" r="24" fill="none" stroke="#fde047" stroke-width="0.8" stroke-dasharray="2 3"/>
-                            <line x1="200" y1="237" x2="200" y2="218" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
-                            <line x1="200" y1="237" x2="187" y2="223" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="200" cy="237" r="3" fill="#facc15"/>
-                            <!-- Основание башни и Кремлёвская стена -->
-                            <rect x="146" y="279" width="108" height="190" fill="url(#towerBrick)" stroke="#b91c1c" stroke-width="1.5"/>
-                            <path d="M0,375 L146,375 L146,470 L0,470 Z M254,375 L400,375 L400,470 L254,470 Z" fill="#7f1d1d" opacity="0.88"/>
-                            <!-- Зубцы стены -->
-                            <g fill="#991b1b">
-                                <rect x="12" y="361" width="18" height="14"/><rect x="44" y="361" width="18" height="14"/>
-                                <rect x="76" y="361" width="18" height="14"/><rect x="108" y="361" width="18" height="14"/>
-                                <rect x="272" y="361" width="18" height="14"/><rect x="304" y="361" width="18" height="14"/>
-                                <rect x="336" y="361" width="18" height="14"/><rect x="368" y="361" width="18" height="14"/>
-                            </g>
-                        </svg>`;
-                case "carpet":
-                    return `
-                        <svg viewBox="0 0 400 720" preserveAspectRatio="none" class="w-full h-full opacity-55">
-                            <rect x="14" y="14" width="372" height="692" rx="18" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="14 8"/>
-                            <rect x="28" y="28" width="344" height="664" rx="12" fill="none" stroke="#fda4af" stroke-width="2"/>
-                            <g stroke="#fbbf24" stroke-width="2" fill="none" opacity="0.7">
-                                <polygon points="200,120 270,210 200,300 130,210"/>
-                                <polygon points="200,150 245,210 200,270 155,210"/>
-                                <polygon points="200,410 270,500 200,590 130,500"/>
-                                <polygon points="200,440 245,500 200,560 155,500"/>
-                            </g>
-                        </svg>`;
-                case "deadline":
-                    return `
-                        <svg viewBox="0 0 400 720" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-75">
-                            <path d="M0,720 L0,540 Q45,450 85,535 Q130,410 185,525 Q240,390 295,520 Q345,435 400,530 L400,720 Z" fill="#ea580c" opacity="0.55"/>
-                            <path d="M0,720 L0,600 Q65,510 125,595 Q195,495 260,590 Q330,505 400,600 L400,720 Z" fill="#facc15" opacity="0.5"/>
-                            <g fill="#fef08a" font-family="monospace" font-weight="900" font-size="14" opacity="0.45">
-                                <text x="26" y="140" transform="rotate(-12 26 140)">СРОЧНО ВЧЕРА!</text>
-                                <text x="245" y="195" transform="rotate(10 245 195)">ДЕДЛАЙН 🔥</text>
-                                <text x="42" y="390" transform="rotate(-8 42 390)">ПРАВКИ v19</text>
-                            </g>
-                        </svg>`;
-                case "office_late":
-                    return `
-                        <svg viewBox="0 0 400 720" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-75">
-                            <rect x="20" y="260" width="85" height="460" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-                            <rect x="120" y="190" width="110" height="530" fill="#0b132b" stroke="#60a5fa" stroke-width="1.2"/>
-                            <rect x="245" y="230" width="135" height="490" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-                            <g fill="#fde047" opacity="0.7">
-                                <rect x="38" y="290" width="14" height="18"/><rect x="70" y="330" width="14" height="18"/>
-                                <rect x="142" y="225" width="16" height="20"/><rect x="188" y="265" width="16" height="20"/>
-                                <rect x="142" y="315" width="16" height="20"/><rect x="275" y="265" width="18" height="22"/>
-                                <rect x="325" y="310" width="18" height="22"/><rect x="275" y="365" width="18" height="22"/>
-                            </g>
-                        </svg>`;
-                case "excel_matrix":
-                    return `
-                        <svg viewBox="0 0 400 720" preserveAspectRatio="none" class="w-full h-full opacity-60">
-                            <g stroke="#10b981" stroke-width="1" opacity="0.35">
-                                <line x1="0" y1="110" x2="400" y2="110"/><line x1="0" y1="220" x2="400" y2="220"/>
-                                <line x1="0" y1="330" x2="400" y2="330"/><line x1="0" y1="440" x2="400" y2="440"/>
-                                <line x1="100" y1="0" x2="100" y2="720"/><line x1="200" y1="0" x2="200" y2="720"/>
-                                <line x1="300" y1="0" x2="300" y2="720"/>
-                            </g>
-                            <g fill="#34d399" font-family="monospace" font-weight="800" font-size="13" opacity="0.65">
-                                <text x="18" y="95">=СУММ(A1:Z99)</text>
-                                <text x="220" y="205">#ЗНАЧ! #ДЕЛ/0!</text>
-                                <text x="30" y="315">ИТОГО_ГОД_ФИНАЛ</text>
-                                <text x="215" y="425">=ВПР(ПРЕМИЯ;0)</text>
-                            </g>
-                        </svg>`;
-                case "bitrix_chaos":
-                    return `
-                        <svg viewBox="0 0 400 720" class="w-full h-full opacity-75">
-                            <g font-family="sans-serif" font-weight="900">
-                                <rect x="24" y="105" width="96" height="34" rx="17" fill="#e11d48"/><text x="72" y="127" text-anchor="middle" fill="#fff" font-size="14">99+ ЗАДАЧ</text>
-                                <rect x="260" y="165" width="116" height="34" rx="17" fill="#be123c"/><text x="318" y="187" text-anchor="middle" fill="#fde047" font-size="13">ПРОСРОЧЕНО!</text>
-                                <rect x="30" y="430" width="128" height="34" rx="17" fill="#9f1239"/><text x="94" y="452" text-anchor="middle" fill="#fff" font-size="13">ОШИБКА 502</text>
-                                <rect x="248" y="490" width="124" height="34" rx="17" fill="#e11d48"/><text x="310" y="512" text-anchor="middle" fill="#fff" font-size="13">+47 УВЕД.</text>
-                            </g>
-                        </svg>`;
-                case "blue_stamp":
-                    return `
-                        <svg viewBox="0 0 400 720" class="w-full h-full opacity-65">
-                            <g transform="translate(290, 150) rotate(-18)" stroke="#60a5fa" fill="none">
-                                <circle cx="0" cy="0" r="56" stroke-width="3.5"/>
-                                <circle cx="0" cy="0" r="46" stroke-width="1.5" stroke-dasharray="4 3"/>
-                                <text x="0" y="-4" text-anchor="middle" fill="#93c5fd" stroke="none" font-size="11" font-weight="900">БУХГАЛТЕРИЯ</text>
-                                <text x="0" y="14" text-anchor="middle" fill="#fde047" stroke="none" font-size="11" font-weight="900">ОПЛАЧЕНО ✓</text>
-                            </g>
-                            <g transform="translate(95, 470) rotate(14)" stroke="#3b82f6" fill="none">
-                                <circle cx="0" cy="0" r="52" stroke-width="3"/>
-                                <text x="0" y="4" text-anchor="middle" fill="#93c5fd" stroke="none" font-size="11" font-weight="900">БЕЗ ПРАВОК</text>
-                            </g>
-                        </svg>`;
-                case "corporate_party":
-                    return `
-                        <svg viewBox="0 0 400 720" class="w-full h-full opacity-80">
-                            <line x1="200" y1="0" x2="200" y2="75" stroke="#e9d5ff" stroke-width="2"/>
-                            <circle cx="200" cy="108" r="36" fill="#a855f7" stroke="#f3e8ff" stroke-width="2"/>
-                            <path d="M164,108 L236,108 M200,72 L200,144 M174,82 L226,134 M226,82 L174,134" stroke="#f5d0fe" stroke-width="1.2"/>
-                            <polygon points="200,108 30,420 145,420" fill="#f0abfc" opacity="0.14"/>
-                            <polygon points="200,108 255,420 370,420" fill="#38bdf8" opacity="0.14"/>
-                        </svg>`;
-                case "salary_13":
-                    return `
-                        <svg viewBox="0 0 400 720" class="w-full h-full opacity-75">
-                            <g fill="#22c55e" stroke="#fde047" stroke-width="1.5" opacity="0.75">
-                                <rect x="34" y="110" width="68" height="34" rx="6" transform="rotate(-15 34 110)"/>
-                                <rect x="290" y="140" width="68" height="34" rx="6" transform="rotate(18 290 140)"/>
-                                <rect x="48" y="440" width="68" height="34" rx="6" transform="rotate(12 48 440)"/>
-                                <rect x="280" y="480" width="68" height="34" rx="6" transform="rotate(-16 280 480)"/>
-                            </g>
-                            <g fill="#fde047" font-weight="900" font-size="18" opacity="0.85">
-                                <text x="58" y="132">₽₽₽</text><text x="308" y="164">₽₽₽</text>
-                                <text x="72" y="464">13-Я!</text><text x="296" y="504">₽₽₽</text>
-                            </g>
-                        </svg>`;
-                case "winter_palace_aurora":
-                    return `
-                        <svg viewBox="0 0 400 720" class="w-full h-full opacity-85">
-                            <path d="M0,160 Q110,90 220,165 T400,135 L400,225 Q280,255 180,195 T0,235 Z" fill="#34d399" opacity="0.28"/>
-                            <path d="M0,195 Q130,130 250,205 T400,175 L400,260 Q260,285 150,225 T0,265 Z" fill="#a855f7" opacity="0.28"/>
-                            <circle cx="320" cy="95" r="24" fill="#fef08a" opacity="0.85"/>
-                            <text x="85" y="145" font-size="34">🦌🛷🎅</text>
-                        </svg>`;
-                case "admin_godmode":
-                    return `
-                        <svg viewBox="0 0 400 720" class="w-full h-full opacity-85">
-                            <circle cx="325" cy="95" r="34" fill="#facc15" opacity="0.8"/>
-                            <g transform="translate(200, 155) rotate(-6)">
-                                <rect x="-135" y="-24" width="270" height="48" rx="12" fill="rgba(15,23,42,0.75)" stroke="#fde047" stroke-width="2.5"/>
-                                <text x="0" y="6" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-weight="900" font-size="17">🌴 ОТПУСК ОДОБРЕН 🌴</text>
-                            </g>
-                            <text x="36" y="520" font-size="38">🏝️</text>
-                            <text x="320" y="525" font-size="34">🍹</text>
-                        </svg>`;
-                default:
-                    return "";
-            }
-        }
-
-        function applySkinTheme(skinId) {
-            const skin = SKINS.find((s) => s.id === skinId) || SKINS[0];
-            document.documentElement.style.setProperty("--bg-primary", skin.bgPrimary);
-            document.documentElement.style.setProperty("--bg-gradient", skin.bgGradient);
-            document.body.style.backgroundColor = skin.bgPrimary;
-            document.body.style.backgroundImage = skin.bgGradient;
-
-            const backdrop = document.getElementById("themeBackdrop");
-            if (backdrop) backdrop.innerHTML = getThemeDecorSVG(skin.id);
-
-            const pill = document.getElementById("skinActivePill");
-            if (pill) pill.textContent = `Фон: ${skin.name}`;
-        }
-
-        // =====================================================================
-        // СИСТЕМА 20 ЗВАНИЙ, ПОГОНОВ И КЛИКЕРА МАНДАРИНОК
-        // =====================================================================
-        function getCurrentRank() {
-            return getRankByCoins(STATE.mandarins || 0);
-        }
-
-        function getNextRank() {
-            const cur = getCurrentRank();
-            return RANKS.find((r) => r.id === cur.id + 1) || null;
-        }
-
-        function renderPogonSVG(rank, width = 52, height = 24) {
-            const isGold = rank.pogonType === "general" || rank.pogonType === "marshal";
-            const isOfficer = rank.pogonType === "junior_officer" || rank.pogonType === "senior_officer" || rank.pogonType === "praporshchik";
-            const bg = isGold ? "#b45309" : isOfficer ? "#1e3a8a" : "#14532d";
-            const border = isGold ? "#fde047" : isOfficer ? "#60a5fa" : "#4ade80";
-
-            let marks = "";
-            if (rank.pogonType === "soldier") {
-                const count = rank.stripes || 0;
-                for (let i = 0; i < count; i++) {
-                    const x = 14 + i * 7;
-                    marks += `<rect x="${x}" y="4" width="3.5" height="16" rx="1" fill="#facc15"/>`;
-                }
-            } else if (rank.pogonType === "marshal") {
-                marks = `<polygon points="26,3 29,10 36,10 30,14 32,21 26,17 20,21 22,14 16,10 23,10" fill="#fde047"/>`;
-            } else {
-                const stars = rank.stars || 1;
-                const startX = 26 - ((stars - 1) * 9) / 2;
-                for (let i = 0; i < stars; i++) {
-                    const cx = startX + i * 9;
-                    marks += `<circle cx="${cx}" cy="12" r="2.8" fill="#fde047"/>`;
-                }
-            }
-
-            return `
-                <svg width="${width}" height="${height}" viewBox="0 0 52 24" class="shrink-0 drop-shadow">
-                    <path d="M4,3 L42,3 L49,12 L42,21 L4,21 Z" fill="${bg}" stroke="${border}" stroke-width="1.8"/>
-                    <circle cx="9" cy="12" r="2" fill="#facc15"/>
-                    ${marks}
-                </svg>
-            `;
-        }
-
-        function getEquipmentTapBonus() {
-            let bonus = 0;
-            if (!STATE.charItems) return 0;
-            ["head", "rightHand", "leftHand", "eyes"].forEach((slot) => {
-                const id = STATE.charItems[slot];
-                if (id && id !== "normal") {
-                    const found = CHARACTER_ITEMS.find((i) => i.id === id);
-                    if (found && found.tapBonus) bonus += found.tapBonus;
-                }
-            });
-            return bonus;
-        }
-
-        function addMandarins(amount, silent = false) {
-            const oldRank = getCurrentRank();
-            STATE.mandarins = Math.max(0, (STATE.mandarins || 0) + amount);
-            const newRank = getCurrentRank();
-
-            if (newRank.id > oldRank.id) {
-                const gainedRanks = newRank.id - oldRank.id;
-                STATE.lootboxes = (STATE.lootboxes || 0) + gainedRanks;
-                triggerHaptic("success");
-
-                if (newRank.id >= 20 && !STATE.unlockedSkins.includes("kremlin")) {
-                    STATE.unlockedSkins.push("kremlin");
-                    STATE.selectedSkin = "kremlin";
-                    applySkinTheme("kremlin");
-                    showToast("🏰 МАРШАЛ ДЕМБЕЛЯ! Открыт фон «Спасская башня и Куранты»!", "🎖");
-                } else if (!silent) {
-                    showToast(`Новое звание: ${newRank.name}! +${gainedRanks} 📦`, "🎖");
-                }
-            }
-
-            updateRankUI();
-            updateLootboxBadges();
-            updateLeaderboardStrip();
-            scheduleLeaderboardSync();
-            saveState(newRank.id > oldRank.id);
-        }
-
-        function updateRankUI() {
-            const rank = getCurrentRank();
-            const nextRank = getNextRank();
-            const totalTap = (rank.tapPower || 1) + getEquipmentTapBonus();
-
-            const hCoins = document.getElementById("headerCoinsDisplay");
-            const cBig = document.getElementById("clickerCoinsBig");
-            const hRank = document.getElementById("userRankDisplay");
-            const cRank = document.getElementById("clickerRankTitle");
-            const cTag = document.getElementById("clickerRankTagline");
-            const rBadge = document.getElementById("rankNumberBadge");
-            const tPower = document.getElementById("tapPowerBadge");
-            const eBadge = document.getElementById("energyBadge");
-
-            if (hCoins) hCoins.textContent = formatNumber(STATE.mandarins);
-            if (cBig) cBig.textContent = formatNumber(STATE.mandarins);
-            if (hRank) hRank.innerHTML = `<span>${rank.name}</span><span class="text-[10px] opacity-80 shrink-0 mt-0.5">▸</span>`;
-            if (cRank) cRank.textContent = rank.name;
-            if (cTag) cTag.textContent = `«${rank.tagline}»`;
-            if (rBadge) rBadge.textContent = `${rank.id} из ${RANKS.length}`;
-            if (tPower) tPower.textContent = `+${totalTap} 🍊 за тап`;
-            if (eBadge) eBadge.textContent = `⚡ ${STATE.energy}/${STATE.maxEnergy}`;
-
-            const hPogon = document.getElementById("headerRankAvatar");
-            const cPogon = document.getElementById("clickerPogonBox");
-            if (hPogon) hPogon.innerHTML = renderPogonSVG(rank, 46, 22);
-            if (cPogon) cPogon.innerHTML = renderPogonSVG(rank, 54, 25);
-
-            const nextLbl = document.getElementById("nextRankLabel");
-            const nextNum = document.getElementById("nextRankNumbers");
-            const bar = document.getElementById("rankProgressBar");
-
-            if (nextRank) {
-                const span = Math.max(1, nextRank.min - rank.min);
-                const curInSpan = Math.max(0, STATE.mandarins - rank.min);
-                const pct = Math.min(100, (curInSpan / span) * 100);
-                if (nextLbl) nextLbl.textContent = `До звания «${nextRank.name}»`;
-                if (nextNum) nextNum.textContent = `${formatNumber(STATE.mandarins)} / ${formatNumber(nextRank.min)} 🍊`;
-                if (bar) bar.style.width = `${pct.toFixed(1)}%`;
-            } else {
-                if (nextLbl) nextLbl.textContent = "👑 Достигнут высший чин Маршала Дембеля 2027!";
-                if (nextNum) nextNum.textContent = `${formatNumber(STATE.mandarins)} 🍊`;
-                if (bar) bar.style.width = "100%";
-            }
-        }
-
-        function openRanksModal() {
-            const list = document.getElementById("ranksListContainer");
-            const curRank = getCurrentRank();
-            if (list) {
-                list.innerHTML = RANKS.map((rk) => {
-                    const reached = (STATE.mandarins || 0) >= rk.min;
-                    const isCurrent = rk.id === curRank.id;
-                    return `
-                        <div class="p-3 rounded-2xl border ${isCurrent ? "bg-amber-400/20 border-amber-400" : reached ? "bg-slate-950/75 border-emerald-400/35" : "bg-slate-950/50 border-white/10 opacity-70"} flex items-center justify-between gap-2.5">
-                            <div class="flex items-center gap-2.5 min-w-0">
-                                <div class="shrink-0">${renderPogonSVG(rk, 48, 22)}</div>
-                                <div class="min-w-0">
-                                    <div class="text-xs font-extrabold text-white leading-snug">
-                                        ${rk.id}. ${rk.name}
-                                    </div>
-                                    <div class="text-[10px] text-slate-300 leading-snug mt-0.5">${rk.tagline}</div>
-                                </div>
-                            </div>
-                            <div class="text-right shrink-0">
-                                <div class="mono-digits text-[11px] font-extrabold ${reached ? "text-amber-300" : "text-slate-400"}">
-                                    ${formatNumber(rk.min)} 🍊
-                                </div>
-                                <div class="text-[10px] font-bold text-emerald-300">+${rk.tapPower} 🍊/тап</div>
-                            </div>
-                        </div>
-                    `;
-                }).join("");
-            }
-            openModal("ranksModal");
-        }
-
-        function spawnFloatingCoin(x, y, text) {
-            const el = document.createElement("div");
-            el.className = "floating-coin";
-            el.textContent = text;
-            el.style.left = `${x}px`;
-            el.style.top = `${y}px`;
-            document.body.appendChild(el);
-            setTimeout(() => el.remove(), 760);
-        }
-
-        function tapMandarin(event) {
-            if ((STATE.energy || 0) <= 0) {
-                triggerHaptic("warning");
-                showToast("Энергия на нуле ⚡ Подожди пару секунд!", "🔋");
-                return;
-            }
-
-            const rank = getCurrentRank();
-            const gain = (rank.tapPower || 1) + getEquipmentTapBonus();
-            STATE.energy = Math.max(0, STATE.energy - 1);
-
-            let cx = window.innerWidth / 2;
-            let cy = window.innerHeight / 2;
-            if (event && typeof event.clientX === "number" && event.clientX > 0) {
-                cx = event.clientX;
-                cy = event.clientY;
-            } else {
-                const btn = document.getElementById("mandarinClickBtn");
-                if (btn) {
-                    const r = btn.getBoundingClientRect();
-                    cx = r.left + r.width / 2;
-                    cy = r.top + 12;
-                }
-            }
-
-            spawnFloatingCoin(cx, cy, `+${gain} 🍊`);
-            triggerHaptic("light");
-            addMandarins(gain, false);
-        }
-
-        // =====================================================================
-        // КНОПКА «Я УСТАЛ 😩» С КД 2 СЕКУНДЫ И 36 ФРАЗАМИ БОЛИ
+        // КНОПКА «Я УСТАЛ 😩» С КД 1 СЕКУНДА И 36 ФРАЗАМИ БОЛИ
         // =====================================================================
         function updateTiredCooldownUI() {
             const btn = document.getElementById("tiredActionBtn");
@@ -1518,14 +1143,14 @@
                 btn.disabled = false;
                 btn.classList.remove("opacity-70", "cursor-not-allowed");
                 lbl.textContent = "Я устал 😩";
-                badge.textContent = "+10 🍊";
+                badge.textContent = "+5 🍊";
             }
         }
 
         function pressTiredButton() {
             if (Date.now() < (STATE.tiredCooldownUntil || 0)) return;
 
-            STATE.tiredCooldownUntil = Date.now() + 2000;
+            STATE.tiredCooldownUntil = Date.now() + 1000;
             STATE.tiredTotalCount = (STATE.tiredTotalCount || 14820) + 1;
             STATE.currentTiredQuoteIndex = ((STATE.currentTiredQuoteIndex || 0) + 1) % WORK_PAIN_QUOTES.length;
 
@@ -1536,7 +1161,7 @@
 
             updateTiredCooldownUI();
             triggerHaptic("medium");
-            addMandarins(10, false);
+            addMandarins(5, false);
         }
 
         // =====================================================================
@@ -1546,11 +1171,11 @@
             const rank = getCurrentRank();
             const nextRank = getNextRank();
             if (!nextRank) {
-                return { min: 12000, max: 20000 };
+                return { min: 250000, max: 450000 };
             }
-            const step = Math.max(150, nextRank.min - rank.min);
-            const min = Math.max(40, Math.round((step * 0.28) / 5) * 5);
-            const max = Math.max(min + 25, Math.round((step * 0.52) / 5) * 5);
+            const step = Math.max(600, nextRank.min - rank.min);
+            const min = Math.max(60, Math.round((step * 0.12) / 5) * 5);
+            const max = Math.max(min + 30, Math.round((step * 0.22) / 5) * 5);
             return { min, max };
         }
 
@@ -1571,11 +1196,13 @@
 
             if (actionBtn) {
                 if (count > 0) {
-                    actionBtn.textContent = `Открыть ящик 🎁 (${count})`;
-                    actionBtn.classList.remove("opacity-65");
+                    actionBtn.disabled = false;
+                    actionBtn.classList.remove("opacity-50", "cursor-not-allowed");
+                    actionBtn.textContent = `Открыть ящик (${count} шт.) 🎁`;
                 } else {
-                    actionBtn.textContent = "Ящиков нет — качай звание 🍊";
-                    actionBtn.classList.add("opacity-65");
+                    actionBtn.disabled = true;
+                    actionBtn.classList.add("opacity-50", "cursor-not-allowed");
+                    actionBtn.textContent = "Ящиков нет (качай звание 🎖)";
                 }
             }
         }
@@ -1910,6 +1537,310 @@
         // =====================================================================
         // ВЕКТОРНЫЕ АТРИБУТЫ ФОНОВ ПРОФИЛЯ (16 ТЕМ)
         // =====================================================================
+        function getThemeDecorSVG(skinId) {
+            if (skinId === "kremlin") {
+                return `
+                    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMin slice" class="w-full h-full opacity-55">
+                        <g class="kremlin-star-pulse">
+                            <circle cx="200" cy="48" r="22" fill="rgba(239, 68, 68, 0.28)"/>
+                            <polygon points="200,32 204,43 216,43 206,50 210,61 200,54 190,61 194,50 184,43 196,43" fill="#ef4444" stroke="#fde047" stroke-width="1"/>
+                        </g>
+                        <polygon points="186,95 200,62 214,95" fill="#065f46" stroke="#fde047" stroke-width="1"/>
+                        <rect x="174" y="95" width="52" height="125" fill="#7f1d1d" stroke="#fca5a5" stroke-width="1"/>
+                        <circle cx="200" cy="126" r="18" fill="#0f172a" stroke="#facc15" stroke-width="3"/>
+                        <line x1="200" y1="126" x2="200" y2="114" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="200" y1="126" x2="208" y2="126" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                `;
+            }
+            if (skinId === "carpet") {
+                return `
+                    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" class="w-full h-full opacity-35">
+                        <rect x="14" y="14" width="372" height="192" rx="14" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="10 6"/>
+                        <rect x="28" y="28" width="344" height="164" rx="10" fill="none" stroke="#fb7185" stroke-width="1.5" stroke-dasharray="4 4"/>
+                        <polygon points="200,48 250,110 200,172 150,110" fill="none" stroke="#fde047" stroke-width="2"/>
+                        <polygon points="200,72 228,110 200,148 172,110" fill="rgba(250,204,21,0.12)" stroke="#fb923c" stroke-width="1.5"/>
+                    </svg>
+                `;
+            }
+            if (skinId === "deadline") {
+                return `
+                    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" class="w-full h-full opacity-45">
+                        <path d="M0,220 L0,165 Q40,120 75,175 Q115,105 160,170 Q205,95 250,172 Q295,115 335,175 Q370,130 400,168 L400,220 Z" fill="rgba(249, 115, 22, 0.35)"/>
+                        <path d="M0,220 L0,185 Q60,145 110,190 Q175,135 230,192 Q295,140 350,188 L400,175 L400,220 Z" fill="rgba(250, 204, 21, 0.25)"/>
+                    </svg>
+                `;
+            }
+            if (skinId === "winter_palace_aurora" || skinId === "admin_godmode") {
+                return `
+                    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMin slice" class="w-full h-full opacity-50">
+                        <path d="M0,70 Q100,20 200,65 T400,55 L400,0 L0,0 Z" fill="rgba(52, 211, 153, 0.22)"/>
+                        <path d="M0,95 Q120,45 240,85 T400,75 L400,0 L0,0 Z" fill="rgba(244, 63, 94, 0.18)"/>
+                        <circle cx="320" cy="42" r="14" fill="rgba(253, 224, 71, 0.35)"/>
+                    </svg>
+                `;
+            }
+            return `
+                <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMin slice" class="w-full h-full opacity-35">
+                    <circle cx="65" cy="45" r="2" fill="#bae6fd"/>
+                    <circle cx="145" cy="28" r="2.5" fill="#fde047"/>
+                    <circle cx="265" cy="36" r="2" fill="#bae6fd"/>
+                    <circle cx="340" cy="52" r="2.5" fill="#fde047"/>
+                    <path d="M200,18 L203,26 L211,26 L205,31 L207,39 L200,34 L193,39 L195,31 L189,26 L197,26 Z" fill="rgba(253, 224, 71, 0.45)"/>
+                </svg>
+            `;
+        }
+
+        function applySkinTheme(skinId) {
+            const skin = SKINS.find((s) => s.id === skinId) || SKINS[0];
+            document.documentElement.style.setProperty("--bg-primary", skin.bgPrimary);
+            document.documentElement.style.setProperty("--bg-gradient", skin.bgGradient);
+
+            const backdrop = document.getElementById("themeBackdrop");
+            if (backdrop) backdrop.innerHTML = getThemeDecorSVG(skin.id);
+
+            const pill = document.getElementById("skinActivePill");
+            if (pill) pill.textContent = `Скин: ${skin.name}`;
+        }
+
+        // =====================================================================
+        // 20 ЗВАНИЙ, ПОГОНЫ И КЛИКЕР МАНДАРИНОК
+        // =====================================================================
+        function getCurrentRank() {
+            const coins = STATE.mandarins || 0;
+            let current = RANKS[0];
+            for (let i = 0; i < RANKS.length; i++) {
+                if (coins >= RANKS[i].min) current = RANKS[i];
+                else break;
+            }
+            return current;
+        }
+
+        function getNextRank() {
+            const cur = getCurrentRank();
+            return RANKS.find((r) => r.id === cur.id + 1) || null;
+        }
+
+        function getEquipmentTapBonus() {
+            let bonus = 0;
+            if (!STATE.charItems) return 0;
+            ["head", "rightHand", "leftHand", "eyes"].forEach((slot) => {
+                const eqId = STATE.charItems[slot];
+                if (eqId && eqId !== "normal") {
+                    const found = CHARACTER_ITEMS.find((i) => i.id === eqId);
+                    if (found && found.tapBonus) bonus += found.tapBonus;
+                }
+            });
+            return bonus;
+        }
+
+        function getTapPower() {
+            const rank = getCurrentRank();
+            return (rank.tapPower || 1) + getEquipmentTapBonus();
+        }
+
+        function renderPogonSVG(rank, width = 54, height = 24) {
+            const type = rank.pogonType || "soldier";
+            const stars = rank.stars || 0;
+            const stripes = rank.stripes || 0;
+
+            let bg = "#14532d";
+            let border = "#86efac";
+            let detail = "";
+
+            if (type === "praporshchik") {
+                bg = "#1e3a8a";
+                border = "#fde047";
+            } else if (type === "junior_officer") {
+                bg = "#1e293b";
+                border = "#38bdf8";
+                detail += `<line x1="12" y1="15" x2="72" y2="15" stroke="#ef4444" stroke-width="2"/>`;
+            } else if (type === "senior_officer") {
+                bg = "#311042";
+                border = "#facc15";
+                detail += `<line x1="12" y1="11" x2="72" y2="11" stroke="#ef4444" stroke-width="1.8"/>
+                           <line x1="12" y1="19" x2="72" y2="19" stroke="#ef4444" stroke-width="1.8"/>`;
+            } else if (type === "general") {
+                bg = "#7f1d1d";
+                border = "#fde047";
+            } else if (type === "marshal") {
+                bg = "#991b1b";
+                border = "#fef08a";
+            }
+
+            if (type === "soldier" && stripes > 0) {
+                if (stripes === 5) {
+                    detail += `<rect x="46" y="4" width="12" height="22" rx="1.5" fill="#facc15"/>`;
+                } else {
+                    for (let i = 0; i < stripes; i++) {
+                        const sx = 34 + i * 8;
+                        detail += `<rect x="${sx}" y="4" width="4.5" height="22" rx="1" fill="#facc15"/>`;
+                    }
+                }
+            } else if (type === "marshal") {
+                detail += `<polygon points="44,4 47,12 56,12 49,17 51,25 44,20 37,25 39,17 32,12 41,12" fill="#fde047" stroke="#ca8a04" stroke-width="0.8"/>`;
+            } else if (stars > 0) {
+                const startX = 46 - ((stars - 1) * 7);
+                for (let s = 0; s < stars; s++) {
+                    const cx = startX + s * 14;
+                    detail += `<circle cx="${cx}" cy="15" r="4.2" fill="#fde047" stroke="#b45309" stroke-width="0.8"/>`;
+                }
+            }
+
+            return `
+                <svg width="${width}" height="${height}" viewBox="0 0 84 30" class="shrink-0 drop-shadow">
+                    <polygon points="4,4 66,4 80,15 66,26 4,26" fill="${bg}" stroke="${border}" stroke-width="2"/>
+                    <circle cx="14" cy="15" r="3" fill="#facc15"/>
+                    ${detail}
+                </svg>
+            `;
+        }
+
+        function updateRankUI() {
+            const rank = getCurrentRank();
+            const next = getNextRank();
+            const coins = STATE.mandarins || 0;
+
+            const hCoins = document.getElementById("headerCoinsDisplay");
+            const cCoins = document.getElementById("clickerCoinsBig");
+            const hRank = document.getElementById("userRankDisplay");
+            const cRank = document.getElementById("clickerRankTitle");
+            const rNum = document.getElementById("rankNumberBadge");
+            const rTag = document.getElementById("clickerRankTagline");
+            const tapBadge = document.getElementById("tapPowerBadge");
+            const eBadge = document.getElementById("energyBadge");
+            const hAvatar = document.getElementById("headerRankAvatar");
+            const cPogon = document.getElementById("clickerPogonBox");
+
+            if (hCoins) hCoins.textContent = formatNumber(coins);
+            if (cCoins) cCoins.textContent = formatNumber(coins);
+            if (hRank) hRank.innerHTML = `<span>${rank.name}</span><span class="text-[10px] opacity-80 shrink-0 mt-0.5">▸</span>`;
+            if (cRank) cRank.textContent = rank.name;
+            if (rNum) rNum.textContent = `${rank.id} из 20`;
+            if (rTag) rTag.textContent = `«${rank.tagline}»`;
+            if (tapBadge) tapBadge.textContent = `+${getTapPower()} 🍊 за тап`;
+            if (eBadge) eBadge.textContent = `⚡ ${STATE.energy}/${STATE.maxEnergy}`;
+            if (hAvatar) hAvatar.innerHTML = renderPogonSVG(rank, 46, 20);
+            if (cPogon) cPogon.innerHTML = renderPogonSVG(rank, 56, 24);
+
+            const nextLbl = document.getElementById("nextRankLabel");
+            const nextNum = document.getElementById("nextRankNumbers");
+            const rBar = document.getElementById("rankProgressBar");
+
+            if (next) {
+                const span = Math.max(1, next.min - rank.min);
+                const progress = Math.min(100, Math.max(0, ((coins - rank.min) / span) * 100));
+                if (nextLbl) nextLbl.textContent = `До звания «${next.name}»`;
+                if (nextNum) nextNum.textContent = `${formatNumber(coins)} / ${formatNumber(next.min)} 🍊`;
+                if (rBar) rBar.style.width = `${progress.toFixed(1)}%`;
+            } else {
+                if (nextLbl) nextLbl.textContent = "🏆 Достигнуто высшее звание Дембеля!";
+                if (nextNum) nextNum.textContent = `${formatNumber(coins)} 🍊`;
+                if (rBar) rBar.style.width = "100%";
+            }
+
+            updateLootboxBadges();
+            updateLeaderboardStrip();
+        }
+
+        function addMandarins(amount, silent = false) {
+            if (!amount || amount <= 0) return;
+            const prevRank = getCurrentRank();
+            STATE.mandarins = (STATE.mandarins || 0) + amount;
+            const newRank = getCurrentRank();
+
+            if (newRank.id > prevRank.id) {
+                const gainedRanks = newRank.id - prevRank.id;
+                STATE.lootboxes = (STATE.lootboxes || 0) + gainedRanks;
+                triggerHaptic("success");
+
+                if (newRank.id >= 20 && !STATE.unlockedSkins.includes("kremlin")) {
+                    STATE.unlockedSkins.push("kremlin");
+                    STATE.selectedSkin = "kremlin";
+                    applySkinTheme("kremlin");
+                    showToast("🏰 МАРШАЛ ДЕМБЕЛЯ! Открыт элитный фон «Спасская башня»!", "👑");
+                } else {
+                    showToast(`🎖 Новое звание: ${newRank.name}! +${gainedRanks} 📦`, "🎉");
+                }
+                syncLeaderboardScore(false);
+            } else {
+                if (!silent) {
+                    showToast(`+${formatNumber(amount)} 🍊 в копилку!`, "🍊");
+                }
+                scheduleLeaderboardSync();
+            }
+
+            updateRankUI();
+            saveState();
+        }
+
+        function spawnFloatingCoin(x, y, text) {
+            const el = document.createElement("div");
+            el.className = "floating-coin";
+            el.textContent = text;
+            el.style.left = `${x}px`;
+            el.style.top = `${y}px`;
+            document.body.appendChild(el);
+            setTimeout(() => {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }, 760);
+        }
+
+        function tapMandarin(event) {
+            if ((STATE.energy || 0) <= 0) {
+                showToast("Энергия на нуле ⚡ Подожди пару секунд!", "🔋");
+                triggerHaptic("warning");
+                return;
+            }
+
+            STATE.energy = Math.max(0, STATE.energy - 1);
+            const power = getTapPower();
+            triggerHaptic("light");
+
+            let cx = window.innerWidth / 2;
+            let cy = window.innerHeight / 2;
+            if (event) {
+                if (event.touches && event.touches[0]) {
+                    cx = event.touches[0].clientX;
+                    cy = event.touches[0].clientY;
+                } else if (typeof event.clientX === "number" && event.clientX > 0) {
+                    cx = event.clientX;
+                    cy = event.clientY;
+                }
+            }
+            spawnFloatingCoin(cx, cy - 16, `+${power} 🍊`);
+            addMandarins(power, true);
+        }
+
+        function openRanksModal() {
+            const container = document.getElementById("ranksListContainer");
+            const curRank = getCurrentRank();
+            if (container) {
+                container.innerHTML = RANKS.map((rk) => {
+                    const isReached = (STATE.mandarins || 0) >= rk.min;
+                    const isCurrent = rk.id === curRank.id;
+                    return `
+                        <div class="p-3 rounded-2xl border ${isCurrent ? "bg-amber-400/20 border-amber-400" : isReached ? "bg-slate-950/75 border-emerald-400/35" : "bg-slate-950/50 border-white/10 opacity-75"} flex items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="shrink-0">${renderPogonSVG(rk, 48, 22)}</div>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-extrabold text-white leading-snug">
+                                        ${rk.id}. ${rk.name}
+                                    </div>
+                                    <div class="text-[10px] text-slate-300 leading-snug mt-0.5">${rk.tagline}</div>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="mono-digits text-[11px] font-extrabold text-amber-300">${formatNumber(rk.min)} 🍊</div>
+                                <div class="text-[10px] font-bold text-emerald-300 mt-0.5">+${rk.tapPower} 🍊/тап</div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+            openModal("ranksModal");
+        }
+
         const STORAGE_KEY = "dng2027_state_v3";
 
         function canUseCloudStorage() {
@@ -1938,11 +1869,13 @@
             if (!Array.isArray(STATE.unlockedSkins)) STATE.unlockedSkins = ["night", "frost"];
             if (!Array.isArray(STATE.unlockedCharItems)) STATE.unlockedCharItems = ["normal", "fire", "coffee", "mandarin", "pill", "red"];
             if (!Array.isArray(STATE.unlockedAdventDays)) STATE.unlockedAdventDays = [];
+            if (!Array.isArray(STATE.creditedReferralIds)) STATE.creditedReferralIds = [];
+            if (typeof STATE.invitedBy !== "string") STATE.invitedBy = "";
             if (!STATE.charItems || typeof STATE.charItems !== "object") {
                 STATE.charItems = { head: "normal", rightHand: "coffee", leftHand: "pill", eyes: "normal" };
             }
 
-            // Восстанавливаем энергию, накопившуюся пока приложение было закрыто
+            // Восстанавливаем энергию, накопившуюся пока приложение было закрыто (+2 ⚡/сек)
             if (STATE.lastSavedAt) {
                 const elapsedSec = Math.max(0, Math.floor((Date.now() - STATE.lastSavedAt) / 1000));
                 if (elapsedSec > 0) {
@@ -1972,6 +1905,9 @@
             if (!STATE.refId) {
                 STATE.refId = "guest_" + Math.random().toString(36).slice(2, 10);
             }
+
+            // Проверяем, зашёл ли игрок по реферальной ссылке друга (?startapp=ref_...)
+            detectReferralStartParam();
 
             // Проверяем ежедневную серию заходов
             const todayKey = new Date().toISOString().slice(0, 10);
@@ -2008,9 +1944,103 @@
         let isBoardOnline = false;
         let syncDebounceTimer = null;
 
+        function sanitizeFirebaseId(raw) {
+            return String(raw || "").trim().replace(/[.#$\[\]\/]/g, "_");
+        }
+
         function getSafePlayerId() {
-            const raw = STATE.refId || "guest_player";
-            return String(raw).replace(/[.#$\[\]\/]/g, "_");
+            return sanitizeFirebaseId(STATE.refId || "guest_player");
+        }
+
+        function extractStartParam() {
+            try {
+                if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+                    return String(tg.initDataUnsafe.start_param).trim();
+                }
+            } catch (e) {}
+
+            try {
+                const searchParams = new URLSearchParams(window.location.search);
+                const fromSearch = searchParams.get("tgWebAppStartParam") || searchParams.get("startapp") || searchParams.get("ref");
+                if (fromSearch) return String(fromSearch).trim();
+
+                if (window.location.hash && window.location.hash.includes("=")) {
+                    const hashQuery = window.location.hash.replace(/^#/, "");
+                    const hashParams = new URLSearchParams(hashQuery);
+                    const fromHash = hashParams.get("tgWebAppStartParam") || hashParams.get("startapp") || hashParams.get("ref");
+                    if (fromHash) return String(fromHash).trim();
+                }
+            } catch (e) {}
+
+            return "";
+        }
+
+        function detectReferralStartParam() {
+            const rawParam = extractStartParam();
+            if (!rawParam) return;
+
+            const cleaned = rawParam.startsWith("ref_") ? rawParam.slice(4) : rawParam;
+            const inviterId = sanitizeFirebaseId(cleaned);
+            const myId = getSafePlayerId();
+
+            if (!inviterId || inviterId === "dng2027" || inviterId === myId) return;
+
+            // Закрепляем пригласившего при первом переходе по ссылке и дарим стартовый бонус
+            if (!STATE.invitedBy) {
+                STATE.invitedBy = inviterId;
+                STATE.mandarins = (STATE.mandarins || 0) + 100;
+                saveState(true);
+                setTimeout(() => {
+                    showToast("Бонус за вход по приглашению друга: +100 🍊!", "🎁");
+                }, 700);
+            }
+        }
+
+        function processDetectedReferrals(inviteePlayers) {
+            if (!Array.isArray(inviteePlayers)) return;
+            if (!Array.isArray(STATE.creditedReferralIds)) STATE.creditedReferralIds = [];
+
+            let newlyCredited = 0;
+            let lastFriendName = "";
+
+            inviteePlayers.forEach((friend) => {
+                if (!friend || !friend.id) return;
+                if (!STATE.creditedReferralIds.includes(friend.id)) {
+                    STATE.creditedReferralIds.push(friend.id);
+                    newlyCredited += 1;
+                    lastFriendName = friend.name || "Боец";
+                }
+            });
+
+            const totalFriends = Math.max(STATE.invitedFriends || 0, STATE.creditedReferralIds.length);
+            const countChanged = totalFriends !== STATE.invitedFriends;
+            STATE.invitedFriends = totalFriends;
+
+            if (newlyCredited > 0) {
+                addMandarins(newlyCredited * 150, true);
+            }
+
+            let unlockedSkinMsg = "";
+            if (STATE.invitedFriends >= 3 && !STATE.unlockedSkins.includes("carpet")) {
+                STATE.unlockedSkins.push("carpet");
+                unlockedSkinMsg = "🧶 Открыт скин «Советский ковёр и оливье»!";
+            }
+            if (STATE.invitedFriends >= 5 && !STATE.unlockedSkins.includes("deadline")) {
+                STATE.unlockedSkins.push("deadline");
+                unlockedSkinMsg = "🔥 Открыт скин «Горящий дедлайн»!";
+            }
+
+            if (newlyCredited > 0 || countChanged) {
+                saveState(true);
+                renderTuning();
+                if (unlockedSkinMsg) {
+                    showToast(unlockedSkinMsg, "🎉");
+                } else if (newlyCredited === 1) {
+                    showToast(`Друг ${lastFriendName} в строю! +150 🍊`, "🤝");
+                } else if (newlyCredited > 1) {
+                    showToast(`Новых друзей: ${newlyCredited}! +${newlyCredited * 150} 🍊`, "🤝");
+                }
+            }
         }
 
         function getRankByCoins(coins) {
@@ -2082,6 +2112,7 @@
                     name: String(STATE.userName || "Боец").slice(0, 26),
                     coins: Math.max(0, Number(STATE.mandarins) || 0),
                     tag: getCurrentRank().name,
+                    invitedBy: STATE.invitedBy || "",
                     updatedAt: Date.now()
                 };
 
@@ -2101,10 +2132,14 @@
                 if (resp.ok) {
                     const data = await resp.json();
                     if (data && typeof data === "object") {
-                        onlineBoardEntries = Object.values(data)
-                            .filter((item) => item && item.id)
+                        const allPlayers = Object.values(data).filter((item) => item && item.id);
+                        onlineBoardEntries = allPlayers
+                            .slice()
                             .sort((a, b) => (Number(b.coins) || 0) - (Number(a.coins) || 0))
                             .slice(0, 100);
+
+                        const myInvitees = allPlayers.filter((p) => p.id !== myId && p.invitedBy === myId);
+                        processDetectedReferrals(myInvitees);
                     } else {
                         onlineBoardEntries = [payload];
                     }
@@ -2281,17 +2316,18 @@
                 if (sub) sub.textContent = "До боя курантов и официального режима «давайте после праздников»";
             } else if (STATE.timerMode === 1) {
                 const workShifts = Math.max(0, Math.ceil(days * (5 / 7)));
+                const workHours = workShifts * 8;
                 const coffees = Math.max(1, workShifts * 3);
                 const meetings = Math.max(1, workShifts * 2);
                 if (v1) v1.textContent = String(workShifts);
-                if (v2) v2.textContent = String(coffees);
-                if (v3) v3.textContent = String(meetings);
-                if (v4) v4.textContent = String(seconds).padStart(2, "0");
+                if (v2) v2.textContent = String(workHours);
+                if (v3) v3.textContent = String(coffees);
+                if (v4) v4.textContent = String(meetings);
                 if (l1) l1.textContent = "Смен";
-                if (l2) l2.textContent = "Кофе ☕";
-                if (l3) l3.textContent = "Созвонов";
-                if (l4) l4.textContent = "Секунд";
-                if (sub) sub.textContent = `Осталось пережить примерно ${workShifts} рабочих смен и ${coffees} кружек кофе`;
+                if (l2) l2.textContent = "Раб. часов";
+                if (l3) l3.textContent = "Кофе ☕";
+                if (l4) l4.textContent = "Созвонов";
+                if (sub) sub.textContent = `Осталось пережить ${workShifts} смен (${workHours} рабочих часов) и ~${coffees} кружек кофе`;
             } else {
                 const olivieBowls = Math.max(1, Math.ceil(totalHours / 48));
                 const mandarinsNeeded = Math.max(6, days * 6);
@@ -2415,8 +2451,8 @@
             if (canOpenNow) {
                 if (!isAlreadyOpened) {
                     STATE.unlockedAdventDays.push(day);
-                    addMandarins(50, true);
-                    showToast(`Ячейка ${day} дек. открыта! +50 🍊`, "🎁");
+                    addMandarins(30, true);
+                    showToast(`Ячейка ${day} дек. открыта! +30 🍊`, "🎁");
                     renderAdventGrid();
                 }
                 if (unlockedBox) unlockedBox.classList.remove("hidden");
@@ -2456,8 +2492,8 @@
             if (!day) return;
             if (!STATE.unlockedAdventDays.includes(day)) {
                 STATE.unlockedAdventDays.push(day);
-                addMandarins(50, true);
-                showToast(`Ячейка ${day} дек. открыта за подписку! +50 🍊`, "🎉");
+                addMandarins(30, true);
+                showToast(`Ячейка ${day} дек. открыта за подписку! +30 🍊`, "🎉");
                 renderAdventGrid();
             }
             openAdventDay(day);
@@ -2578,7 +2614,7 @@
                                     ${item.desc}
                                 </div>
                             </div>
-                            <div class="flex items-center justify-between w-full pt-1 border-t border-white/10 text-[10px] font-extrabold">
+                            <div class="pt-1 border-t border-white/10 flex items-center justify-between w-full text-[10px] font-extrabold">
                                 <span class="${item.tapBonus > 0 ? "text-emerald-300" : "text-slate-400"}">
                                     ${item.tapBonus > 0 ? `+${item.tapBonus} 🍊/тап` : "Базовый"}
                                 </span>
@@ -2591,9 +2627,23 @@
                 }).join("");
             }
 
-            // Счётчик друзей
+            // Счётчик друзей и список вступивших в отряд
             const friendsEl = document.getElementById("invitedFriendsCount");
             if (friendsEl) friendsEl.textContent = `${STATE.invitedFriends || 0} / 5`;
+
+            const friendsListEl = document.getElementById("invitedFriendsList");
+            if (friendsListEl) {
+                const myId = getSafePlayerId();
+                const invitedNames = onlineBoardEntries
+                    .filter((p) => p && p.id !== myId && p.invitedBy === myId)
+                    .map((p) => p.name);
+                if (invitedNames.length > 0) {
+                    friendsListEl.textContent = `✅ В твоём отряде: ${invitedNames.join(", ")}`;
+                    friendsListEl.classList.remove("hidden");
+                } else {
+                    friendsListEl.classList.add("hidden");
+                }
+            }
 
             // Сетка 16 фонов профиля
             const skinsBox = document.getElementById("skinsContainer");
@@ -2656,9 +2706,16 @@
             }
         }
 
+        async function refreshReferralsNow() {
+            triggerHaptic("light");
+            showToast("Проверяем новых друзей в базе...", "🔄");
+            await syncLeaderboardScore(false);
+            renderTuning();
+        }
+
         function registerNewFriend() {
             STATE.invitedFriends = (STATE.invitedFriends || 0) + 1;
-            addMandarins(250, true);
+            addMandarins(150, true);
 
             if (STATE.invitedFriends >= 3 && !STATE.unlockedSkins.includes("carpet")) {
                 STATE.unlockedSkins.push("carpet");
@@ -2667,7 +2724,7 @@
                 STATE.unlockedSkins.push("deadline");
                 showToast("🔥 Открыт скин «Горящий дедлайн»!", "🎉");
             } else {
-                showToast(`Друг в строю (${STATE.invitedFriends})! +250 🍊`, "🤝");
+                showToast(`Друг в строю (${STATE.invitedFriends})! +150 🍊`, "🤝");
             }
 
             saveState(true);
@@ -2912,6 +2969,7 @@
                 renderOffers();
             } else if (tabName === "tuning") {
                 renderTuning();
+                syncLeaderboardScore(false);
             }
             triggerHaptic("light");
         }
