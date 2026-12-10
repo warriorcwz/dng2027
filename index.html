@@ -172,6 +172,76 @@
         .rarity-rare {
             border-color: rgba(56, 189, 248, 0.45) !important;
         }
+        /* Резервные стили на случай, если Tailwind CDN не успел загрузиться в предпросмотре */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+        .gap-3 { gap: 0.75rem; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .flex-col { flex-direction: column; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .w-full { width: 100%; }
+        .max-w-\[440px\] { max-width: 440px; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .p-2 { padding: 0.5rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-3\.5 { padding: 0.875rem; }
+        .p-4 { padding: 1rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .rounded-3xl { border-radius: 1.5rem; }
+        .rounded-full { border-radius: 9999px; }
+        .text-white { color: #ffffff; }
+        .text-slate-200 { color: #e2e8f0; }
+        .text-slate-300 { color: #cbd5e1; }
+        .text-slate-400 { color: #94a3b8; }
+        .text-amber-200 { color: #fde68a; }
+        .text-amber-300 { color: #fcd34d; }
+        .text-sky-200 { color: #bae6fd; }
+        .text-sky-300 { color: #7dd3fc; }
+        .text-emerald-300 { color: #6ee7b7; }
+        .text-purple-200 { color: #e9d5ff; }
+        .text-rose-300 { color: #fda4af; }
+        .text-slate-950 { color: #020617; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .fixed { position: fixed; }
+        .relative { position: relative; }
+        .inset-0 { inset: 0; }
+        .bottom-0 { bottom: 0; }
+        .left-0 { left: 0; }
+        .right-0 { right: 0; }
+        .z-0 { z-index: 0; }
+        .z-10 { z-index: 10; }
+        .z-40 { z-index: 40; }
+        .z-50 { z-index: 50; }
+        button { color: inherit; background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(255, 255, 255, 0.14); cursor: pointer; }
     </style>
 </head>
 <body class="relative antialiased">
@@ -556,6 +626,24 @@
                     </button>
                 </div>
 
+                <!-- Боевые задания за лутбоксы -->
+                <div class="glass-card p-4 space-y-3 border-purple-400/30 bg-gradient-to-br from-purple-500/10 to-slate-950/80">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-white flex items-center gap-1.5">
+                                <span>🎯</span> Боевые задания штаба
+                            </h3>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Выполняй простые поручения и забирай лутбоксы 📦</p>
+                        </div>
+                        <span id="tasksProgressBadge" class="px-2.5 py-1 rounded-xl bg-purple-500/20 border border-purple-400/35 text-purple-200 text-xs font-extrabold shrink-0">
+                            0 / 3
+                        </span>
+                    </div>
+                    <div id="tasksListContainer" class="space-y-2">
+                        <!-- Заполняется через JS -->
+                    </div>
+                </div>
+
                 <!-- Фоны профиля и карточек -->
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between px-1">
@@ -922,6 +1010,9 @@
             unlockedCharItems: ["normal", "fire", "coffee", "mandarin", "pill", "red"],
             unlockedAdventDays: [],
             invitedFriends: 0,
+            balanceVersion: 2,
+            completedTasks: [],
+            pendingTaskVerify: {},
             tiredTotalCount: 14820,
             tiredCooldownUntil: 0,
             currentTiredQuoteIndex: 0,
@@ -1870,9 +1961,19 @@
             if (!Array.isArray(STATE.unlockedCharItems)) STATE.unlockedCharItems = ["normal", "fire", "coffee", "mandarin", "pill", "red"];
             if (!Array.isArray(STATE.unlockedAdventDays)) STATE.unlockedAdventDays = [];
             if (!Array.isArray(STATE.creditedReferralIds)) STATE.creditedReferralIds = [];
+            if (!Array.isArray(STATE.completedTasks)) STATE.completedTasks = [];
+            if (!STATE.pendingTaskVerify || typeof STATE.pendingTaskVerify !== "object") STATE.pendingTaskVerify = {};
             if (typeof STATE.invitedBy !== "string") STATE.invitedBy = "";
             if (!STATE.charItems || typeof STATE.charItems !== "object") {
                 STATE.charItems = { head: "normal", rightHand: "coffee", leftHand: "pill", eyes: "normal" };
+            }
+
+            // Одноразовый пересчёт «инфляционных» очков со старой экономики под новую сетку 20 272 027
+            if ((STATE.balanceVersion || 1) < 2) {
+                if ((STATE.mandarins || 0) > 5000) {
+                    STATE.mandarins = Math.max(5000, Math.round(STATE.mandarins / 5));
+                }
+                STATE.balanceVersion = 2;
             }
 
             // Восстанавливаем энергию, накопившуюся пока приложение было закрыто (+2 ⚡/сек)
@@ -1937,441 +2038,162 @@
         }
 
         // =====================================================================
-        // ТАБЛИЦА ЛИДЕРОВ (FIREBASE REALTIME DATABASE • ТОЛЬКО РЕАЛЬНЫЕ ИГРОКИ)
+        // БОЕВЫЕ ЗАДАНИЯ ШТАБА ЗА ДЕМБЕЛЬСКИЕ ЛУТБОКСЫ
         // =====================================================================
-        const FIREBASE_DB_URL = "https://dng2027-default-rtdb.firebaseio.com";
-        let onlineBoardEntries = [];
-        let isBoardOnline = false;
-        let syncDebounceTimer = null;
+        const STAFF_TASKS = [
+            {
+                id: "sub_channel_dng2027",
+                title: "Подписаться на канал @DNG2027",
+                desc: "Сводки выживания, мемасы и секретные промокоды к Новому году",
+                rewardBoxes: 2,
+                emoji: "📢",
+                actionLabel: "Перейти ↗",
+                url: CONFIG.CHANNEL_URL
+            },
+            {
+                id: "share_chat_card",
+                title: "Закинуть карточку со званием в чат",
+                desc: "Похвастайся погонами перед коллегами или друзьями",
+                rewardBoxes: 1,
+                emoji: "✈️",
+                actionLabel: "Отправить ↗",
+                actionType: "share"
+            },
+            {
+                id: "check_advent_bonus",
+                title: "Заглянуть в Аптечку выжившего",
+                desc: "Открой ячейку дня и забери новогодний бонус партнёров",
+                rewardBoxes: 1,
+                emoji: "🧰",
+                actionLabel: "Открыть ↗",
+                actionType: "advent"
+            }
+        ];
 
-        function sanitizeFirebaseId(raw) {
-            return String(raw || "").trim().replace(/[.#$\[\]\/]/g, "_");
+        function startStaffTask(taskId) {
+            const task = STAFF_TASKS.find((t) => t.id === taskId);
+            if (!task) return;
+            if (STATE.completedTasks.includes(task.id)) return;
+
+            STATE.pendingTaskVerify[task.id] = Date.now();
+            saveState();
+            triggerHaptic("light");
+
+            if (task.actionType === "share") {
+                shareCardToTelegram();
+            } else if (task.actionType === "advent") {
+                switchTab("advent");
+                showToast("Открой любую доступную ячейку дня и возвращайся в Тюнинг за 📦!", "🧰");
+            } else if (task.url) {
+                openExternalUrl(task.url);
+            }
+
+            renderTasks();
         }
 
-        function getSafePlayerId() {
-            return sanitizeFirebaseId(STATE.refId || "guest_player");
+        function claimStaffTask(taskId) {
+            const task = STAFF_TASKS.find((t) => t.id === taskId);
+            if (!task) return;
+            if (STATE.completedTasks.includes(task.id)) return;
+
+            const startedAt = STATE.pendingTaskVerify[task.id] || 0;
+            if (!startedAt) {
+                startStaffTask(task.id);
+                return;
+            }
+
+            if (Date.now() - startedAt < 2500) {
+                showToast("Сначала перейди и выполни условие задания!", "⏳");
+                triggerHaptic("warning");
+                return;
+            }
+
+            STATE.completedTasks.push(task.id);
+            delete STATE.pendingTaskVerify[task.id];
+            STATE.lootboxes = (STATE.lootboxes || 0) + task.rewardBoxes;
+
+            updateLootboxBadges();
+            saveState(true);
+            renderTasks();
+            triggerHaptic("success");
+            showToast(`Задание выполнено! Начислено +${task.rewardBoxes} 📦`, "🎉");
         }
 
-        function extractStartParam() {
-            try {
-                if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
-                    return String(tg.initDataUnsafe.start_param).trim();
-                }
-            } catch (e) {}
+        function renderTasks() {
+            const container = document.getElementById("tasksListContainer");
+            const badge = document.getElementById("tasksProgressBadge");
+            if (!container) return;
 
-            try {
-                const searchParams = new URLSearchParams(window.location.search);
-                const fromSearch = searchParams.get("tgWebAppStartParam") || searchParams.get("startapp") || searchParams.get("ref");
-                if (fromSearch) return String(fromSearch).trim();
+            const doneCount = STAFF_TASKS.filter((t) => STATE.completedTasks.includes(t.id)).length;
+            if (badge) badge.textContent = `${doneCount} / ${STAFF_TASKS.length}`;
 
-                if (window.location.hash && window.location.hash.includes("=")) {
-                    const hashQuery = window.location.hash.replace(/^#/, "");
-                    const hashParams = new URLSearchParams(hashQuery);
-                    const fromHash = hashParams.get("tgWebAppStartParam") || hashParams.get("startapp") || hashParams.get("ref");
-                    if (fromHash) return String(fromHash).trim();
-                }
-            } catch (e) {}
+            container.innerHTML = STAFF_TASKS.map((task) => {
+                const isDone = STATE.completedTasks.includes(task.id);
+                const isPending = Boolean(STATE.pendingTaskVerify[task.id]);
 
-            return "";
-        }
-
-        function detectReferralStartParam() {
-            const rawParam = extractStartParam();
-            if (!rawParam) return;
-
-            const cleaned = rawParam.startsWith("ref_") ? rawParam.slice(4) : rawParam;
-            const inviterId = sanitizeFirebaseId(cleaned);
-            const myId = getSafePlayerId();
-
-            if (!inviterId || inviterId === "dng2027" || inviterId === myId) return;
-
-            // Закрепляем пригласившего при первом переходе по ссылке и дарим стартовый бонус
-            if (!STATE.invitedBy) {
-                STATE.invitedBy = inviterId;
-                STATE.mandarins = (STATE.mandarins || 0) + 100;
-                saveState(true);
-                setTimeout(() => {
-                    showToast("Бонус за вход по приглашению друга: +100 🍊!", "🎁");
-                }, 700);
-            }
-        }
-
-        function processDetectedReferrals(inviteePlayers) {
-            if (!Array.isArray(inviteePlayers)) return;
-            if (!Array.isArray(STATE.creditedReferralIds)) STATE.creditedReferralIds = [];
-
-            let newlyCredited = 0;
-            let lastFriendName = "";
-
-            inviteePlayers.forEach((friend) => {
-                if (!friend || !friend.id) return;
-                if (!STATE.creditedReferralIds.includes(friend.id)) {
-                    STATE.creditedReferralIds.push(friend.id);
-                    newlyCredited += 1;
-                    lastFriendName = friend.name || "Боец";
-                }
-            });
-
-            const totalFriends = Math.max(STATE.invitedFriends || 0, STATE.creditedReferralIds.length);
-            const countChanged = totalFriends !== STATE.invitedFriends;
-            STATE.invitedFriends = totalFriends;
-
-            if (newlyCredited > 0) {
-                addMandarins(newlyCredited * 150, true);
-            }
-
-            let unlockedSkinMsg = "";
-            if (STATE.invitedFriends >= 3 && !STATE.unlockedSkins.includes("carpet")) {
-                STATE.unlockedSkins.push("carpet");
-                unlockedSkinMsg = "🧶 Открыт скин «Советский ковёр и оливье»!";
-            }
-            if (STATE.invitedFriends >= 5 && !STATE.unlockedSkins.includes("deadline")) {
-                STATE.unlockedSkins.push("deadline");
-                unlockedSkinMsg = "🔥 Открыт скин «Горящий дедлайн»!";
-            }
-
-            if (newlyCredited > 0 || countChanged) {
-                saveState(true);
-                renderTuning();
-                if (unlockedSkinMsg) {
-                    showToast(unlockedSkinMsg, "🎉");
-                } else if (newlyCredited === 1) {
-                    showToast(`Друг ${lastFriendName} в строю! +150 🍊`, "🤝");
-                } else if (newlyCredited > 1) {
-                    showToast(`Новых друзей: ${newlyCredited}! +${newlyCredited * 150} 🍊`, "🤝");
-                }
-            }
-        }
-
-        function getRankByCoins(coins) {
-            let cur = RANKS[0];
-            for (let i = 0; i < RANKS.length; i++) {
-                if (coins >= RANKS[i].min) cur = RANKS[i];
-                else break;
-            }
-            return cur;
-        }
-
-        function getMergedLeaderboard() {
-            const myId = getSafePlayerId();
-            const map = new Map();
-
-            if (Array.isArray(onlineBoardEntries)) {
-                onlineBoardEntries.forEach((p) => {
-                    if (p && p.id && p.id !== myId) {
-                        map.set(p.id, {
-                            id: p.id,
-                            name: String(p.name || "Боец").slice(0, 26),
-                            coins: Math.max(0, Number(p.coins) || 0),
-                            tag: p.tag || getRankByCoins(Number(p.coins) || 0).name,
-                            isMe: false
-                        });
-                    }
-                });
-            }
-
-            map.set(myId, {
-                id: myId,
-                name: `${STATE.userName} (Вы)`,
-                coins: Math.max(0, Number(STATE.mandarins) || 0),
-                tag: getCurrentRank().name,
-                isMe: true
-            });
-
-            return Array.from(map.values()).sort((a, b) => b.coins - a.coins);
-        }
-
-        function updateLeaderboardStrip() {
-            const list = getMergedLeaderboard();
-            const myIdx = list.findIndex((x) => x.isMe);
-            const place = myIdx >= 0 ? myIdx + 1 : 1;
-            STATE.lastKnownPlace = place;
-
-            const headerPlace = document.getElementById("headerRankPlace");
-            const stripEl = document.getElementById("leaderboardStripText");
-            if (headerPlace) headerPlace.textContent = `#${place}`;
-
-            if (stripEl) {
-                if (myIdx > 0) {
-                    const above = list[myIdx - 1];
-                    const diff = Math.max(1, above.coins - (STATE.mandarins || 0) + 1);
-                    stripEl.textContent = `🏆 Место в топе: #${place} из ${list.length} • До #${place - 1} осталось ${formatNumber(diff)} 🍊`;
-                } else if (list.length === 1) {
-                    stripEl.textContent = `👑 Ты пока первый в базе! Позови коллег в рейтинг`;
-                } else {
-                    stripEl.textContent = `👑 Ты лидируешь в топе (#1 из ${list.length} игроков)!`;
-                }
-            }
-        }
-
-        async function syncLeaderboardScore(forceRender = false) {
-            try {
-                const myId = getSafePlayerId();
-                const payload = {
-                    id: myId,
-                    name: String(STATE.userName || "Боец").slice(0, 26),
-                    coins: Math.max(0, Number(STATE.mandarins) || 0),
-                    tag: getCurrentRank().name,
-                    invitedBy: STATE.invitedBy || "",
-                    updatedAt: Date.now()
-                };
-
-                // Записываем только свою карточку игрока по уникальному ID (без перезаписи чужих)
-                await fetch(`${FIREBASE_DB_URL}/players/${encodeURIComponent(myId)}.json`, {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
-                });
-
-                // Загружаем актуальный список всех реальных участников из Firebase
-                const resp = await fetch(`${FIREBASE_DB_URL}/players.json`, {
-                    method: "GET",
-                    cache: "no-store"
-                });
-
-                if (resp.ok) {
-                    const data = await resp.json();
-                    if (data && typeof data === "object") {
-                        const allPlayers = Object.values(data).filter((item) => item && item.id);
-                        onlineBoardEntries = allPlayers
-                            .slice()
-                            .sort((a, b) => (Number(b.coins) || 0) - (Number(a.coins) || 0))
-                            .slice(0, 100);
-
-                        const myInvitees = allPlayers.filter((p) => p.id !== myId && p.invitedBy === myId);
-                        processDetectedReferrals(myInvitees);
-                    } else {
-                        onlineBoardEntries = [payload];
-                    }
-                    isBoardOnline = true;
-                }
-            } catch (e) {
-                isBoardOnline = false;
-            }
-
-            updateLeaderboardStrip();
-            if (forceRender) renderLeaderboardModal();
-        }
-
-        function scheduleLeaderboardSync() {
-            if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
-            syncDebounceTimer = setTimeout(() => {
-                syncLeaderboardScore(false);
-            }, 2500);
-        }
-
-        function renderLeaderboardModal() {
-            const list = getMergedLeaderboard();
-            const myIdx = list.findIndex((x) => x.isMe);
-            const myPlace = myIdx >= 0 ? myIdx + 1 : 1;
-
-            const modeBadge = document.getElementById("leaderboardModeBadge");
-            const subtitle = document.getElementById("leaderboardSubtitle");
-            const podium = document.getElementById("leaderboardPodium");
-            const container = document.getElementById("leaderboardListContainer");
-
-            if (modeBadge) {
-                if (isBoardOnline) {
-                    modeBadge.className = "text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold";
-                    modeBadge.textContent = `🟢 Firebase • ${list.length}`;
-                } else {
-                    modeBadge.className = "text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-extrabold";
-                    modeBadge.textContent = `📡 Офлайн • ${list.length}`;
-                }
-            }
-
-            if (subtitle) {
-                subtitle.textContent = `Твоя позиция: #${myPlace} из ${list.length} реальных игроков`;
-            }
-
-            if (podium) {
-                const slots = [
-                    { item: list[1], medal: "🥈", hClass: "pt-3" },
-                    { item: list[0], medal: "🥇", hClass: "pt-1 border-amber-400/50 bg-amber-400/10" },
-                    { item: list[2], medal: "🥉", hClass: "pt-4" }
-                ];
-                podium.innerHTML = slots.map(({ item, medal, hClass }) => {
-                    if (!item) {
-                        return `
-                            <div class="rounded-2xl border border-dashed border-white/15 bg-slate-950/50 p-2 text-center flex flex-col items-center justify-center ${hClass} opacity-65">
-                                <div class="text-lg leading-none">${medal}</div>
-                                <div class="text-[10px] font-bold text-slate-400 mt-2">Место свободно</div>
-                                <div class="text-[9px] text-slate-500 mt-0.5">Зови коллег!</div>
-                            </div>
-                        `;
-                    }
-                    const rk = getRankByCoins(item.coins);
-                    return `
-                        <div class="rounded-2xl border border-white/10 bg-slate-950/75 p-2 text-center flex flex-col items-center justify-between ${hClass}">
-                            <div class="text-lg leading-none">${medal}</div>
-                            <div class="my-1">${renderPogonSVG(rk, 44, 20)}</div>
-                            <div class="text-[11px] font-extrabold text-white truncate w-full">${item.name}</div>
-                            <div class="mono-digits text-[10px] font-bold text-amber-300 mt-0.5">${formatNumber(item.coins)} 🍊</div>
+                let btnHtml = "";
+                if (isDone) {
+                    btnHtml = `
+                        <span class="px-2.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-extrabold shrink-0">
+                            Получено ✓
+                        </span>
+                    `;
+                } else if (isPending) {
+                    btnHtml = `
+                        <div class="flex flex-col gap-1 shrink-0">
+                            <button onclick="claimStaffTask('${task.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-[11px] font-black shadow-md transition active:scale-95">
+                                Забрать +${task.rewardBoxes} 📦
+                            </button>
+                            <button onclick="startStaffTask('${task.id}')" class="text-[10px] text-sky-300 hover:text-white font-bold underline">
+                                Открыть снова
+                            </button>
                         </div>
                     `;
-                }).join("");
-            }
+                } else {
+                    btnHtml = `
+                        <button onclick="startStaffTask('${task.id}')" class="px-3 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-[11px] font-extrabold shadow-md shadow-purple-500/25 transition active:scale-95 shrink-0">
+                            ${task.actionLabel}
+                        </button>
+                    `;
+                }
 
-            if (container) {
-                container.innerHTML = list.map((item, index) => {
-                    const rk = getRankByCoins(item.coins);
-                    return `
-                        <div class="p-2.5 rounded-2xl border ${item.isMe ? "bg-sky-500/20 border-sky-400/55" : "bg-slate-950/65 border-white/10"} flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="mono-digits text-xs font-black ${index < 3 ? "text-amber-300" : "text-slate-400"} w-6 text-center shrink-0">
-                                    #${index + 1}
-                                </span>
-                                <div class="shrink-0">${renderPogonSVG(rk, 42, 19)}</div>
-                                <div class="min-w-0">
-                                    <div class="text-xs font-extrabold ${item.isMe ? "text-sky-200" : "text-white"} truncate">
-                                        ${item.name}
-                                    </div>
-                                    <div class="text-[10px] text-slate-400 truncate">${item.tag}</div>
+                return `
+                    <div class="p-3 rounded-2xl border ${isDone ? "bg-emerald-950/30 border-emerald-400/30 opacity-80" : "bg-slate-950/75 border-white/10"} flex items-center justify-between gap-2.5">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-purple-500/20 border border-purple-400/35 flex items-center justify-center text-lg shrink-0 mt-0.5">
+                                ${task.emoji}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-white leading-snug">
+                                    ${task.title}
+                                </div>
+                                <div class="text-[10px] text-slate-300 leading-snug mt-0.5">
+                                    ${task.desc}
+                                </div>
+                                <div class="inline-block mt-1 text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                                    Награда: +${task.rewardBoxes} 📦
                                 </div>
                             </div>
-                            <div class="mono-digits text-xs font-extrabold text-amber-300 shrink-0">
-                                ${formatNumber(item.coins)} 🍊
-                            </div>
                         </div>
-                    `;
-                }).join("");
-            }
-        }
-
-        function openLeaderboardModal() {
-            renderLeaderboardModal();
-            openModal("leaderboardModal");
-            syncLeaderboardScore(true);
-        }
-
-        function shareLeaderboardChallenge() {
-            const rank = getCurrentRank();
-            const text = `🏆 Я уже на #${STATE.lastKnownPlace || 1} месте в ДНГ Таймере 2027 (${rank.name} — ${formatNumber(STATE.mandarins)} 🍊)! Попробуй обогнать меня до боя курантов:`;
-            const url = getReferralUrl();
-            if (tg && typeof tg.openTelegramLink === "function") {
-                tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
-            } else {
-                copyTextFallback(`${text} ${url}`);
-                showToast("Вызов скопирован в буфер!", "⚔️");
-            }
+                        ${btnHtml}
+                    </div>
+                `;
+            }).join("");
         }
 
         // =====================================================================
-        // ТАЙМЕР И РЕЖИМЫ ОТСЧЁТА (КЛАССИКА / СМЕНЫ / ОЛИВЬЕ)
+        // РЕФЕРАЛЬНАЯ СИСТЕМА
         // =====================================================================
-        function setTimerMode(mode) {
-            STATE.timerMode = mode;
-            [0, 1, 2].forEach((idx) => {
-                const btn = document.getElementById(`modeBtn${idx}`);
-                if (!btn) return;
-                if (idx === mode) {
-                    btn.className = "py-2 px-2 rounded-xl text-xs font-extrabold transition bg-sky-500 text-slate-950 shadow-md";
-                } else {
-                    btn.className = "py-2 px-2 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white";
-                }
-            });
+        const FIREBASE_DB_URL = "https://dng2027-default-rtdb.firebaseio.com";
+        let cachedLeaderboard = [];
+        let leaderboardSyncTimer = null;
 
-            const hint = document.getElementById("olivieMathHint");
-            if (hint) {
-                if (mode === 2) hint.classList.remove("hidden");
-                else hint.classList.add("hidden");
-            }
-
-            triggerHaptic("light");
-            saveState();
-            updateTimer();
-        }
-
-        function updateTimer() {
-            const now = new Date();
-            const diffMs = Math.max(0, CONFIG.TARGET_DATE.getTime() - now.getTime());
-
-            const totalSeconds = Math.floor(diffMs / 1000);
-            const totalMinutes = Math.floor(totalSeconds / 60);
-            const totalHours = Math.floor(totalMinutes / 60);
-            const days = Math.floor(totalHours / 24);
-            const hours = totalHours % 24;
-            const minutes = totalMinutes % 60;
-            const seconds = totalSeconds % 60;
-
-            const v1 = document.getElementById("val1");
-            const v2 = document.getElementById("val2");
-            const v3 = document.getElementById("val3");
-            const v4 = document.getElementById("val4");
-            const l1 = document.getElementById("lbl1");
-            const l2 = document.getElementById("lbl2");
-            const l3 = document.getElementById("lbl3");
-            const l4 = document.getElementById("lbl4");
-            const sub = document.getElementById("timerSubCaption");
-
-            if (STATE.timerMode === 0) {
-                if (v1) v1.textContent = String(days).padStart(2, "0");
-                if (v2) v2.textContent = String(hours).padStart(2, "0");
-                if (v3) v3.textContent = String(minutes).padStart(2, "0");
-                if (v4) v4.textContent = String(seconds).padStart(2, "0");
-                if (l1) l1.textContent = "Дней";
-                if (l2) l2.textContent = "Часов";
-                if (l3) l3.textContent = "Минут";
-                if (l4) l4.textContent = "Секунд";
-                if (sub) sub.textContent = "До боя курантов и официального режима «давайте после праздников»";
-            } else if (STATE.timerMode === 1) {
-                const workShifts = Math.max(0, Math.ceil(days * (5 / 7)));
-                const workHours = workShifts * 8;
-                const coffees = Math.max(1, workShifts * 3);
-                const meetings = Math.max(1, workShifts * 2);
-                if (v1) v1.textContent = String(workShifts);
-                if (v2) v2.textContent = String(workHours);
-                if (v3) v3.textContent = String(coffees);
-                if (v4) v4.textContent = String(meetings);
-                if (l1) l1.textContent = "Смен";
-                if (l2) l2.textContent = "Раб. часов";
-                if (l3) l3.textContent = "Кофе ☕";
-                if (l4) l4.textContent = "Созвонов";
-                if (sub) sub.textContent = `Осталось пережить ${workShifts} смен (${workHours} рабочих часов) и ~${coffees} кружек кофе`;
-            } else {
-                const olivieBowls = Math.max(1, Math.ceil(totalHours / 48));
-                const mandarinsNeeded = Math.max(6, days * 6);
-                const ironyViews = Math.max(1, Math.floor(totalHours / 3));
-                if (v1) v1.textContent = String(olivieBowls);
-                if (v2) v2.textContent = String(mandarinsNeeded);
-                if (v3) v3.textContent = String(totalHours);
-                if (v4) v4.textContent = String(ironyViews);
-                if (l1) l1.textContent = "Тазов 🥗";
-                if (l2) l2.textContent = "Мандар. 🍊";
-                if (l3) l3.textContent = "Часов";
-                if (l4) l4.textContent = "Ироний 📺";
-                if (sub) sub.textContent = `Запас до НГ: ${olivieBowls} таз. оливье и ${mandarinsNeeded} мандаринов`;
-            }
-
-            // Прогресс выживания в 2026 году
-            const totalYearMs = CONFIG.TARGET_DATE.getTime() - CONFIG.YEAR_START.getTime();
-            const passedMs = Math.min(totalYearMs, Math.max(0, now.getTime() - CONFIG.YEAR_START.getTime()));
-            const pct = (passedMs / totalYearMs) * 100;
-            const leftPct = Math.max(0, 100 - pct);
-
-            const pctEl = document.getElementById("yearProgressPercent");
-            const barEl = document.getElementById("yearProgressBar");
-            const capEl = document.getElementById("yearProgressCaption");
-
-            if (pctEl) pctEl.textContent = `${pct.toFixed(1)}%`;
-            if (barEl) barEl.style.width = `${pct.toFixed(2)}%`;
-            if (capEl) {
-                capEl.innerHTML = `2026 год пройден на <span class="text-white font-bold">${pct.toFixed(1)}%</span> — до свободы осталось <span class="text-amber-300 font-bold">${leftPct.toFixed(1)}%</span>`;
-            }
-        }
-
-        // =====================================================================
-        // АПТЕЧКА ВЫЖИВШЕГО (АДВЕНТ 1–31 ДЕКАБРЯ + ОФФЕРЫ ПАМПАДУ)
-        // =====================================================================
-        function openExternalUrl(url) {
-            if (!url || url === "#") return;
-            try {
-                if (tg && typeof tg.openLink === "function") {
-                    tg.openLink(url);
-                    return;
-                }
-            } catch (e) {}
-            window.open(url, "_blank", "noopener");
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function copyTextFallback(text) {
@@ -2379,312 +2201,63 @@
                 const ta = document.createElement("textarea");
                 ta.value = text;
                 ta.style.position = "fixed";
-                ta.style.left = "-9999px";
+                ta.style.opacity = "0";
                 document.body.appendChild(ta);
+                ta.focus();
                 ta.select();
                 document.execCommand("copy");
                 document.body.removeChild(ta);
             } catch (e) {}
         }
 
-        function copyOfferPromo(code) {
-            copyTextFallback(code);
-            triggerHaptic("success");
-            showToast(`Промокод «${code}» скопирован!`, "📋");
-        }
-
-        function openOfferUrl(url, promo) {
-            if (promo) copyTextFallback(promo);
-            triggerHaptic("light");
-            openExternalUrl(url);
-        }
-
-        function renderAdventGrid() {
-            const grid = document.getElementById("adventGrid");
-            const badge = document.getElementById("adventTodayBadge");
-            const today = CONFIG.DEFAULT_DEC_DAY;
-            if (badge) badge.textContent = `${today} дек.`;
-            if (!grid) return;
-
-            grid.innerHTML = CONFIG.ADVENT_ITEMS.map((item) => {
-                const isOpened = STATE.unlockedAdventDays.includes(item.day);
-                const isAvailable = item.day <= today || isOpened;
-                const isToday = item.day === today;
-
-                let cellClass = "bg-slate-950/75 border-white/10 text-slate-400";
-                let icon = "🔒";
-                if (isOpened) {
-                    cellClass = "bg-emerald-500/20 border-emerald-400/45 text-emerald-200";
-                    icon = "✅";
-                } else if (isToday) {
-                    cellClass = "bg-amber-400/25 border-amber-400 text-amber-200 shadow-md shadow-amber-500/20";
-                    icon = "🎁";
-                } else if (isAvailable) {
-                    cellClass = "bg-sky-500/20 border-sky-400/40 text-sky-200";
-                    icon = "✨";
+        function openExternalUrl(url) {
+            if (!url) return;
+            try {
+                if (tg && typeof tg.openLink === "function" && !url.startsWith("https://t.me/")) {
+                    tg.openLink(url);
+                    return;
                 }
-
-                return `
-                    <button onclick="openAdventDay(${item.day})" class="py-2.5 px-1 rounded-2xl border ${cellClass} flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
-                        <span class="mono-digits text-xs font-black">${item.day}</span>
-                        <span class="text-xs leading-none">${icon}</span>
-                    </button>
-                `;
-            }).join("");
-        }
-
-        function openAdventDay(day) {
-            const item = CONFIG.ADVENT_ITEMS.find((x) => x.day === day);
-            if (!item) return;
-
-            STATE.activeAdventModalDay = day;
-            const today = CONFIG.DEFAULT_DEC_DAY;
-            const isAlreadyOpened = STATE.unlockedAdventDays.includes(day);
-            const canOpenNow = day <= today || isAlreadyOpened;
-
-            const dateBadge = document.getElementById("adventModalDateBadge");
-            const unlockedBox = document.getElementById("adventUnlockedContent");
-            const lockedBox = document.getElementById("adventLockedContent");
-
-            if (dateBadge) dateBadge.textContent = `${day} декабря 2026`;
-
-            if (canOpenNow) {
-                if (!isAlreadyOpened) {
-                    STATE.unlockedAdventDays.push(day);
-                    addMandarins(30, true);
-                    showToast(`Ячейка ${day} дек. открыта! +30 🍊`, "🎁");
-                    renderAdventGrid();
+                if (tg && typeof tg.openTelegramLink === "function" && url.startsWith("https://t.me/")) {
+                    tg.openTelegramLink(url);
+                    return;
                 }
-                if (unlockedBox) unlockedBox.classList.remove("hidden");
-                if (lockedBox) lockedBox.classList.add("hidden");
-
-                document.getElementById("adventModalTitle").textContent = item.title;
-                document.getElementById("adventModalPrediction").textContent = item.prediction;
-                document.getElementById("adventModalPartner").textContent = item.partner;
-                document.getElementById("adventModalBonusDesc").textContent = item.bonusDesc;
-                document.getElementById("adventModalPromo").textContent = item.promo;
-                const link = document.getElementById("adventModalPartnerLink");
-                if (link) link.href = item.url;
-            } else {
-                if (unlockedBox) unlockedBox.classList.add("hidden");
-                if (lockedBox) lockedBox.classList.remove("hidden");
-            }
-
-            openModal("adventModal");
-        }
-
-        function openPartnerFromAdvent(event) {
-            if (event) event.preventDefault();
-            const day = STATE.activeAdventModalDay;
-            const item = CONFIG.ADVENT_ITEMS.find((x) => x.day === day);
-            if (item) {
-                copyTextFallback(item.promo);
-                openExternalUrl(item.url);
-            }
+            } catch (e) {}
+            window.open(url, "_blank", "noopener");
         }
 
         function openChannelLink() {
             openExternalUrl(CONFIG.CHANNEL_URL);
         }
 
-        function unlockAdventDayDemo() {
-            const day = STATE.activeAdventModalDay;
-            if (!day) return;
-            if (!STATE.unlockedAdventDays.includes(day)) {
-                STATE.unlockedAdventDays.push(day);
-                addMandarins(30, true);
-                showToast(`Ячейка ${day} дек. открыта за подписку! +30 🍊`, "🎉");
-                renderAdventGrid();
-            }
-            openAdventDay(day);
-        }
-
-        function renderOffers() {
-            const container = document.getElementById("offersContainer");
-            if (!container) return;
-
-            container.innerHTML = CONFIG.OFFERS.map((offer) => `
-                <div class="glass-card p-3.5 space-y-2.5 border-amber-400/20">
-                    <div class="flex items-start justify-between gap-2">
-                        <h4 class="text-xs font-extrabold text-white leading-snug">${offer.title}</h4>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 font-extrabold shrink-0">
-                            ${offer.badge}
-                        </span>
-                    </div>
-                    <p class="text-[11px] text-slate-300 leading-relaxed">${offer.subtitle}</p>
-                    <div class="flex items-center gap-2 pt-0.5">
-                        <button onclick="copyOfferPromo('${offer.promoCode}')" class="py-2 px-2.5 rounded-xl bg-slate-950/80 border border-dashed border-amber-400/45 text-[11px] mono-digits font-extrabold text-amber-300 hover:bg-slate-900 transition active:scale-95">
-                            ${offer.promoCode} 📋
-                        </button>
-                        <button onclick="openOfferUrl('${offer.url}', '${offer.promoCode}')" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-extrabold transition active:scale-95">
-                            ${offer.buttonText}
-                        </button>
-                    </div>
-                </div>
-            `).join("");
-        }
-
-        // =====================================================================
-        // ВКЛАДКА «ТЮНИНГ» (ПЕРСОНАЖ, СКИНЫ, РЕФЕРАЛЫ)
-        // =====================================================================
-        function selectSkin(skinId) {
-            const skin = SKINS.find((s) => s.id === skinId);
-            if (!skin) return;
-
-            if (!STATE.unlockedSkins.includes(skin.id)) {
-                if (skin.source === "friends") {
-                    showToast(`Пригласи ${skin.reqFriends} друзей, чтобы открыть этот фон!`, "🤝");
-                } else if (skin.source === "rank20") {
-                    showToast("Дойди до 20-го ранга «Маршал Дембеля»!", "🎖");
-                } else {
-                    showToast("Этот фон выпадает из дембельских ящиков 📦!", "🔒");
+        function detectReferralStartParam() {
+            if (STATE.invitedBy) return;
+            let rawParam = "";
+            try {
+                if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+                    rawParam = String(tg.initDataUnsafe.start_param);
                 }
-                triggerHaptic("warning");
-                return;
+            } catch (e) {}
+
+            if (!rawParam) {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    rawParam = params.get("tgWebAppStartParam") || params.get("startapp") || "";
+                } catch (e) {}
             }
 
-            STATE.selectedSkin = skin.id;
-            applySkinTheme(skin.id);
-            triggerHaptic("success");
-            saveState();
-            renderTuning();
-            updateHomeCharacterPreview();
-            showToast(`Включён фон: ${skin.name}`, skin.emoji);
-        }
-
-        function renderTuning() {
-            // Кнопки пола М / Ж
-            const maleBtn = document.getElementById("genderBtnMale");
-            const femaleBtn = document.getElementById("genderBtnFemale");
-            if (maleBtn && femaleBtn) {
-                if (STATE.gender === "female") {
-                    femaleBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-pink-500 text-slate-950 transition";
-                    maleBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
-                } else {
-                    maleBtn.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-500 text-slate-950 transition";
-                    femaleBtn.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+            if (rawParam && rawParam.startsWith("ref_")) {
+                const inviterId = rawParam.slice(4).trim();
+                if (inviterId && inviterId !== STATE.refId) {
+                    STATE.invitedBy = inviterId;
+                    STATE.mandarins = (STATE.mandarins || 0) + 100;
+                    saveState(true);
+                    setTimeout(() => {
+                        showToast("Бонус по приглашению друга: +100 🍊!", "🤝");
+                    }, 900);
                 }
-            }
-
-            // Превью бойца на сцене
-            const stageDecor = document.getElementById("stageThemeDecor");
-            const preview = document.getElementById("tuningCharacterPreview");
-            const labels = document.getElementById("tuningEquippedLabels");
-            const bonusBadge = document.getElementById("tuningEquipBonusBadge");
-
-            if (stageDecor) stageDecor.innerHTML = getThemeDecorSVG(STATE.selectedSkin);
-            if (preview) preview.innerHTML = renderCharacterSVG(136, 152);
-
-            const eqList = [];
-            ["head", "rightHand", "leftHand", "eyes"].forEach((slot) => {
-                const eqId = STATE.charItems[slot];
-                if (eqId && eqId !== "normal") {
-                    const found = CHARACTER_ITEMS.find((i) => i.id === eqId);
-                    if (found) eqList.push(`${found.emoji} ${found.name}`);
-                }
-            });
-            if (labels) labels.textContent = eqList.length ? eqList.join(" • ") : "Стандартная экипировка";
-
-            const eqBonus = getEquipmentTapBonus();
-            if (bonusBadge) {
-                bonusBadge.textContent = `⚡ Бонус экипировки: +${eqBonus} 🍊 за тап`;
-            }
-
-            // Сетка 19 предметов персонажа (без обрезки текста)
-            const itemsBox = document.getElementById("charItemsContainer");
-            if (itemsBox) {
-                itemsBox.innerHTML = CHARACTER_ITEMS.map((item) => {
-                    const isUnlocked = STATE.unlockedCharItems.includes(item.id);
-                    const isEquipped = STATE.charItems[item.slot] === item.id;
-                    const rMeta = RARITY_META[item.rarity] || RARITY_META.basic;
-
-                    return `
-                        <button onclick="equipCharItem('${item.id}')" class="p-3 rounded-2xl border ${isEquipped ? "bg-amber-400/20 border-amber-400" : isUnlocked ? `bg-slate-950/75 ${rMeta.cardClass || "border-white/15"}` : "bg-slate-950/50 border-white/10 opacity-75"} text-left flex flex-col justify-between gap-1.5 transition active:scale-95">
-                            <div class="flex items-center justify-between gap-1 w-full">
-                                <span class="text-xl leading-none">${item.emoji}</span>
-                                <span class="text-[9px] px-1.5 py-0.5 rounded-md border ${rMeta.badgeClass} font-extrabold">
-                                    ${rMeta.label}
-                                </span>
-                            </div>
-                            <div>
-                                <div class="text-xs font-extrabold text-white leading-snug break-words">
-                                    ${item.name}
-                                </div>
-                                <div class="text-[10px] text-slate-300 leading-snug break-words mt-0.5">
-                                    ${item.desc}
-                                </div>
-                            </div>
-                            <div class="pt-1 border-t border-white/10 flex items-center justify-between w-full text-[10px] font-extrabold">
-                                <span class="${item.tapBonus > 0 ? "text-emerald-300" : "text-slate-400"}">
-                                    ${item.tapBonus > 0 ? `+${item.tapBonus} 🍊/тап` : "Базовый"}
-                                </span>
-                                <span class="${isEquipped ? "text-amber-300" : isUnlocked ? "text-sky-300" : "text-slate-400"}">
-                                    ${isEquipped ? "Надето ✓" : isUnlocked ? "Надеть" : "В ящике 📦"}
-                                </span>
-                            </div>
-                        </button>
-                    `;
-                }).join("");
-            }
-
-            // Счётчик друзей и список вступивших в отряд
-            const friendsEl = document.getElementById("invitedFriendsCount");
-            if (friendsEl) friendsEl.textContent = `${STATE.invitedFriends || 0} / 5`;
-
-            const friendsListEl = document.getElementById("invitedFriendsList");
-            if (friendsListEl) {
-                const myId = getSafePlayerId();
-                const invitedNames = onlineBoardEntries
-                    .filter((p) => p && p.id !== myId && p.invitedBy === myId)
-                    .map((p) => p.name);
-                if (invitedNames.length > 0) {
-                    friendsListEl.textContent = `✅ В твоём отряде: ${invitedNames.join(", ")}`;
-                    friendsListEl.classList.remove("hidden");
-                } else {
-                    friendsListEl.classList.add("hidden");
-                }
-            }
-
-            // Сетка 16 фонов профиля
-            const skinsBox = document.getElementById("skinsContainer");
-            if (skinsBox) {
-                skinsBox.innerHTML = SKINS.map((skin) => {
-                    const isUnlocked = STATE.unlockedSkins.includes(skin.id);
-                    const isSelected = STATE.selectedSkin === skin.id;
-                    const rMeta = RARITY_META[skin.rarity] || RARITY_META.basic;
-
-                    let lockNote = "Выпадает из ящика 📦";
-                    if (skin.source === "friends") lockNote = `За ${skin.reqFriends} друзей 🤝`;
-                    else if (skin.source === "rank20") lockNote = "За 20-й ранг Маршала 🎖";
-
-                    return `
-                        <button onclick="selectSkin('${skin.id}')" class="w-full p-3 rounded-2xl border ${isSelected ? "border-amber-400 bg-amber-400/15" : `border-white/15 bg-slate-950/75 ${rMeta.cardClass}`} flex items-center justify-between gap-3 text-left transition active:scale-[0.99]">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <div class="w-12 h-12 rounded-xl border border-white/20 flex items-center justify-center text-xl shrink-0 relative overflow-hidden" style="background: ${skin.bgGradient};">
-                                    <span>${skin.emoji}</span>
-                                </div>
-                                <div class="min-w-0">
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="text-xs font-extrabold text-white leading-snug">${skin.name}</span>
-                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md border ${rMeta.badgeClass} font-extrabold">
-                                            ${rMeta.label}
-                                        </span>
-                                    </div>
-                                    <p class="text-[11px] text-slate-300 leading-snug mt-0.5">${skin.desc}</p>
-                                </div>
-                            </div>
-                            <span class="text-[11px] font-extrabold shrink-0 ${isSelected ? "text-amber-300" : isUnlocked ? "text-sky-300" : "text-slate-400"}">
-                                ${isSelected ? "Активен ✓" : isUnlocked ? "Выбрать" : lockNote}
-                            </span>
-                        </button>
-                    `;
-                }).join("");
             }
         }
 
-        // =====================================================================
-        // РЕФЕРАЛЬНАЯ СИСТЕМА
-        // =====================================================================
         function getReferralUrl() {
             const refCode = STATE.refId ? `ref_${STATE.refId}` : "ref_dng2027";
             return `https://t.me/${CONFIG.BOT_USERNAME}/${CONFIG.APP_SHORT_NAME}?startapp=${refCode}`;
@@ -2732,27 +2305,580 @@
         }
 
         // =====================================================================
-        // ГЕНЕРАТОР PNG-КАРТОЧКИ ДЛЯ ЧАТОВ И СТОРИС
+        // ТАЙМЕР И РЕЖИМЫ ОТСЧЁТА (КЛАССИКА / СМЕНЫ / ОЛИВЬЕ)
         // =====================================================================
-        function drawRoundRect(ctx, x, y, w, h, r, fill, stroke, lw = 2) {
+        function setTimerMode(mode) {
+            STATE.timerMode = mode;
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`modeBtn${i}`);
+                if (!btn) continue;
+                if (i === mode) {
+                    btn.className = "py-2 px-2 rounded-xl text-xs font-extrabold transition bg-sky-500 text-slate-950 shadow-md";
+                } else {
+                    btn.className = "py-2 px-2 rounded-xl text-xs font-bold transition text-slate-300 hover:text-white";
+                }
+            }
+            const hint = document.getElementById("olivieMathHint");
+            if (hint) {
+                if (mode === 2) hint.classList.remove("hidden");
+                else hint.classList.add("hidden");
+            }
+            triggerHaptic("light");
+            saveState();
+            updateTimer();
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const diffMs = Math.max(0, CONFIG.TARGET_DATE.getTime() - now.getTime());
+
+            const totalSec = Math.floor(diffMs / 1000);
+            const totalMin = Math.floor(totalSec / 60);
+            const totalHours = Math.floor(totalMin / 60);
+            const days = Math.floor(totalHours / 24);
+            const hours = totalHours % 24;
+            const mins = totalMin % 60;
+            const secs = totalSec % 60;
+
+            const v1 = document.getElementById("val1");
+            const v2 = document.getElementById("val2");
+            const v3 = document.getElementById("val3");
+            const v4 = document.getElementById("val4");
+            const l1 = document.getElementById("lbl1");
+            const l2 = document.getElementById("lbl2");
+            const l3 = document.getElementById("lbl3");
+            const l4 = document.getElementById("lbl4");
+            const cap = document.getElementById("timerSubCaption");
+
+            if (STATE.timerMode === 0) {
+                if (v1) v1.textContent = String(days).padStart(2, "0");
+                if (v2) v2.textContent = String(hours).padStart(2, "0");
+                if (v3) v3.textContent = String(mins).padStart(2, "0");
+                if (v4) v4.textContent = String(secs).padStart(2, "0");
+                if (l1) l1.textContent = "Дней";
+                if (l2) l2.textContent = "Часов";
+                if (l3) l3.textContent = "Минут";
+                if (l4) l4.textContent = "Секунд";
+                if (cap) cap.textContent = "До боя курантов и официального режима «давайте после праздников»";
+            } else if (STATE.timerMode === 1) {
+                const shifts = Math.max(0, Math.ceil(days * (5 / 7)));
+                const workHours = shifts * 8;
+                const coffees = shifts * 3;
+                const calls = Math.max(0, Math.round(shifts * 2.4));
+                if (v1) v1.textContent = String(shifts);
+                if (v2) v2.textContent = String(workHours);
+                if (v3) v3.textContent = String(coffees);
+                if (v4) v4.textContent = String(calls);
+                if (l1) l1.textContent = "Смен 💼";
+                if (l2) l2.textContent = "Раб. часов";
+                if (l3) l3.textContent = "Кофе ☕";
+                if (l4) l4.textContent = "Созвонов";
+                if (cap) cap.textContent = `Осталось ~${shifts} рабочих смен (${workHours} ч.) — держим оборону до каникул!`;
+            } else {
+                const basins = Math.max(1, Math.ceil(totalHours / 48));
+                const mandarinsNeed = Math.max(6, days * 6);
+                const movies = Math.max(1, Math.floor(totalHours / 3));
+                const champagne = Math.max(1, Math.ceil(days / 10));
+                if (v1) v1.textContent = String(basins);
+                if (v2) v2.textContent = String(mandarinsNeed);
+                if (v3) v3.textContent = String(movies);
+                if (v4) v4.textContent = String(champagne);
+                if (l1) l1.textContent = "Тазов 🥗";
+                if (l2) l2.textContent = "Мандарин";
+                if (l3) l3.textContent = "Ироний 📺";
+                if (l4) l4.textContent = "Игристого";
+                if (cap) cap.textContent = "Стратегический расчёт праздничных припасов до 1 января";
+            }
+
+            // Шкала прогресса 2026 года
+            const yearSpan = CONFIG.TARGET_DATE.getTime() - CONFIG.YEAR_START.getTime();
+            const passed = Math.min(yearSpan, Math.max(0, now.getTime() - CONFIG.YEAR_START.getTime()));
+            const pct = (passed / yearSpan) * 100;
+            const leftPct = Math.max(0, 100 - pct);
+
+            const pctEl = document.getElementById("yearProgressPercent");
+            const barEl = document.getElementById("yearProgressBar");
+            const yearCap = document.getElementById("yearProgressCaption");
+
+            if (pctEl) pctEl.textContent = `${pct.toFixed(1)}%`;
+            if (barEl) barEl.style.width = `${pct.toFixed(2)}%`;
+            if (yearCap) {
+                yearCap.innerHTML = `2026 год пройден на <span class="text-white font-bold">${pct.toFixed(1)}%</span> — до свободы осталось <span class="text-amber-300 font-bold">${leftPct.toFixed(1)}%</span>`;
+            }
+        }
+
+        // =====================================================================
+        // АПТЕЧКА ВЫЖИВШЕГО (АДВЕНТ 1–31 ДЕКАБРЯ И ОФФЕРЫ)
+        // =====================================================================
+        function renderAdventGrid() {
+            const grid = document.getElementById("adventGrid");
+            const badge = document.getElementById("adventTodayBadge");
+            const today = CONFIG.DEFAULT_DEC_DAY;
+            if (badge) badge.textContent = `${today} дек.`;
+            if (!grid) return;
+
+            grid.innerHTML = CONFIG.ADVENT_ITEMS.map((item) => {
+                const isOpened = STATE.unlockedAdventDays.includes(item.day);
+                const isAvailable = item.day <= today;
+                const isToday = item.day === today;
+
+                let cls = "bg-slate-950/75 border-white/10 text-slate-400";
+                let icon = "🔒";
+                if (isOpened) {
+                    cls = "bg-emerald-500/20 border-emerald-400/45 text-emerald-200";
+                    icon = "✅";
+                } else if (isToday) {
+                    cls = "bg-amber-400/25 border-amber-400 text-amber-200 shadow-md shadow-amber-500/20";
+                    icon = "🎁";
+                } else if (isAvailable) {
+                    cls = "bg-sky-500/20 border-sky-400/40 text-sky-200";
+                    icon = "✨";
+                }
+
+                return `
+                    <button onclick="openAdventDay(${item.day})" class="p-2 rounded-2xl border ${cls} flex flex-col items-center justify-center gap-0.5 transition active:scale-95">
+                        <span class="mono-digits text-xs font-black">${item.day}</span>
+                        <span class="text-xs leading-none">${icon}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function openAdventDay(day) {
+            const item = CONFIG.ADVENT_ITEMS.find((a) => a.day === day);
+            if (!item) return;
+
+            STATE.activeAdventModalDay = day;
+            const dateBadge = document.getElementById("adventModalDateBadge");
+            const unlockedBox = document.getElementById("adventUnlockedContent");
+            const lockedBox = document.getElementById("adventLockedContent");
+
+            if (dateBadge) dateBadge.textContent = `${day} декабря 2026`;
+
+            const isAlreadyUnlocked = STATE.unlockedAdventDays.includes(day);
+            const isAvailableByDate = day <= CONFIG.DEFAULT_DEC_DAY;
+
+            if (isAlreadyUnlocked || isAvailableByDate) {
+                if (!isAlreadyUnlocked) {
+                    STATE.unlockedAdventDays.push(day);
+                    addMandarins(30, true);
+                    showToast(`Ячейка ${day} дек. открыта! +30 🍊`, "🧰");
+                    renderAdventGrid();
+                }
+
+                if (unlockedBox) unlockedBox.classList.remove("hidden");
+                if (lockedBox) lockedBox.classList.add("hidden");
+
+                const titleEl = document.getElementById("adventModalTitle");
+                const predEl = document.getElementById("adventModalPrediction");
+                const partEl = document.getElementById("adventModalPartner");
+                const descEl = document.getElementById("adventModalBonusDesc");
+                const promoEl = document.getElementById("adventModalPromo");
+                const linkEl = document.getElementById("adventModalPartnerLink");
+
+                if (titleEl) titleEl.textContent = item.title;
+                if (predEl) predEl.textContent = item.prediction;
+                if (partEl) partEl.textContent = item.partner;
+                if (descEl) descEl.textContent = item.bonusDesc;
+                if (promoEl) promoEl.textContent = item.promo;
+                if (linkEl) linkEl.href = item.url;
+            } else {
+                if (unlockedBox) unlockedBox.classList.add("hidden");
+                if (lockedBox) lockedBox.classList.remove("hidden");
+            }
+
+            openModal("adventModal");
+        }
+
+        function unlockAdventDayDemo() {
+            const day = STATE.activeAdventModalDay || 1;
+            if (!STATE.unlockedAdventDays.includes(day)) {
+                STATE.unlockedAdventDays.push(day);
+                addMandarins(30, true);
+                showToast(`Ячейка ${day} дек. разблокирована! +30 🍊`, "🎉");
+                renderAdventGrid();
+            }
+            openAdventDay(day);
+        }
+
+        function openPartnerFromAdvent(e) {
+            const item = CONFIG.ADVENT_ITEMS.find((a) => a.day === STATE.activeAdventModalDay);
+            if (item && item.url) {
+                e.preventDefault();
+                openExternalUrl(item.url);
+            }
+        }
+
+        function copyOfferPromo(code) {
+            copyTextFallback(code);
+            triggerHaptic("success");
+            showToast(`Промокод ${code} скопирован!`, "📋");
+        }
+
+        function renderOffers() {
+            const container = document.getElementById("offersContainer");
+            if (!container) return;
+
+            container.innerHTML = CONFIG.OFFERS.map((offer) => `
+                <div class="glass-card p-3.5 space-y-2.5 border-amber-400/25">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="text-xs font-extrabold text-white leading-snug">${offer.title}</div>
+                        <span class="px-2 py-0.5 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[10px] font-extrabold shrink-0">
+                            ${offer.badge}
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-snug">${offer.subtitle}</p>
+                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                        <button onclick="copyOfferPromo('${offer.promoCode}')" class="px-2.5 py-1.5 rounded-xl bg-slate-950/80 border border-dashed border-amber-400/45 text-[11px] font-extrabold text-amber-300">
+                            Код: ${offer.promoCode} 📋
+                        </button>
+                        <button onclick="openExternalUrl('${offer.url}')" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition active:scale-95">
+                            ${offer.buttonText}
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // =====================================================================
+        // ТЮНИНГ БОЙЦА И ВЫБОР ФОНОВ ПРОФИЛЯ
+        // =====================================================================
+        function selectSkin(skinId) {
+            const skin = SKINS.find((s) => s.id === skinId);
+            if (!skin) return;
+
+            if (!STATE.unlockedSkins.includes(skin.id)) {
+                if (skin.source === "friends") {
+                    showToast(`Пригласи ${skin.reqFriends} друзей, чтобы открыть этот фон!`, "🔒");
+                } else if (skin.source === "rank20") {
+                    showToast("Откроется на 20-м ранге «Маршал Дембеля 2027»!", "👑");
+                } else {
+                    showToast("Этот фон выпадает из дембельских ящиков 📦!", "📦");
+                }
+                triggerHaptic("warning");
+                return;
+            }
+
+            STATE.selectedSkin = skin.id;
+            applySkinTheme(skin.id);
+            updateHomeCharacterPreview();
+            renderTuning();
+            saveState();
+            triggerHaptic("success");
+            showToast(`Установлен фон: ${skin.name}`, skin.emoji);
+        }
+
+        function renderTuning() {
+            const btnM = document.getElementById("genderBtnMale");
+            const btnF = document.getElementById("genderBtnFemale");
+            if (btnM && btnF) {
+                if (STATE.gender === "female") {
+                    btnF.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-pink-500 text-slate-950 transition";
+                    btnM.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+                } else {
+                    btnM.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-sky-500 text-slate-950 transition";
+                    btnF.className = "px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition";
+                }
+            }
+
+            const stageDecor = document.getElementById("stageThemeDecor");
+            const stageChar = document.getElementById("tuningCharacterPreview");
+            const eqLabels = document.getElementById("tuningEquippedLabels");
+            const eqBonus = document.getElementById("tuningEquipBonusBadge");
+
+            if (stageDecor) stageDecor.innerHTML = getThemeDecorSVG(STATE.selectedSkin);
+            if (stageChar) stageChar.innerHTML = renderCharacterSVG(136, 152);
+
+            const equippedNames = [];
+            ["head", "rightHand", "leftHand", "eyes"].forEach((slot) => {
+                const id = STATE.charItems?.[slot];
+                if (id && id !== "normal") {
+                    const found = CHARACTER_ITEMS.find((i) => i.id === id);
+                    if (found) equippedNames.push(`${found.emoji} ${found.name}`);
+                }
+            });
+            if (eqLabels) eqLabels.textContent = equippedNames.length ? equippedNames.join(" • ") : "Базовый офисный боец";
+            if (eqBonus) eqBonus.textContent = `⚡ Бонус экипировки: +${getEquipmentTapBonus()} 🍊 за тап`;
+
+            // Сетка предметов бойца
+            const gearBox = document.getElementById("charItemsContainer");
+            if (gearBox) {
+                gearBox.innerHTML = CHARACTER_ITEMS.map((item) => {
+                    const isUnlocked = STATE.unlockedCharItems.includes(item.id);
+                    const isEquipped = STATE.charItems?.[item.slot] === item.id;
+                    const rMeta = RARITY_META[item.rarity] || RARITY_META.basic;
+
+                    return `
+                        <button onclick="equipCharItem('${item.id}')" class="p-2.5 rounded-2xl border text-left transition active:scale-95 ${isEquipped ? "bg-amber-400/20 border-amber-400" : isUnlocked ? `bg-slate-950/75 ${rMeta.cardClass}` : "bg-slate-950/45 border-white/10 opacity-65"}">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-lg">${item.emoji}</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded-md border font-extrabold ${rMeta.badgeClass}">
+                                    ${isEquipped ? "Надето ✓" : isUnlocked ? rMeta.label : "📦 Ящик"}
+                                </span>
+                            </div>
+                            <div class="text-[11px] font-extrabold text-white mt-1 leading-snug">${item.name}</div>
+                            <div class="text-[10px] text-slate-400 leading-snug mt-0.5">${item.desc}</div>
+                            ${item.tapBonus > 0 ? `<div class="text-[10px] font-extrabold text-emerald-300 mt-1">+${item.tapBonus} 🍊 за тап</div>` : ""}
+                        </button>
+                    `;
+                }).join("");
+            }
+
+            // Счётчик друзей
+            const fCount = document.getElementById("invitedFriendsCount");
+            if (fCount) fCount.textContent = `${STATE.invitedFriends || 0} / 5`;
+
+            // Боевые задания
+            renderTasks();
+
+            // Список фонов профиля
+            const skinsBox = document.getElementById("skinsContainer");
+            if (skinsBox) {
+                skinsBox.innerHTML = SKINS.map((skin) => {
+                    const isUnlocked = STATE.unlockedSkins.includes(skin.id);
+                    const isSelected = STATE.selectedSkin === skin.id;
+                    const rMeta = RARITY_META[skin.rarity] || RARITY_META.basic;
+
+                    let statusText = "Доступно";
+                    if (isSelected) statusText = "Активен ✓";
+                    else if (!isUnlocked) {
+                        if (skin.source === "friends") statusText = `🔒 ${skin.reqFriends} друзей`;
+                        else if (skin.source === "rank20") statusText = "🔒 20-й ранг";
+                        else statusText = "🔒 В ящике 📦";
+                    }
+
+                    return `
+                        <button onclick="selectSkin('${skin.id}')" class="w-full p-3 rounded-2xl border text-left transition active:scale-[0.99] flex items-center justify-between gap-3 ${isSelected ? "bg-sky-500/20 border-sky-400" : isUnlocked ? `bg-slate-950/75 ${rMeta.cardClass}` : "bg-slate-950/45 border-white/10 opacity-70"}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-11 h-11 rounded-xl border border-white/15 flex items-center justify-center text-xl shrink-0" style="background: ${skin.bgGradient};">
+                                    ${skin.emoji}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="text-xs font-extrabold text-white">${skin.name}</span>
+                                        <span class="text-[9px] px-1.5 py-0.5 rounded-md border font-extrabold ${rMeta.badgeClass}">${rMeta.label}</span>
+                                    </div>
+                                    <div class="text-[10px] text-slate-300 mt-0.5 leading-snug">${skin.desc}</div>
+                                </div>
+                            </div>
+                            <span class="text-[11px] font-extrabold ${isSelected ? "text-sky-300" : isUnlocked ? "text-emerald-300" : "text-slate-400"} shrink-0">
+                                ${statusText}
+                            </span>
+                        </button>
+                    `;
+                }).join("");
+            }
+        }
+
+        // =====================================================================
+        // ОНЛАЙН ТАБЛИЦА ЛИДЕРОВ И РЕФЕРАЛЫ ЧЕРЕЗ FIREBASE
+        // =====================================================================
+        function updateLeaderboardStrip() {
+            const place = STATE.lastKnownPlace || 1;
+            const total = Math.max(1, cachedLeaderboard.length || 1);
+            const hPlace = document.getElementById("headerRankPlace");
+            const strip = document.getElementById("leaderboardStripText");
+
+            if (hPlace) hPlace.textContent = `#${place}`;
+            if (strip) {
+                strip.textContent = `🏆 Место в общем топе: #${place} из ${total} • ${formatNumber(STATE.mandarins)} 🍊`;
+            }
+        }
+
+        function scheduleLeaderboardSync() {
+            if (leaderboardSyncTimer) clearTimeout(leaderboardSyncTimer);
+            leaderboardSyncTimer = setTimeout(() => {
+                syncLeaderboardScore(false);
+            }, 3500);
+        }
+
+        async function syncLeaderboardScore(openAfter = false) {
+            const rank = getCurrentRank();
+            const safeId = String(STATE.refId || "guest").replace(/[^a-zA-Z0-9_-]/g, "_");
+            const myRecord = {
+                id: safeId,
+                name: String(STATE.userName || "Боец").slice(0, 36),
+                coins: Math.floor(STATE.mandarins || 0),
+                rankName: rank.name,
+                rankId: rank.id,
+                invitedBy: STATE.invitedBy || "",
+                updatedAt: Date.now()
+            };
+
+            try {
+                await fetch(`${FIREBASE_DB_URL}/players/${encodeURIComponent(safeId)}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(myRecord)
+                });
+
+                const res = await fetch(`${FIREBASE_DB_URL}/players.json`);
+                const data = await res.json();
+                const list = [];
+
+                if (data && typeof data === "object") {
+                    Object.keys(data).forEach((key) => {
+                        const p = data[key];
+                        if (p && typeof p === "object" && typeof p.coins === "number") {
+                            list.push({
+                                id: p.id || key,
+                                name: p.name || "Боец",
+                                coins: p.coins || 0,
+                                rankName: p.rankName || "Рядовой горящих дедлайнов",
+                                rankId: p.rankId || 1,
+                                invitedBy: p.invitedBy || ""
+                            });
+                        }
+                    });
+                }
+
+                // Проверяем новых рефералов, указавших наш refId
+                const myRefId = String(STATE.refId || "");
+                if (myRefId) {
+                    const myRefs = list.filter((p) => p.invitedBy === myRefId && p.id !== safeId);
+                    let newFriendsGained = 0;
+                    myRefs.forEach((friend) => {
+                        if (!STATE.creditedReferralIds.includes(friend.id)) {
+                            STATE.creditedReferralIds.push(friend.id);
+                            newFriendsGained += 1;
+                        }
+                    });
+
+                    if (newFriendsGained > 0) {
+                        for (let i = 0; i < newFriendsGained; i++) {
+                            registerNewFriend();
+                        }
+                    }
+
+                    const fListEl = document.getElementById("invitedFriendsList");
+                    if (fListEl && myRefs.length > 0) {
+                        fListEl.classList.remove("hidden");
+                        fListEl.textContent = `✅ В строю по твоей ссылке (${myRefs.length}): ${myRefs.map((r) => r.name).join(", ")}`;
+                    }
+                }
+
+                list.sort((a, b) => b.coins - a.coins);
+                cachedLeaderboard = list;
+
+                const myIdx = list.findIndex((p) => p.id === safeId);
+                STATE.lastKnownPlace = myIdx >= 0 ? myIdx + 1 : 1;
+                updateLeaderboardStrip();
+
+                if (openAfter) {
+                    renderLeaderboardModal(true);
+                }
+            } catch (e) {
+                if (!cachedLeaderboard.length) {
+                    cachedLeaderboard = [myRecord];
+                }
+                if (openAfter) {
+                    renderLeaderboardModal(false);
+                }
+            }
+        }
+
+        function renderLeaderboardModal(isOnline = true) {
+            const badge = document.getElementById("leaderboardModeBadge");
+            const sub = document.getElementById("leaderboardSubtitle");
+            const podium = document.getElementById("leaderboardPodium");
+            const listEl = document.getElementById("leaderboardListContainer");
+
+            if (badge) {
+                badge.textContent = isOnline ? "🟢 Firebase" : "🟡 Офлайн";
+            }
+            if (sub) {
+                sub.textContent = `Участников в гонке: ${cachedLeaderboard.length} • Твоё место: #${STATE.lastKnownPlace || 1}`;
+            }
+
+            const top3 = [cachedLeaderboard[1] || null, cachedLeaderboard[0] || null, cachedLeaderboard[2] || null];
+            const medals = ["🥈 2", "🥇 1", "🥉 3"];
+            const heights = ["pt-3", "pt-0", "pt-4"];
+
+            if (podium) {
+                podium.innerHTML = top3.map((p, idx) => {
+                    if (!p) {
+                        return `
+                            <div class="${heights[idx]}">
+                                <div class="p-2 rounded-2xl bg-slate-950/50 border border-white/10 text-center opacity-50">
+                                    <div class="text-xs font-extrabold text-slate-400">${medals[idx]}</div>
+                                    <div class="text-[10px] text-slate-500 mt-1">Свободно</div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    return `
+                        <div class="${heights[idx]}">
+                            <div class="p-2 rounded-2xl ${idx === 1 ? "bg-amber-400/20 border-amber-400/55" : "bg-slate-950/75 border-white/15"} border text-center">
+                                <div class="text-xs font-black text-amber-300">${medals[idx]}</div>
+                                <div class="text-[11px] font-extrabold text-white truncate mt-0.5">${escapeHtml(p.name)}</div>
+                                <div class="mono-digits text-[10px] font-bold text-amber-200 mt-0.5">${formatNumber(p.coins)} 🍊</div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            const safeId = String(STATE.refId || "guest").replace(/[^a-zA-Z0-9_-]/g, "_");
+            if (listEl) {
+                listEl.innerHTML = cachedLeaderboard.map((p, idx) => {
+                    const isMe = p.id === safeId;
+                    return `
+                        <div class="p-2.5 rounded-2xl border ${isMe ? "bg-sky-500/20 border-sky-400" : "bg-slate-950/70 border-white/10"} flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="mono-digits text-xs font-black ${idx < 3 ? "text-amber-300" : "text-slate-400"} w-6 shrink-0">#${idx + 1}</span>
+                                <div class="min-w-0">
+                                    <div class="text-xs font-extrabold text-white truncate">
+                                        ${escapeHtml(p.name)} ${isMe ? "<span class='text-sky-300'>(Вы)</span>" : ""}
+                                    </div>
+                                    <div class="text-[10px] text-slate-400 truncate">${escapeHtml(p.rankName)}</div>
+                                </div>
+                            </div>
+                            <div class="mono-digits text-xs font-extrabold text-amber-300 shrink-0">
+                                ${formatNumber(p.coins)} 🍊
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        function openLeaderboardModal() {
+            renderLeaderboardModal(true);
+            openModal("leaderboardModal");
+            syncLeaderboardScore(true);
+        }
+
+        function shareLeaderboardChallenge() {
+            const rank = getCurrentRank();
+            const text = `🏆 Я на #${STATE.lastKnownPlace || 1} месте в ДНГ Таймере 2027 (${rank.name}, ${formatNumber(STATE.mandarins)} 🍊)! Попробуй обогнать меня до боя курантов:`;
+            const url = getReferralUrl();
+            if (tg && typeof tg.openTelegramLink === "function") {
+                tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`);
+            } else {
+                copyTextFallback(`${text} ${url}`);
+                showToast("Вызов и ссылка скопированы!", "⚔️");
+            }
+        }
+
+        function drawRoundRect(ctx, x, y, width, height, radius, fillStyle, strokeStyle, lineWidth = 2) {
             ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.lineTo(x + w - r, y);
-            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-            ctx.lineTo(x + w, y + h - r);
-            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-            ctx.lineTo(x + r, y + h);
-            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-            ctx.lineTo(x, y + r);
-            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
             ctx.closePath();
-            if (fill) {
-                ctx.fillStyle = fill;
+            if (fillStyle) {
+                ctx.fillStyle = fillStyle;
                 ctx.fill();
             }
-            if (stroke) {
-                ctx.strokeStyle = stroke;
-                ctx.lineWidth = lw;
+            if (strokeStyle) {
+                ctx.strokeStyle = strokeStyle;
+                ctx.lineWidth = lineWidth;
                 ctx.stroke();
             }
         }
@@ -2937,6 +3063,8 @@
             STATE.unlockedCharItems = ["normal", "fire", "coffee", "mandarin", "pill", "red"];
             STATE.unlockedAdventDays = [];
             STATE.invitedFriends = 0;
+            STATE.completedTasks = [];
+            STATE.pendingTaskVerify = {};
             applySkinTheme("night");
             saveState();
             refreshAllUI();
@@ -3051,6 +3179,7 @@
             updateHomeCharacterPreview();
             renderAdventGrid();
             renderOffers();
+            renderTasks();
             renderTuning();
             updateTimer();
         }
