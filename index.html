@@ -1884,7 +1884,11 @@
             STATE.maxEnergy = 350;
             if (!Array.isArray(STATE.unlockedSkins)) STATE.unlockedSkins = ["night", "frost"];
             if (!Array.isArray(STATE.unlockedCharItems)) STATE.unlockedCharItems = ["normal", "fire", "coffee", "mandarin", "pill", "red"];
-            if (!Array.isArray(STATE.unlockedAdventDays)) STATE.unlockedAdventDays = [];
+            if (!Array.isArray(STATE.unlockedAdventDays)) {
+                STATE.unlockedAdventDays = (STATE.unlockedAdventDays && typeof STATE.unlockedAdventDays === "object")
+                    ? Object.keys(STATE.unlockedAdventDays).map(Number).filter(Boolean)
+                    : [];
+            }
             if (!Array.isArray(STATE.creditedReferralIds)) STATE.creditedReferralIds = [];
             if (!Array.isArray(STATE.completedTasks)) STATE.completedTasks = [];
             if (!STATE.pendingTaskVerify || typeof STATE.pendingTaskVerify !== "object") STATE.pendingTaskVerify = {};
@@ -2324,12 +2328,14 @@
         function renderAdventGrid() {
             const grid = document.getElementById("adventGrid");
             const badge = document.getElementById("adventTodayBadge");
-            const today = CONFIG.DEFAULT_DEC_DAY;
+            const today = CONFIG.DEFAULT_DEC_DAY || 11;
             if (badge) badge.textContent = `${today} дек.`;
             if (!grid) return;
 
+            const openedList = Array.isArray(STATE.unlockedAdventDays) ? STATE.unlockedAdventDays : [];
+
             grid.innerHTML = CONFIG.ADVENT_ITEMS.map((item) => {
-                const isOpened = STATE.unlockedAdventDays.includes(item.day);
+                const isOpened = openedList.includes(item.day);
                 const isAvailable = item.day <= today;
                 const isToday = item.day === today;
 
@@ -2359,6 +2365,10 @@
             const item = CONFIG.ADVENT_ITEMS.find((a) => a.day === day);
             if (!item) return;
 
+            if (!Array.isArray(STATE.unlockedAdventDays)) {
+                STATE.unlockedAdventDays = [];
+            }
+
             STATE.activeAdventModalDay = day;
             const dateBadge = document.getElementById("adventModalDateBadge");
             const unlockedBox = document.getElementById("adventUnlockedContent");
@@ -2367,7 +2377,7 @@
             if (dateBadge) dateBadge.textContent = `${day} декабря 2026`;
 
             const isAlreadyUnlocked = STATE.unlockedAdventDays.includes(day);
-            const isAvailableByDate = day <= CONFIG.DEFAULT_DEC_DAY;
+            const isAvailableByDate = day <= (CONFIG.DEFAULT_DEC_DAY || 11);
 
             if (isAlreadyUnlocked || isAvailableByDate) {
                 if (!isAlreadyUnlocked) {
@@ -3060,8 +3070,12 @@
                 const sec = document.getElementById(`tab-${t}`);
                 const nav = document.getElementById(`nav-${t}`);
                 if (sec) {
-                    if (t === tabName) sec.classList.remove("hidden");
-                    else sec.classList.add("hidden");
+                    if (t === tabName) {
+                        sec.classList.remove("hidden");
+                        sec.style.display = "";
+                    } else {
+                        sec.classList.add("hidden");
+                    }
                 }
                 if (nav) {
                     if (t === tabName) {
@@ -3072,13 +3086,15 @@
                 }
             });
 
-            if (tabName === "advent") {
-                renderAdventGrid();
-                renderOffers();
-            } else if (tabName === "tuning") {
-                renderTuning();
-                syncLeaderboardScore(false);
-            }
+            try {
+                if (tabName === "advent") {
+                    renderAdventGrid();
+                    renderOffers();
+                } else if (tabName === "tuning") {
+                    renderTuning();
+                    syncLeaderboardScore(false);
+                }
+            } catch (e) {}
             triggerHaptic("light");
         }
 
