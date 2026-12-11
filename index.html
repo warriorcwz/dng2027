@@ -790,19 +790,19 @@
             <div class="space-y-2 text-left bg-slate-950/75 border border-white/10 rounded-2xl p-2.5">
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 88% • По рангу</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 75% • По рангу</div>
                         <div id="lootboxMandarinRangeText" class="mono-digits text-xs font-extrabold text-amber-300 mt-0.5">🍊 70 – 120 🍊</div>
                     </div>
                     <div>
-                        <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 12% • Коллекция</div>
-                        <div class="text-xs font-extrabold text-purple-300 mt-0.5 leading-tight">🎨 Фон (4%) или шмот (8%)</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 25% • Коллекция</div>
+                        <div class="text-xs font-extrabold text-purple-300 mt-0.5 leading-tight">🎨 Фон (9%) или шмот (16%)</div>
                     </div>
                 </div>
                 <div class="pt-1.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-1 text-[10px] font-extrabold">
-                    <span class="text-sky-300">🔵 Редкий 65%</span>
-                    <span class="text-purple-300">🟣 Эпик 25%</span>
-                    <span class="text-amber-300">🟡 Легенд. 8%</span>
-                    <span class="text-rose-400">🔴 Мифик 2%</span>
+                    <span class="text-sky-300">🔵 Редкий 55%</span>
+                    <span class="text-purple-300">🟣 Эпик 28%</span>
+                    <span class="text-amber-300">🟡 Легенд. 12%</span>
+                    <span class="text-rose-400">🔴 Мифик 5%</span>
                 </div>
             </div>
 
@@ -1252,9 +1252,9 @@
 
         function pickWeightedRarity() {
             const roll = Math.random() * 100;
-            if (roll < 65) return "rare";
-            if (roll < 90) return "epic";
-            if (roll < 98) return "legendary";
+            if (roll < 55) return "rare";
+            if (roll < 83) return "epic";
+            if (roll < 95) return "legendary";
             return "mythic";
         }
 
@@ -1284,9 +1284,9 @@
 
             let droppedCosmetic = false;
 
-            if (roll < 12) {
+            if (roll < 25) {
                 const targetRarity = pickWeightedRarity();
-                const isSkinDrop = roll < 4;
+                const isSkinDrop = roll < 9;
 
                 if (isSkinDrop) {
                     const lockedSkins = SKINS.filter((s) => s.source === "lootbox" && !STATE.unlockedSkins.includes(s.id));
