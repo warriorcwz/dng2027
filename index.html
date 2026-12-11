@@ -439,34 +439,21 @@
                     <span>📸</span>
                     <span>Сделать карточку со званием для чата</span>
                 </button>
-            </section>
 
-            <!-- ===============================================================
-                 ВКЛАДКА 2: АПТЕЧКА ВЫЖИВШЕГО (АДВЕНТ 1–31 ДЕКАБРЯ + ОФФЕРЫ)
-                 =============================================================== -->
-            <section id="tab-advent" class="hidden space-y-4">
-                <div class="glass-card p-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h2 class="text-base font-extrabold text-white">🧰 Аптечка выжившего</h2>
-                            <p class="text-xs text-slate-300 mt-0.5">Открывай ячейку дня — забирай предсказание, бонус и +75 🍊</p>
+                <!-- Вирусная плашка реферальной программы на главном экране -->
+                <div class="glass-card p-3.5 border-purple-400/40 bg-gradient-to-r from-purple-500/20 via-indigo-500/15 to-amber-500/15 flex items-center justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                            <span>🎁</span>
+                            <span>Позови коллегу = +1 📦 + 400 🍊</span>
                         </div>
-                        <span id="adventTodayBadge" class="px-2.5 py-1 rounded-xl bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">
-                            10 дек.
-                        </span>
+                        <p class="text-[11px] text-slate-300 mt-0.5 leading-snug">
+                            Другу на старт: <span class="text-amber-300 font-bold">+500 🍊 и +1 ящик</span> • Приглашено: <span id="homeInvitedBadge" class="text-purple-200 font-extrabold">0</span>
+                        </p>
                     </div>
-
-                    <div id="adventGrid" class="grid grid-cols-5 gap-2 mt-4">
-                    </div>
-                </div>
-
-                <div class="space-y-2.5">
-                    <div class="flex items-center justify-between px-1">
-                        <h3 class="text-sm font-extrabold text-white">🎁 Добить бюджет на подарки</h3>
-                        <span class="text-[10px] font-bold text-slate-400 uppercase">Бонусы партнёров</span>
-                    </div>
-                    <div id="offersContainer" class="space-y-2.5">
-                    </div>
+                    <button onclick="shareReferralTelegram()" class="px-3 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs shrink-0 shadow-md shadow-purple-500/25 transition active:scale-95">
+                        Позвать ✈️
+                    </button>
                 </div>
             </section>
 
@@ -507,12 +494,12 @@
                 </div>
 
                 <!-- Блок приглашения друзей -->
-                <div class="glass-card p-4 space-y-3 border-sky-400/25">
+                <div class="glass-card p-4 space-y-3 border-purple-400/35 bg-gradient-to-br from-purple-500/15 to-slate-950/80">
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <h2 class="text-base font-extrabold text-white">🤝 Позвать коллег по несчастью</h2>
-                            <p class="text-xs text-slate-300 mt-1">
-                                За каждого друга даём <span class="text-amber-300 font-bold">+400 🍊</span> к званию и открываем редкие скины!
+                            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                За каждого друга даём <span class="text-purple-300 font-extrabold">+1 Дембельский ящик 📦</span> и <span class="text-amber-300 font-bold">+400 🍊</span> (а другу на старт — <span class="text-amber-300 font-bold">+1 📦 и +500 🍊</span>)!
                             </p>
                         </div>
                         <button onclick="refreshReferralsNow()" title="Проверить новых друзей" class="px-2.5 py-1 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/30 text-sky-300 text-xs font-extrabold shrink-0 flex items-center gap-1 transition active:scale-95">
@@ -2136,10 +2123,11 @@
                 const inviterId = rawParam.slice(4).trim();
                 if (inviterId && inviterId !== STATE.refId) {
                     STATE.invitedBy = inviterId;
-                    STATE.mandarins = (STATE.mandarins || 0) + 250;
+                    STATE.mandarins = (STATE.mandarins || 0) + 500;
+                    STATE.lootboxes = (STATE.lootboxes || 0) + 1;
                     saveState(true);
                     setTimeout(() => {
-                        showToast("Бонус по приглашению друга: +250 🍊!", "🤝");
+                        showToast("Бонус от друга: +500 🍊 и +1 ящик 📦!", "🎁");
                     }, 900);
                 }
             }
@@ -2175,20 +2163,24 @@
 
         function registerNewFriend() {
             STATE.invitedFriends = (STATE.invitedFriends || 0) + 1;
+            STATE.lootboxes = (STATE.lootboxes || 0) + 1;
+            updateLootboxBadges();
             addMandarins(400, true);
 
             if (STATE.invitedFriends >= 3 && !STATE.unlockedSkins.includes("carpet")) {
                 STATE.unlockedSkins.push("carpet");
-                showToast("🧶 Открыт скин «Советский ковёр и оливье»!", "🎉");
+                showToast("🧶 Друг в строю (+1 📦 +400 🍊) и открыт «Советский ковёр»!", "🎉");
             } else if (STATE.invitedFriends >= 5 && !STATE.unlockedSkins.includes("deadline")) {
                 STATE.unlockedSkins.push("deadline");
-                showToast("🔥 Открыт скин «Горящий дедлайн»!", "🎉");
+                showToast("🔥 Друг в строю (+1 📦 +400 🍊) и открыт «Горящий дедлайн»!", "🎉");
             } else {
-                showToast(`Друг в строю (${STATE.invitedFriends})! +400 🍊`, "🤝");
+                showToast(`Друг в строю (${STATE.invitedFriends})! +1 📦 и +400 🍊`, "🎁");
             }
 
             saveState(true);
             renderTuning();
+            const homeInv = document.getElementById("homeInvitedBadge");
+            if (homeInv) homeInv.textContent = String(STATE.invitedFriends || 0);
         }
 
         function setTimerMode(mode) {
@@ -3111,10 +3103,12 @@
             const nameEl = document.getElementById("userNameDisplay");
             const streakEl = document.getElementById("streakBadge");
             const tiredCountEl = document.getElementById("tiredCounterDisplay");
+            const homeInvEl = document.getElementById("homeInvitedBadge");
 
             if (nameEl) nameEl.textContent = STATE.userName || "Боец";
             if (streakEl) streakEl.textContent = `🔥 ${STATE.streakDays || 1} дн.`;
             if (tiredCountEl) tiredCountEl.textContent = `${formatNumber(STATE.tiredTotalCount)} чел.`;
+            if (homeInvEl) homeInvEl.textContent = String(STATE.invitedFriends || 0);
 
             applySkinTheme(STATE.selectedSkin);
             updateRankUI();
