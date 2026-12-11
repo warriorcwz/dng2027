@@ -2475,6 +2475,7 @@
             `).join("");
         }
 
+        function selectSkin(skinId) {
         function crackLootbox() {
             if ((STATE.lootboxes || 0) <= 0) {
                 showToast("Ящики закончились! Дойди до нового звания 🎖", "📦");
@@ -2495,7 +2496,7 @@
             triggerHaptic("heavy");
 
             const roll = Math.random() * 100;
-            const isGuaranteed = STATE.pityCounter >= 5;
+            const isGuaranteed = STATE.pityCounter >= 4;
             const banner = document.getElementById("lootboxRewardBanner");
             const badge = document.getElementById("lootboxRewardBadge");
             const title = document.getElementById("lootboxRewardTitle");
@@ -2503,12 +2504,12 @@
 
             let droppedCosmetic = false;
 
-            if (roll < 25 || isGuaranteed) {
+            if (roll < 30 || isGuaranteed) {
                 const targetRarity = pickWeightedRarity();
                 const lockedSkins = SKINS.filter((s) => s.source === "lootbox" && !STATE.unlockedSkins.includes(s.id));
                 const lockedGear = CHARACTER_ITEMS.filter((i) => i.source === "lootbox" && !STATE.unlockedCharItems.includes(i.id));
 
-                let preferSkin = roll < 9;
+                let preferSkin = roll < 10;
                 if (preferSkin && lockedSkins.length === 0) preferSkin = false;
                 if (!preferSkin && lockedGear.length === 0 && lockedSkins.length > 0) preferSkin = true;
 
@@ -2554,7 +2555,7 @@
                 const bonusCoins = Math.round((range.min + Math.random() * (range.max - range.min)) / 5) * 5;
                 if (badge) badge.textContent = "🍊 ЗАПАС МАНДАРИНОВ!";
                 if (title) title.textContent = `+${formatNumber(bonusCoins)} 🍊 в копилку!`;
-                if (sub) sub.textContent = `До гаранта предмета: ${Math.max(0, 5 - (STATE.pityCounter || 0))} 📦`;
+                if (sub) sub.textContent = `До гаранта предмета: ${Math.max(0, 4 - (STATE.pityCounter || 0))} 📦`;
                 addMandarins(bonusCoins, true);
             } else {
                 updateRankUI();
@@ -2564,22 +2565,28 @@
             if (banner) banner.classList.remove("hidden");
             updateLootboxBadges();
         }
-
-        function selectSkin(skinId) {
-            const skin = SKINS.find((s) => s.id === skinId);
-            if (!skin) return;
-
-            if (!STATE.unlockedSkins.includes(skin.id)) {
-                if (skin.source === "friends") {
-                    showToast(`Пригласи ${skin.reqFriends} друзей, чтобы открыть этот фон!`, "🔒");
-                } else if (skin.source === "rank20") {
-                    showToast("Откроется на 20-м ранге «Маршал Дембеля 2027»!", "👑");
-                } else {
-                    showToast("Этот фон выпадает из дембельских ящиков 📦!", "📦");
+        function getEquipmentTapBonus() {
+            let bonus = 0;
+            if (!STATE.charItems) return 0;
+            ["head", "rightHand", "leftHand", "eyes"].forEach((slot) => {
+                const eqId = STATE.charItems[slot];
+                if (eqId && eqId !== "normal") {
+                    const found = CHARACTER_ITEMS.find((i) => i.id === eqId);
+                    if (found && found.tapBonus) bonus += found.tapBonus;
                 }
-                triggerHaptic("warning");
-                return;
-            }
+            });
+            return bonus;
+        }
+
+        function getSkinTapBonus() {
+            const skin = SKINS.find((s) => s.id === STATE.selectedSkin);
+            return skin && skin.tapBonus ? skin.tapBonus : 0;
+        }
+
+        function getTapPower() {
+            const rank = getCurrentRank();
+            return (rank.tapPower || 2) + getEquipmentTapBonus() + getSkinTapBonus();
+        }
 
             STATE.selectedSkin = skin.id;
             applySkinTheme(skin.id);
