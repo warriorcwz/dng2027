@@ -770,7 +770,7 @@
                         Доступно ящиков: <span id="lootboxModalCount" class="text-amber-300">1</span>
                     </div>
                     <p id="lootboxStatusDesc" class="text-[11px] text-slate-300 mt-0.5 leading-snug">
-                        Даём по 1 ящику за каждое новое звание! Награда в 🍊 растёт с каждым погоном.
+                        Даём по 1 ящику за каждое новое звание! Гарант предмета — каждый 4-й ящик.
                     </p>
                 </div>
 
@@ -790,12 +790,12 @@
             <div class="space-y-2 text-left bg-slate-950/75 border border-white/10 rounded-2xl p-2.5">
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 75% • По рангу</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 70% • По рангу</div>
                         <div id="lootboxMandarinRangeText" class="mono-digits text-xs font-extrabold text-amber-300 mt-0.5">🍊 70 – 120 🍊</div>
                     </div>
                     <div>
-                        <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 25% • Коллекция</div>
-                        <div class="text-xs font-extrabold text-purple-300 mt-0.5 leading-tight">🎨 Фон (9%) или шмот (16%)</div>
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Шанс 30% • Коллекция</div>
+                        <div class="text-xs font-extrabold text-purple-300 mt-0.5 leading-tight">🎨 Фон (10%) или шмот (20%)</div>
                     </div>
                 </div>
                 <div class="pt-1.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-1 text-[10px] font-extrabold">
@@ -890,7 +890,7 @@
                 if (now.getFullYear() === 2026 && now.getMonth() === 11) {
                     return Math.min(31, Math.max(1, now.getDate()));
                 }
-                return 10;
+                return 11;
             })(),
 
             DEMO_MODE: false,
@@ -1082,7 +1082,7 @@
             "«Дембель неизбежен: ни один годовой отчёт ещё не отменил 1 января!»"
         ];
 
-        // 19 предметов кастомизации офисного персонажа (усиленные бонусы ×2.5)
+        // 21 предмет кастомизации офисного персонажа
         const CHARACTER_ITEMS = [
             { id: "normal", slot: "head", name: "Обычная голова", emoji: "🙂", rarity: "basic", tapBonus: 0, desc: "Пока ещё держится", source: "default" },
             { id: "fire", slot: "head", name: "Горящая голова", emoji: "🔥", rarity: "basic", tapBonus: 0, desc: "Когда дедлайн был вчера", source: "default" },
@@ -1267,6 +1267,7 @@
             }
 
             STATE.lootboxes -= 1;
+            STATE.pityCounter = (STATE.pityCounter || 0) + 1;
             updateLootboxBadges();
 
             const boxEl = document.getElementById("lootboxVisualBox");
@@ -1278,6 +1279,7 @@
             triggerHaptic("heavy");
 
             const roll = Math.random() * 100;
+            const isGuaranteed = STATE.pityCounter >= 4;
             const banner = document.getElementById("lootboxRewardBanner");
             const badge = document.getElementById("lootboxRewardBadge");
             const title = document.getElementById("lootboxRewardTitle");
@@ -1285,48 +1287,49 @@
 
             let droppedCosmetic = false;
 
-            if (roll < 25) {
+            if (roll < 30 || isGuaranteed) {
                 const targetRarity = pickWeightedRarity();
-                const isSkinDrop = roll < 9;
+                const lockedSkins = SKINS.filter((s) => s.source === "lootbox" && !STATE.unlockedSkins.includes(s.id));
+                const lockedGear = CHARACTER_ITEMS.filter((i) => i.source === "lootbox" && !STATE.unlockedCharItems.includes(i.id));
 
-                if (isSkinDrop) {
-                    const lockedSkins = SKINS.filter((s) => s.source === "lootbox" && !STATE.unlockedSkins.includes(s.id));
-                    if (lockedSkins.length > 0) {
-                        const byRarity = lockedSkins.filter((s) => s.rarity === targetRarity);
-                        const pool = byRarity.length > 0 ? byRarity : lockedSkins;
-                        const wonSkin = pool[Math.floor(Math.random() * pool.length)];
-                        const rMeta = RARITY_META[wonSkin.rarity] || RARITY_META.rare;
+                let preferSkin = roll < 10;
+                if (preferSkin && lockedSkins.length === 0) preferSkin = false;
+                if (!preferSkin && lockedGear.length === 0 && lockedSkins.length > 0) preferSkin = true;
 
-                        STATE.unlockedSkins.push(wonSkin.id);
-                        STATE.selectedSkin = wonSkin.id;
-                        applySkinTheme(wonSkin.id);
-                        renderTuning();
+                if (preferSkin && lockedSkins.length > 0) {
+                    const byRarity = lockedSkins.filter((s) => s.rarity === targetRarity);
+                    const pool = byRarity.length > 0 ? byRarity : lockedSkins;
+                    const wonSkin = pool[Math.floor(Math.random() * pool.length)];
+                    const rMeta = RARITY_META[wonSkin.rarity] || RARITY_META.rare;
 
-                        if (badge) badge.textContent = `🎨 НОВЫЙ ФОН ПРОФИЛЯ • ${rMeta.label.toUpperCase()}`;
-                        if (title) title.textContent = `${wonSkin.emoji} ${wonSkin.name}`;
-                        if (sub) sub.textContent = wonSkin.tapBonus > 0
-                            ? `Фон применён! Бонус: +${wonSkin.tapBonus} 🍊 за тап`
-                            : "Фон автоматически применён к твоему профилю!";
-                        droppedCosmetic = true;
-                    }
-                } else {
-                    const lockedGear = CHARACTER_ITEMS.filter((i) => i.source === "lootbox" && !STATE.unlockedCharItems.includes(i.id));
-                    if (lockedGear.length > 0) {
-                        const byRarity = lockedGear.filter((i) => i.rarity === targetRarity);
-                        const pool = byRarity.length > 0 ? byRarity : lockedGear;
-                        const wonItem = pool[Math.floor(Math.random() * pool.length)];
-                        const rMeta = RARITY_META[wonItem.rarity] || RARITY_META.rare;
+                    STATE.unlockedSkins.push(wonSkin.id);
+                    STATE.selectedSkin = wonSkin.id;
+                    STATE.pityCounter = 0;
+                    applySkinTheme(wonSkin.id);
+                    renderTuning();
 
-                        STATE.unlockedCharItems.push(wonItem.id);
-                        STATE.charItems[wonItem.slot] = wonItem.id;
-                        updateHomeCharacterPreview();
-                        renderTuning();
+                    if (badge) badge.textContent = `🎨 НОВЫЙ ФОН ПРОФИЛЯ • ${rMeta.label.toUpperCase()}`;
+                    if (title) title.textContent = `${wonSkin.emoji} ${wonSkin.name}`;
+                    if (sub) sub.textContent = wonSkin.tapBonus > 0
+                        ? `Фон применён! Бонус: +${wonSkin.tapBonus} 🍊 за тап`
+                        : "Фон автоматически применён к твоему профилю!";
+                    droppedCosmetic = true;
+                } else if (lockedGear.length > 0) {
+                    const byRarity = lockedGear.filter((i) => i.rarity === targetRarity);
+                    const pool = byRarity.length > 0 ? byRarity : lockedGear;
+                    const wonItem = pool[Math.floor(Math.random() * pool.length)];
+                    const rMeta = RARITY_META[wonItem.rarity] || RARITY_META.rare;
 
-                        if (badge) badge.textContent = `🧑‍💼 НОВЫЙ ШМОТ БОЙЦА • ${rMeta.label.toUpperCase()}`;
-                        if (title) title.textContent = `${wonItem.emoji} ${wonItem.name}`;
-                        if (sub) sub.textContent = `Надето на персонажа! Бонус: +${wonItem.tapBonus} 🍊 за тап`;
-                        droppedCosmetic = true;
-                    }
+                    STATE.unlockedCharItems.push(wonItem.id);
+                    STATE.charItems[wonItem.slot] = wonItem.id;
+                    STATE.pityCounter = 0;
+                    updateHomeCharacterPreview();
+                    renderTuning();
+
+                    if (badge) badge.textContent = `🧑‍💼 НОВЫЙ ШМОТ БОЙЦА • ${rMeta.label.toUpperCase()}`;
+                    if (title) title.textContent = `${wonItem.emoji} ${wonItem.name}`;
+                    if (sub) sub.textContent = `Надето на персонажа! Бонус: +${wonItem.tapBonus} 🍊 за тап`;
+                    droppedCosmetic = true;
                 }
             }
 
@@ -1335,7 +1338,7 @@
                 const bonusCoins = Math.round((range.min + Math.random() * (range.max - range.min)) / 5) * 5;
                 if (badge) badge.textContent = "🍊 ЗАПАС МАНДАРИНОВ!";
                 if (title) title.textContent = `+${formatNumber(bonusCoins)} 🍊 в копилку!`;
-                if (sub) sub.textContent = "Отличная прибавка к следующему погону";
+                if (sub) sub.textContent = `До гаранта предмета: ${Math.max(0, 4 - (STATE.pityCounter || 0))} 📦`;
                 addMandarins(bonusCoins, true);
             } else {
                 updateRankUI();
@@ -1344,16 +1347,6 @@
 
             if (banner) banner.classList.remove("hidden");
             updateLootboxBadges();
-        }
-
-        function getSkinTapBonus() {
-            const skin = SKINS.find((s) => s.id === STATE.selectedSkin);
-            return skin && skin.tapBonus ? skin.tapBonus : 0;
-        }
-
-        function getTapPower() {
-            const rank = getCurrentRank();
-            return (rank.tapPower || 2) + getEquipmentTapBonus() + getSkinTapBonus();
         }
 
         function setCharacterGender(gender) {
@@ -1560,10 +1553,10 @@
             });
             if (summary) summary.textContent = names.length ? names.join(" + ") : "Базовый офисный боец";
 
-            const bonus = getEquipmentTapBonus();
+            const bonus = getEquipmentTapBonus() + getSkinTapBonus();
             if (bonusHint) {
                 bonusHint.textContent = bonus > 0
-                    ? `⚡ Бонус экипировки: +${bonus} 🍊 за каждый тап`
+                    ? `⚡ Бонус шмота и фона: +${bonus} 🍊 за тап`
                     : `${STATE.gender === "female" ? "👩 Женский" : "👨 Мужской"} профиль • Наряди бойца`;
             }
         }
@@ -1662,9 +1655,14 @@
             return bonus;
         }
 
+        function getSkinTapBonus() {
+            const skin = SKINS.find((s) => s.id === STATE.selectedSkin);
+            return skin && skin.tapBonus ? skin.tapBonus : 0;
+        }
+
         function getTapPower() {
             const rank = getCurrentRank();
-            return (rank.tapPower || 2) + getEquipmentTapBonus();
+            return (rank.tapPower || 2) + getEquipmentTapBonus() + getSkinTapBonus();
         }
 
         function renderPogonSVG(rank, width = 54, height = 24) {
@@ -2476,117 +2474,20 @@
         }
 
         function selectSkin(skinId) {
-        function crackLootbox() {
-            if ((STATE.lootboxes || 0) <= 0) {
-                showToast("Ящики закончились! Дойди до нового звания 🎖", "📦");
+            const skin = SKINS.find((s) => s.id === skinId);
+            if (!skin) return;
+
+            if (!STATE.unlockedSkins.includes(skin.id)) {
+                if (skin.source === "friends") {
+                    showToast(`Пригласи ${skin.reqFriends} друзей, чтобы открыть этот фон!`, "🔒");
+                } else if (skin.source === "rank20") {
+                    showToast("Откроется на 20-м ранге «Маршал Дембеля 2027»!", "🏰");
+                } else {
+                    showToast("Этот фон выпадает из дембельских ящиков 📦!", "🔒");
+                }
                 triggerHaptic("warning");
                 return;
             }
-
-            STATE.lootboxes -= 1;
-            STATE.pityCounter = (STATE.pityCounter || 0) + 1;
-            updateLootboxBadges();
-
-            const boxEl = document.getElementById("lootboxVisualBox");
-            if (boxEl) {
-                boxEl.classList.remove("animate-crate-shake");
-                void boxEl.offsetWidth;
-                boxEl.classList.add("animate-crate-shake");
-            }
-            triggerHaptic("heavy");
-
-            const roll = Math.random() * 100;
-            const isGuaranteed = STATE.pityCounter >= 4;
-            const banner = document.getElementById("lootboxRewardBanner");
-            const badge = document.getElementById("lootboxRewardBadge");
-            const title = document.getElementById("lootboxRewardTitle");
-            const sub = document.getElementById("lootboxRewardSub");
-
-            let droppedCosmetic = false;
-
-            if (roll < 30 || isGuaranteed) {
-                const targetRarity = pickWeightedRarity();
-                const lockedSkins = SKINS.filter((s) => s.source === "lootbox" && !STATE.unlockedSkins.includes(s.id));
-                const lockedGear = CHARACTER_ITEMS.filter((i) => i.source === "lootbox" && !STATE.unlockedCharItems.includes(i.id));
-
-                let preferSkin = roll < 10;
-                if (preferSkin && lockedSkins.length === 0) preferSkin = false;
-                if (!preferSkin && lockedGear.length === 0 && lockedSkins.length > 0) preferSkin = true;
-
-                if (preferSkin && lockedSkins.length > 0) {
-                    const byRarity = lockedSkins.filter((s) => s.rarity === targetRarity);
-                    const pool = byRarity.length > 0 ? byRarity : lockedSkins;
-                    const wonSkin = pool[Math.floor(Math.random() * pool.length)];
-                    const rMeta = RARITY_META[wonSkin.rarity] || RARITY_META.rare;
-
-                    STATE.unlockedSkins.push(wonSkin.id);
-                    STATE.selectedSkin = wonSkin.id;
-                    STATE.pityCounter = 0;
-                    applySkinTheme(wonSkin.id);
-                    renderTuning();
-
-                    if (badge) badge.textContent = `🎨 НОВЫЙ ФОН ПРОФИЛЯ • ${rMeta.label.toUpperCase()}`;
-                    if (title) title.textContent = `${wonSkin.emoji} ${wonSkin.name}`;
-                    if (sub) sub.textContent = wonSkin.tapBonus > 0
-                        ? `Фон применён! Бонус: +${wonSkin.tapBonus} 🍊 за тап`
-                        : "Фон автоматически применён к твоему профилю!";
-                    droppedCosmetic = true;
-                } else if (lockedGear.length > 0) {
-                    const byRarity = lockedGear.filter((i) => i.rarity === targetRarity);
-                    const pool = byRarity.length > 0 ? byRarity : lockedGear;
-                    const wonItem = pool[Math.floor(Math.random() * pool.length)];
-                    const rMeta = RARITY_META[wonItem.rarity] || RARITY_META.rare;
-
-                    STATE.unlockedCharItems.push(wonItem.id);
-                    STATE.charItems[wonItem.slot] = wonItem.id;
-                    STATE.pityCounter = 0;
-                    updateHomeCharacterPreview();
-                    renderTuning();
-
-                    if (badge) badge.textContent = `🧑‍💼 НОВЫЙ ШМОТ БОЙЦА • ${rMeta.label.toUpperCase()}`;
-                    if (title) title.textContent = `${wonItem.emoji} ${wonItem.name}`;
-                    if (sub) sub.textContent = `Надето на персонажа! Бонус: +${wonItem.tapBonus} 🍊 за тап`;
-                    droppedCosmetic = true;
-                }
-            }
-
-            if (!droppedCosmetic) {
-                const range = getProgressiveLootboxRange();
-                const bonusCoins = Math.round((range.min + Math.random() * (range.max - range.min)) / 5) * 5;
-                if (badge) badge.textContent = "🍊 ЗАПАС МАНДАРИНОВ!";
-                if (title) title.textContent = `+${formatNumber(bonusCoins)} 🍊 в копилку!`;
-                if (sub) sub.textContent = `До гаранта предмета: ${Math.max(0, 4 - (STATE.pityCounter || 0))} 📦`;
-                addMandarins(bonusCoins, true);
-            } else {
-                updateRankUI();
-                saveState(true);
-            }
-
-            if (banner) banner.classList.remove("hidden");
-            updateLootboxBadges();
-        }
-        function getEquipmentTapBonus() {
-            let bonus = 0;
-            if (!STATE.charItems) return 0;
-            ["head", "rightHand", "leftHand", "eyes"].forEach((slot) => {
-                const eqId = STATE.charItems[slot];
-                if (eqId && eqId !== "normal") {
-                    const found = CHARACTER_ITEMS.find((i) => i.id === eqId);
-                    if (found && found.tapBonus) bonus += found.tapBonus;
-                }
-            });
-            return bonus;
-        }
-
-        function getSkinTapBonus() {
-            const skin = SKINS.find((s) => s.id === STATE.selectedSkin);
-            return skin && skin.tapBonus ? skin.tapBonus : 0;
-        }
-
-        function getTapPower() {
-            const rank = getCurrentRank();
-            return (rank.tapPower || 2) + getEquipmentTapBonus() + getSkinTapBonus();
-        }
 
             STATE.selectedSkin = skin.id;
             applySkinTheme(skin.id);
@@ -2631,6 +2532,7 @@
             if (eqLabels) eqLabels.textContent = equippedNames.length ? equippedNames.join(" • ") : "Базовый офисный боец";
             const totalCosmeticBonus = getEquipmentTapBonus() + getSkinTapBonus();
             if (eqBonus) eqBonus.textContent = `⚡ Бонус шмота и фона: +${totalCosmeticBonus} 🍊 за тап`;
+
             const gearBox = document.getElementById("charItemsContainer");
             if (gearBox) {
                 gearBox.innerHTML = CHARACTER_ITEMS.map((item) => {
